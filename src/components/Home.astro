@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { ui, type Lang } from '../i18n';
+import europe from '../assets/europe.json';
 import posture from '../assets/screens/posture-requirement.webp';
 import notes from '../assets/screens/ai-notes.webp';
 import gaps from '../assets/screens/gaps.webp';
@@ -10,17 +11,63 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const h = ui[lang].home;
 
-// EU member states on a tile map: [ISO code, row, column]. Highlighted when the
-// library carries the national NIS 2 text (aio: library/frameworks/<cc>-nis2-*).
-const tiles: [string, number, number][] = [
-  ['SE', 0, 4], ['FI', 0, 5], ['EE', 1, 5], ['IE', 2, 0], ['DK', 2, 3], ['LV', 2, 5],
-  ['NL', 3, 2], ['DE', 3, 3], ['PL', 3, 4], ['LT', 3, 5], ['BE', 4, 2], ['LU', 4, 3],
-  ['CZ', 4, 4], ['SK', 4, 5], ['FR', 5, 2], ['AT', 5, 4], ['HU', 5, 5], ['RO', 5, 6],
-  ['PT', 6, 0], ['ES', 6, 1], ['IT', 6, 3], ['SI', 6, 4], ['HR', 6, 5], ['BG', 6, 6],
-  ['MT', 7, 3], ['GR', 7, 6], ['CY', 7, 7],
-];
+// Europe from Natural Earth 1:50m (public domain), in the EU's own projection (EPSG:3035,
+// Lambert equal-area on 52°N 10°E), clipped to the member states: one SVG path per ISO code.
+// A member state is highlighted when the library carries its national NIS 2 text
+// (aio: library/frameworks/<cc>-nis2-*).
+const memberStates = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']);
 const inLibrary = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']);
 const regions = new Intl.DisplayNames([lang], { type: 'region' });
+
+// The 34 connectors (aio: crates/handbook/content/en/pl-connectors-*), as the vendors' logos.
+// `label` sits beside a logo that is only an icon; `h` is the logo's height in px where 24
+// would make it look too big or too small next to the others. The files are the vendors'
+// versions for dark backgrounds: brand colours kept, dark wordmarks in white. WebDAV shows the servers it
+// reads (Nextcloud, ownCloud); both S3 connectors share one tile.
+type Connector = { id: string; name: string; label?: string; h?: number };
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/connectors/*', { eager: true });
+const logo = (id: string) => Object.entries(logos).find(([path]) => path.includes(`/${id}.`))?.[1].default;
+const connectors: Connector[][] = [
+  [
+    { id: 'crowdstrike', name: 'CrowdStrike Falcon', h: 26 },
+    { id: 'sentinelone', name: 'SentinelOne' },
+    { id: 'sophos', name: 'Sophos Central', h: 18 },
+    { id: 'bitdefender', name: 'Bitdefender GravityZone', h: 18 },
+    { id: 'huntress', name: 'Huntress', h: 36 },
+    { id: 'qualys', name: 'Qualys', h: 26 },
+    { id: 'tenable', name: 'Tenable' },
+    { id: 'rapid7', name: 'Rapid7 InsightVM', h: 20 },
+    { id: 'defectdojo', name: 'DefectDojo' },
+    { id: 'wiz', name: 'Wiz', h: 26 },
+    { id: 'paloalto', name: 'Palo Alto Networks' },
+    { id: 'darktrace', name: 'Darktrace' },
+    { id: 'forescout', name: 'Forescout' },
+    { id: 'qradar', name: 'IBM QRadar', label: 'QRadar' },
+    { id: 'wazuh', name: 'Wazuh', h: 22 },
+    { id: 'knowbe4', name: 'KnowBe4', h: 20 },
+    { id: 'snyk', name: 'Snyk', h: 26 },
+    { id: 'sonarqube', name: 'SonarQube' },
+  ],
+  [
+    { id: 'microsoft365', name: 'Microsoft 365', label: 'Microsoft 365', h: 22 },
+    { id: 'googleworkspace', name: 'Google Workspace' },
+    { id: 'activedirectory', name: 'Active Directory', label: 'Active Directory', h: 22 },
+    { id: 'azure', name: 'Microsoft Azure', label: 'Azure', h: 22 },
+    { id: 'servicenow', name: 'ServiceNow', h: 18 },
+    { id: 'glpi', name: 'GLPI', h: 40 },
+    { id: 'cmdbuild', name: 'CMDBuild', h: 40 },
+    { id: 'ninjaone', name: 'NinjaOne', h: 20 },
+    { id: 'fleet', name: 'Fleet' },
+    { id: 'github', name: 'GitHub', h: 22 },
+    { id: 'sharepoint', name: 'SharePoint', label: 'SharePoint', h: 22 },
+    { id: 'onedrive', name: 'OneDrive', label: 'OneDrive', h: 20 },
+    { id: 'googledrive', name: 'Google Drive', label: 'Google Drive', h: 22 },
+    { id: 'dropbox', name: 'Dropbox', h: 30 },
+    { id: 'nextcloud', name: 'Nextcloud', h: 40 },
+    { id: 'owncloud', name: 'ownCloud', h: 40 },
+    { id: 'amazons3', name: 'Amazon S3 and S3-compatible storage', label: 'Amazon S3', h: 22 },
+  ],
+];
 ---
 
 <Base lang={lang}>
@@ -51,7 +98,23 @@ const regions = new Intl.DisplayNames([lang], { type: 'region' });
           <div><dt>{f.value}</dt><dd>{f.label}</dd></div>
         ))}
       </dl>
-      <p class="tools"><span>{h.proof.worksWith}</span> {h.proof.tools.map((name) => <b>{name}</b>)}</p>
+      <p class="tools">{h.proof.connectorsLabel}</p>
+    </div>
+    <div class="marquee">
+      {connectors.map((row, i) => (
+        <div class:list={['track', { rev: i % 2 === 1 }]}>
+          {[false, true].map((copy) => (
+            <ul aria-hidden={copy ? 'true' : undefined}>
+              {row.map((c) => (
+                <li>
+                  <Image src={logo(c.id)!} alt={c.label ? '' : c.name} height={80} loading="eager" style={c.h && `--h:${c.h}px`} />
+                  {c.label && <span>{c.label}</span>}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 
@@ -111,18 +174,15 @@ const regions = new Intl.DisplayNames([lang], { type: 'region' });
         <a class="arrow" href={h.frameworks.moreHref}>{h.frameworks.more}</a>
       </div>
       <figure class="map">
-        <ol aria-label={h.frameworks.mapLabel}>
-          {tiles.map(([cc, row, col]) => (
-            <li
-              class:list={{ on: inLibrary.has(cc) }}
-              style={`grid-row:${row + 1};grid-column:${col + 1}`}
-              title={regions.of(cc)}
-            >
-              <abbr title={regions.of(cc)}>{cc}</abbr>
-              <span class="sr-only">{inLibrary.has(cc) ? '✓' : '–'}</span>
-            </li>
+        <svg
+          viewBox={europe.viewBox}
+          role="img"
+          aria-label={`${h.frameworks.mapLabel}: ${[...inLibrary].map((cc) => regions.of(cc)).join(', ')}`}
+        >
+          {Object.entries(europe.countries).map(([cc, d]) => (
+            <path d={d} class:list={{ eu: memberStates.has(cc), on: inLibrary.has(cc) }}><title>{regions.of(cc)}</title></path>
           ))}
-        </ol>
+        </svg>
         <figcaption><i></i>{h.frameworks.mapLabel}</figcaption>
       </figure>
     </div>
@@ -197,8 +257,51 @@ const regions = new Intl.DisplayNames([lang], { type: 'region' });
   .facts div { padding: 0.25rem 1.5rem 0.25rem 0; border-left: 1px solid var(--line-strong); padding-left: 1.5rem; }
   .facts dt { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
   .facts dd { margin: 0.6rem 0 0; color: var(--muted); max-width: 30ch; }
-  .tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-top: 56px; color: var(--faint); font-size: 0.9rem; }
-  .tools b { font-weight: 600; font-size: 1.05rem; color: var(--muted); letter-spacing: -0.01em; }
+  .tools { margin-top: 64px; color: var(--faint); font-size: 0.9rem; }
+
+  /* Two rows of connectors sliding in opposite directions. Each row holds its list
+     twice, so moving it by half its width loops without a seam. */
+  .marquee { position: relative; display: grid; gap: 12px; margin-top: 20px; overflow-x: clip; }
+  /* The edges fade under two gradients, not a mask: a mask (and overflow: hidden) also clips
+     vertically and cut the bottom row's border in some browsers. */
+  .marquee::before, .marquee::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    width: 10%;
+    pointer-events: none;
+  }
+  .marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+  .marquee::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+  .track { display: flex; width: max-content; animation: slide 80s linear infinite; }
+  .track.rev { animation-direction: reverse; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .track ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  .track li {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-width: 176px;
+    height: 72px;
+    margin-right: 12px;
+    padding: 0 24px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+  }
+  .track img { width: auto; height: var(--h, 24px); max-width: 160px; object-fit: contain; }
+  .track span { font-weight: 600; white-space: nowrap; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+    .marquee::before, .marquee::after { display: none; }
+    .track { animation: none; width: auto; }
+    .track ul { flex-wrap: wrap; row-gap: 12px; }
+    .track ul[aria-hidden] { display: none; }
+  }
 
   .head { display: grid; gap: 1.25rem; max-width: 760px; }
   .narrow { max-width: 18ch; }
@@ -230,26 +333,27 @@ const regions = new Intl.DisplayNames([lang], { type: 'region' });
   .cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.975rem; }
 
   .map { margin: 0; }
-  .map ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; max-width: 440px; }
-  .map li {
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    font: 500 0.8rem/1 var(--font-mono);
-    color: var(--faint);
+  /* The fade hides where the neighbours are cut at the frame. */
+  .map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 480px;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
   }
-  .map li.on { background: color-mix(in srgb, var(--brand) 18%, transparent); border-color: var(--brand); color: var(--ink); }
-  .map abbr { text-decoration: none; }
+  .map path { fill: var(--bg-raised); stroke: var(--bg); stroke-width: 0.6; stroke-linejoin: round; transition: fill 0.15s; }
+  .map path.eu { fill: var(--surface-2); }
+  .map path.on { fill: color-mix(in srgb, var(--brand) 62%, var(--bg)); }
+  .map path.on:hover { fill: var(--brand); }
   .map figcaption { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.875rem; color: var(--muted); }
-  .map figcaption i { width: 14px; height: 14px; border: 1px solid var(--brand); background: color-mix(in srgb, var(--brand) 18%, transparent); border-radius: 2px; }
+  .map figcaption i { flex: none; width: 14px; height: 14px; background: color-mix(in srgb, var(--brand) 62%, var(--bg)); border-radius: 2px; }
 
   .audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 56px 0 0; padding: 0; list-style: none; }
   .audiences li { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 0 32px; border-left: 1px solid var(--line-strong); }
   .audiences li:first-child { padding-left: 0; border-left: 0; }
 
-  .final { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 50% 70% at 50% 100%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%); }
+  .final { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 55% 60% at 50% 45%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%); }
   .final .wrap { display: grid; justify-items: center; gap: 1.25rem; }
   .final .ctas { justify-content: center; margin-top: 0.75rem; }
 

@@ -134,8 +134,7 @@ export default {
         { value: '34', label: 'connectors and on-premises collectors for the tools already in place' },
         { value: '4', label: 'applications on one set of data, from operations to the board' },
       ],
-      worksWith: 'Reads from',
-      tools: ['CrowdStrike', 'SentinelOne', 'Microsoft 365', 'Wiz', 'Qualys', 'Tenable', 'Palo Alto Networks', 'QRadar', 'ServiceNow', 'GitHub', 'Snyk', 'KnowBe4'],
+      connectorsLabel: 'What resysto reads from',
     },
 
     platform: {
