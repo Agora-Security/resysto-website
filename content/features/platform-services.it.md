@@ -1,53 +1,119 @@
 +++
-title = "Servizi Piattaforma - Applicazione Resysto"
-description = "Servizi che portano automazione e supporto basato su AI a tutte le applicazioni della piattaforma resysto, sempre con la persona al centro delle decisioni."
+title = "Servizi della Piattaforma - Resysto"
+description = "I servizi su cui poggiano tutte le applicazioni di resysto: 34 connettori e collector on-premise, un motore AI che cita le proprie evidenze, accesso via API e MCP per gli agenti AI, oltre 80 librerie normative e un hub multi-tenant per i fornitori di servizi."
 template = "application.html"
 
 [extra]
 name = "Servizi della Piattaforma"
 status = "implemented"
 status_label = "Online"
-description = "Servizi che portano automazione e supporto basato su AI a tutte le applicazioni della piattaforma resysto, sempre con la persona al centro delle decisioni."
-
-[[extra.modules]]
-name = "Gestore Documenti"
-status = "implemented"
-status_label = "Online"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9.776c.112-.017.227-.026.344-.026h15.812c.117 0 .232.009.344.026m-16.5 0a2.25 2.25 0 00-1.883 2.542l.857 6a2.25 2.25 0 002.227 1.932H19.05a2.25 2.25 0 002.227-1.932l.857-6a2.25 2.25 0 00-1.883-2.542m-16.5 0V6A2.25 2.25 0 016 3.75h3.879a1.5 1.5 0 011.06.44l2.122 2.12a1.5 1.5 0 001.06.44H18A2.25 2.25 0 0120.25 9v.776" /></svg>'
-description = "Elaborazione dei documenti con estrazione automatica delle informazioni chiave e classificazione. La ricerca avviene per significato, non solo per parola chiave (ricerca semantica), così potete trovare e gestire in un unico punto la documentazione di sicurezza e le evidenze di conformità."
-
-[[extra.modules]]
-name = "Conoscenza GraphRAG"
-status = "implemented"
-status_label = "Online"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>'
-description = "Un sistema che collega tra loro tutte le informazioni tracciate nella piattaforma — non solo i documenti, ma tutti i dati raccolti sulla vostra organizzazione — in una mappa di conoscenza (knowledge graph) che ricostruisce com'è realmente fatta e organizzata l'azienda. In questo modo le risposte tengono conto del contesto e delle relazioni tra le informazioni, e non solo delle singole parole."
-
-[[extra.modules]]
-name = "Assistente AI"
-status = "implemented"
-status_label = "Online"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" /></svg>'
-description = "Raccomandazioni per collegare le lacune di sicurezza ad attività della roadmap e a servizi e strumenti del marketplace, supporto all'analisi dei rischi, bozze precompilate per gli audit di terze parti, migliore integrazione degli strumenti cyber e IT e avvisi proattivi basati sulla postura di sicurezza. L'assistente propone e accelera il lavoro: la decisione finale resta sempre a una persona."
-
-[[extra.modules]]
-name = "Server MCP"
-status = "planned"
-status_label = "Prossimamente"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" /></svg>'
-description = "Implementazione del server Model Context Protocol (MCP), lo standard che permette agli assistenti AI di collegarsi in modo sicuro alla piattaforma resysto, accedere ai dati di sicurezza dell'organizzazione (secondo i permessi assegnati) e utilizzarli nei propri processi di analisi e supporto alla decisione."
-
-[[extra.modules]]
-name = "Marketplace"
-status = "implemented"
-status_label = "Online"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" /></svg>'
-description = "Marketplace integrato per la scoperta di servizi di sicurezza, articoli e gestione dei preventivi (creazione e risposta) per facilitare l'acquisizione di soluzioni protettive."
+color = "purple"
+description = "Ciò su cui poggia ogni applicazione: le integrazioni che portano dentro dati reali, un'AI che propone e cita mentre la decisione resta a una persona, un accesso aperto per script e agenti AI, e le librerie e l'hub multi-tenant che permettono a un fornitore di servire molte organizzazioni nello stesso modo."
 
 [[extra.modules]]
 name = "Connettori"
+group = "Integrazioni"
 status = "implemented"
 status_label = "Online"
-icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>'
-description = "Integrazioni native con gli strumenti di sicurezza e IT già in uso — EDR/XDR, SIEM, ITSM e gestori di asset e vulnerabilità — che sincronizzano automaticamente in resysto l'inventario degli host e i risultati delle vulnerabilità, mantenendo asset e postura cyber costantemente aggiornati senza inserimento manuale."
+images = [
+    "/images/features/screens/it/pl-connectors/available-connectors.webp",
+    "/images/features/screens/it/pl-connectors/connections.webp",
+    "/images/features/screens/it/pl-connectors/last-import.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>'
+description = "34 connettori verso gli strumenti che le organizzazioni usano già: endpoint ed EDR (CrowdStrike, SentinelOne, Microsoft Defender for Endpoint, Bitdefender, Sophos, Huntress, Fleet, NinjaOne, Wazuh), gestione delle vulnerabilità (Tenable, Qualys, Rapid7, Wiz), rete e rilevamento (Palo Alto Networks, Darktrace, Forescout, QRadar), identità e cloud (Active Directory, Microsoft 365, Azure, Google Workspace), CMDB e ITSM (ServiceNow, CMDBuild, GLPI), codice (GitHub, SonarQube, Snyk, DefectDojo), awareness (KnowBe4) e immutabilità dei backup su object storage S3. Ogni connessione appartiene a una sola organizzazione, legge la fonte pagina per pagina fino in fondo e mostra l'avanzamento in tempo reale."
+
+[[extra.modules]]
+name = "Collector on-premise"
+group = "Integrazioni"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/pl-collectors/list.webp",
+    "/images/features/screens/it/pl-collectors/detail.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>'
+description = "Una piccola sonda installata nella rete del cliente per le fonti che rispondono solo lì, come Active Directory o un apparato interno. Esegue gli stessi connettori e invia ciò che legge su una connessione solo in uscita: verso la rete del cliente non si apre nulla e non serve una VPN."
+
+[[extra.modules]]
+name = "Sorgenti documentali"
+group = "Integrazioni"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/pl-connectors/webdav-form-scope.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>'
+description = "I documenti su SharePoint, OneDrive, Google Drive, Dropbox, S3 e WebDAV vengono indicizzati e cercati dove si trovano, senza copiarli in resysto. Quando un documento cambia alla fonte, i rilievi che lo citano vengono segnalati per una nuova verifica."
+
+[[extra.modules]]
+name = "Motore AI"
+group = "Intelligenza artificiale"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/vciso-posture/analyze-many.webp",
+    "/images/features/screens/it/vciso-posture/notes.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>'
+description = "L'AI compila gli assessment, estrae i dati da documenti e fogli di calcolo, propone gap e remediation senza duplicarli e motiva ogni livello di maturità, citando ogni volta documento e pagina. Gira su modelli aperti, sui nostri server in Italia, e si limita a proporre: è una persona a confermare o correggere."
+
+[[extra.modules]]
+name = "Grafo della conoscenza"
+group = "Intelligenza artificiale"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/vciso-tprm/graph.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>'
+description = "Tutto ciò che la piattaforma tiene, non solo i documenti, è collegato in un grafo che ricostruisce com'è fatta davvero l'organizzazione. Le risposte tengono conto delle relazioni tra asset, servizi, persone, fornitori e controlli, non solo delle parole."
+
+[[extra.modules]]
+name = "Qualità dell'AI"
+group = "Intelligenza artificiale"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/pl-ai-quality/verdicts.webp",
+    "/images/features/screens/it/pl-ai-quality/extractions.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+description = "Quante volte negli ultimi dodici mesi le persone hanno confermato o corretto ciò che l'AI aveva proposto, per gli esiti degli assessment e per i dati estratti dai documenti. La proposta originale dell'AI resta accanto alla decisione umana."
+
+[[extra.modules]]
+name = "API e MCP per gli agenti AI"
+group = "Apertura"
+status = "implemented"
+status_label = "Online"
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>'
+description = "Ogni account può creare token API con cui script e agenti AI lavorano in resysto con i suoi stessi permessi. Gli assistenti che supportano MCP, come Claude, Codex o Cursor, si collegano con un token e usano direttamente le funzioni della piattaforma, con risultati paginati, limiti d'uso e un registro di ogni chiamata."
+
+[[extra.modules]]
+name = "Librerie normative"
+group = "Contenuti"
+status = "implemented"
+status_label = "Online"
+images = [
+    "/images/features/screens/it/hub-libraries/list.webp",
+    "/images/features/screens/it/hub-libraries/framework.webp",
+]
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg>'
+description = "Oltre 80 librerie pronte per la valutazione: la NIS 2 negli Stati membri che l'hanno recepita, ISO 27001, 22301 e 42001, NIST CSF 2.0, CIS Controls, IEC 62443, DORA, GDPR, AI Act, Cyber Resilience Act, Data Act e schemi nazionali come l'ENS spagnolo e le Misure minime AgID. Ognuna è mappata su un catalogo comune di requisiti e controlli, così un'evidenza raccolta una volta vale per tutti i framework."
+
+[[extra.modules]]
+name = "Hub multi-tenant"
+group = "Contenuti"
+status = "implemented"
+status_label = "Online"
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>'
+description = "La console per fornitori di servizi e gruppi: un tenant per cliente, modelli di documenti, librerie e scale di valutazione condivisi, il marketplace dei servizi e account limitabili ad alcune organizzazioni. I dati di ogni cliente restano nel suo tenant."
+
+[[extra.modules]]
+name = "Quattro lingue"
+group = "Contenuti"
+status = "implemented"
+status_label = "Online"
+icon = '<svg class="w-6 h-6 text-accent-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>'
+description = "Interfaccia, manuale, email e contenuti delle librerie in italiano, inglese, spagnolo e francese. L'AI scrive l'assessment nella lingua che scegliete, e date, orari e importi seguono la lingua e il fuso orario di chi legge."
 +++

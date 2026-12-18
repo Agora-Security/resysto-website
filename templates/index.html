@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "macros.html" as macros %}
 
 {% block content %}
 
@@ -37,6 +38,28 @@
         </div>
     </div>
 </section>
+
+{% if section.extra.hero_video %}
+<!-- Product in action -->
+<section id="in-action" class="container mx-auto px-6 pb-20">
+    <div class="max-w-5xl mx-auto">
+        {% if section.extra.in_action_title %}
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-8 text-center">{{ section.extra.in_action_title | safe }}</h2>
+        {% endif %}
+        {{ macros::demo_video(name=section.extra.hero_video, lang=lang, label=section.extra.in_action_title | default(value="resysto")) }}
+    </div>
+    {% if section.extra.showcase %}
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mt-12">
+        {% for clip in section.extra.showcase %}
+        <a href="{{ config.base_url }}{{ clip.url }}" class="group block">
+            {{ macros::demo_video(name=clip.video, lang=lang, label=clip.title) }}
+            <p class="mt-3 font-semibold text-gray-900 dark:text-white group-hover:text-accent-blue transition-colors">{{ clip.title }}</p>
+        </a>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endif %}
 
 <!-- Section Divider -->
 <div class="w-full max-w-5xl mx-auto my-6 px-6">
@@ -152,7 +175,7 @@
     <div class="text-center mt-12 mb-4">
         <button type="button" onclick="window.location.href='{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}about/'"
             class="interactive-element inline-block px-8 py-4 border-2 border-accent-purple text-accent-purple font-semibold rounded-lg hover:bg-accent-purple hover:text-dark-bg transition-all glow-purple cursor-pointer">
-            {% if lang == 'it' %}Scopri la nostra missione{% else %}Discover our mission{% endif %}
+            {{ trans(key="discover_mission", lang=lang) }}
         </button>
     </div>
 </section>
@@ -328,7 +351,7 @@
     <div class="text-center mt-12 mb-4 relative z-10">
         <button type="button" onclick="window.location.href='{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}roadmap/'"
             class="interactive-element inline-block px-8 py-4 border-2 border-accent-green text-accent-green font-semibold rounded-lg hover:bg-accent-green hover:text-dark-bg transition-all glow-green cursor-pointer">
-            {% if lang == 'it' %}Scopri la nostra Roadmap{% else %}Discover our Roadmap{% endif %}
+            {{ trans(key="discover_roadmap", lang=lang) }}
         </button>
     </div>
 </section>
@@ -379,9 +402,15 @@
                             {% endif %}
                         </div>
                     </div>
+                    {% if app.status and app.status == "progress" %}
+                    <span class="status-badge status-progress text-xs px-2 py-0.5 rounded-full flex-shrink-0">
+                        {{ trans(key="status_in_progress", lang=lang) }}
+                    </span>
+                    {% else %}
                     <span class="status-badge status-implemented text-xs px-2 py-0.5 rounded-full flex-shrink-0">
                         {{ trans(key="status_active", lang=lang) }}
                     </span>
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
@@ -452,7 +481,7 @@
                 </button>
                 <button type="button" onclick="window.location.href='{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}blog/'"
                     class="interactive-element px-10 py-5 border-2 border-accent-purple text-accent-purple font-semibold text-lg rounded-lg hover:bg-accent-purple hover:text-dark-bg transition-all glow-purple cursor-pointer">
-                    {% if lang == 'it' %}Leggi gli Insights{% else %}Read our Insights{% endif %}
+                    {{ trans(key="read_insights", lang=lang) }}
                 </button>
             </div>
             <p class="text-sm text-gray-500 dark:text-gray-500 mt-6">

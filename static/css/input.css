@@ -1213,3 +1213,40 @@ svg {
   src: url('/fonts/space-grotesk-700-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Blog article body. No typography plugin is loaded, so the markdown output
+   (h2, p, ul, img, blockquote, figure) is styled here. In @layer components so
+   utilities on the wrapper can still override it. */
+@layer components {
+    .blog-prose { font-size: 1.125rem; line-height: 1.8; }
+    .blog-prose > * + * { margin-top: 1.25em; }
+    .blog-prose h2 {
+        font-family: var(--font-heading); font-weight: 700; font-size: 1.75rem; line-height: 1.25;
+        margin-top: 2.5em; padding-top: 1.25em; border-top: 1px solid var(--color-light-border);
+        color: #111827;
+    }
+    .dark .blog-prose h2 { color: #fff; border-top-color: var(--color-dark-border); }
+    .blog-prose h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.3rem; margin-top: 1.8em; }
+    .blog-prose h2 + *, .blog-prose h3 + * { margin-top: 0.75em; }
+    .blog-prose strong { font-weight: 600; color: #111827; }
+    .dark .blog-prose strong { color: #fff; }
+    .blog-prose a { color: var(--color-accent-blue); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .blog-prose a:hover { color: var(--color-accent-green); }
+    .blog-prose ul, .blog-prose ol { padding-left: 1.4em; }
+    .blog-prose ul { list-style: disc; }
+    .blog-prose ol { list-style: decimal; }
+    .blog-prose li + li { margin-top: 0.5em; }
+    .blog-prose li::marker { color: var(--color-accent-green); }
+    .blog-prose img {
+        width: 100%; border-radius: 1rem; border: 1px solid rgb(55 141 255 / 0.3);
+        box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5);
+    }
+    .blog-prose p:has(> img:only-child) { margin-top: 2em; margin-bottom: 0.4em; }
+    .blog-prose p:has(> img:only-child) + p > em:only-child {
+        display: block; text-align: center; font-size: 0.9rem; font-style: normal; color: #6b7280;
+    }
+    .blog-prose blockquote {
+        border-left: 4px solid var(--color-accent-green); padding: 0.75em 1.25em; border-radius: 0 0.75rem 0.75rem 0;
+        background: rgb(0 211 187 / 0.08); font-size: 1.15rem;
+    }
+    .blog-prose blockquote > * + * { margin-top: 0.6em; }
+}

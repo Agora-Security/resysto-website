@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "macros.html" as macros %}
 
 {% block content %}
 
@@ -15,6 +16,11 @@
             {{ page.extra.description }}
         </p>
     </div>
+    {% if page.extra.video %}
+    <div class="max-w-5xl mt-10">
+        {{ macros::demo_video(name=page.extra.video, lang=lang, label=page.extra.name) }}
+    </div>
+    {% endif %}
 </section>
 
 <!-- Application Modules Section -->
@@ -26,12 +32,38 @@
         {% set total_count = page.extra.modules | length %}
         <div class="sticky top-24 space-y-8" id="modules-sidebar">
 
+            {% set first_module = page.extra.modules | first %}
+            {% if first_module.group %}
+            {% set groups = page.extra.modules | map(attribute="group") | unique %}
+            {% for group in groups %}
+            <div class="space-y-2">
+                <h3 class="px-2 mb-3 text-xs font-semibold uppercase tracking-widest text-accent-{{ page.extra.color | default(value='green') }}">
+                    {{ group }}
+                </h3>
+                {% for module in page.extra.modules %}
+                {% if module.group == group %}
+                <button onclick="selectModule('{{ loop.index0 }}')" id="tab-btn-{{ loop.index0 }}"
+                    class="module-tab-btn w-full text-left px-5 py-4 rounded-xl transition-all duration-200 flex items-center justify-between group cursor-pointer focus:outline-none{% if loop.first %} is-active{% endif %}">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 group-hover:bg-white dark:group-hover:bg-gray-700 transition-colors">
+                            {{ module.icon | safe }}
+                        </div>
+                        <span class="font-semibold">{{ module.name }}</span>
+                    </div>
+                    <span class="w-2 h-2 rounded-full {% if module.status == "implemented" %}bg-emerald-500{% else %}bg-accent-purple{% endif %}" title="{{ module.status_label }}"></span>
+                </button>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+            {% else %}
             <!-- Group 1: Implemented & online -->
             {% if implemented_count > 0 %}
             <div class="space-y-2">
                 <h3 class="flex items-center gap-2 px-2 mb-3 text-xs font-semibold uppercase tracking-widest text-accent-green">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    {% if lang == 'it' %}Online{% else %}Online{% endif %}
+                    {{ trans(key="status_active", lang=lang) }}
                 </h3>
                 {% for module in page.extra.modules %}
                 {% if module.status == "implemented" %}
@@ -63,7 +95,7 @@
             <div class="space-y-2">
                 <h3 class="flex items-center gap-2 px-2 mb-3 text-xs font-semibold uppercase tracking-widest text-accent-purple">
                     <span class="w-2 h-2 rounded-full bg-accent-purple"></span>
-                    {% if lang == 'it' %}In Sviluppo{% else %}In Development{% endif %}
+                    {{ trans(key="in_development", lang=lang) }}
                 </h3>
                 {% for module in page.extra.modules %}
                 {% if module.status != "implemented" %}
@@ -88,6 +120,7 @@
                 {% endif %}
                 {% endfor %}
             </div>
+            {% endif %}
             {% endif %}
         </div>
     </aside>
@@ -124,6 +157,12 @@
                     {{ module.description }}
                 </p>
             </div>
+
+            {% if module.video %}
+            <div class="mb-8">
+                {{ macros::demo_video(name=module.video, lang=lang, label=module.name) }}
+            </div>
+            {% endif %}
 
             <!-- Media Gallery -->
             {% if module.images %}

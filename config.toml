@@ -18,8 +18,29 @@ taxonomies = [
 
 # Language configurations
 # English is the default language, so its config goes at the base level
-# Italian is the secondary language
+# Italian, Spanish and French are served under /it/, /es/ and /fr/.
+# Keep extra.languages below in sync when adding or removing one.
 [languages.it]
+generate_feeds = true
+build_search_index = true
+taxonomies = [
+  { name = "tags", rss = true },
+  { name = "audience", rss = false },
+  { name = "content_priority", rss = false },
+  { name = "layout_type", rss = false },
+]
+
+[languages.es]
+generate_feeds = true
+build_search_index = true
+taxonomies = [
+  { name = "tags", rss = true },
+  { name = "audience", rss = false },
+  { name = "content_priority", rss = false },
+  { name = "layout_type", rss = false },
+]
+
+[languages.fr]
 generate_feeds = true
 build_search_index = true
 taxonomies = [
@@ -32,6 +53,16 @@ taxonomies = [
 # Translations for UI elements
 [translations]
 # English translations (default language)
+posted_on = "Published on"
+by = "by"
+about_author = "About the author"
+privacy_policy = "Privacy Policy"
+cookie_policy = "Cookie Policy"
+related_topics = "Related Topics:"
+back_to_blog = "Back to Blog"
+article_technical = "Technical"
+article_informative = "Informative"
+product_by = "A product developed by"
 home = "Home"
 features = "Features"
 roadmap = "Roadmap"
@@ -45,9 +76,49 @@ terms = "Terms"
 language = "Language"
 status_active = "Online"
 status_in_progress = "Developing"
+language_name = "English"
+og_locale = "en_US"
+meta_keywords_extra = ""
+platform_services = "Platform Services"
+footer_tagline = "Central Cyber Resilience platform to govern and manage cybersecurity and data protection processes."
+footer_solutions = "Solutions"
+footer_company = "Company"
+footer_resources = "Resources & Contact"
+request_access = "Request Access"
+all_features = "All features"
+in_development = "In Development"
+subscribe_rss = "Subscribe via RSS"
+explore_modules = "Explore modules"
+explore_services = "Explore services"
+discover_mission = "Discover our mission"
+discover_roadmap = "Discover our Roadmap"
+read_insights = "Read our Insights"
+about_mark_title = "The name &amp; the mark"
+about_mark_intro = '''Every part of <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> means something — the name and the mark tell the same story.'''
+about_res = '''from <strong class="text-gray-900 dark:text-white">resilient</strong> — security that bends without breaking.'''
+about_y = '''for <strong class="text-gray-900 dark:text-white">Cyber</strong> — the digital domain we defend.'''
+about_sto = '''from <strong class="text-gray-900 dark:text-white">estote parati</strong>, the Scout motto &ldquo;be prepared&rdquo; — readiness by design.'''
+about_hexagon_title = "Hexagon"
+about_hexagon_text = "Protection &amp; structure: a security cell, auditable by design."
+about_curved_y_title = "The curved &ldquo;y&rdquo;"
+about_curved_y_text = '''Cyber — the letter at the heart of res<span class="text-accent-green">y</span>sto.'''
+about_curves_title = "Curves reaching up"
+about_curves_text = "Readiness &amp; resilience — <em>estote parati</em>, recover and reach higher."
+about_lines_title = "Straight &amp; curved"
+about_lines_text = "The hexagon&rsquo;s rigour meets the human, organic stroke of the &ldquo;y&rdquo;."
 
 [languages.it.translations]
 # Italian translations
+posted_on = "Pubblicato il"
+by = "da"
+about_author = "L'autore"
+privacy_policy = "Informativa privacy"
+cookie_policy = "Cookie policy"
+related_topics = "Argomenti correlati:"
+back_to_blog = "Torna al blog"
+article_technical = "Tecnico"
+article_informative = "Informativo"
+product_by = "Un prodotto sviluppato da"
 home = "Home"
 features = "Caratteristiche"
 roadmap = "Roadmap"
@@ -61,6 +132,148 @@ terms = "Termini"
 language = "Lingua"
 status_active = "Online"
 status_in_progress = "In sviluppo"
+language_name = "Italiano"
+og_locale = "it_IT"
+meta_keywords_extra = "piattaforma cybersecurity, gestione incidenti, conformità sicurezza"
+platform_services = "Servizi Piattaforma"
+footer_tagline = "Piattaforma centrale di Cyber Resilience per governare e gestire processi e strumenti di cybersecurity."
+footer_solutions = "Soluzioni"
+footer_company = "Azienda"
+footer_resources = "Risorse e Contatti"
+request_access = "Richiedi Accesso"
+all_features = "Tutte le funzionalità"
+in_development = "In Sviluppo"
+subscribe_rss = "Iscriviti via RSS"
+explore_modules = "Esplora moduli"
+explore_services = "Esplora servizi"
+discover_mission = "Scopri la nostra missione"
+discover_roadmap = "Scopri la nostra Roadmap"
+read_insights = "Leggi gli Insights"
+about_mark_title = "Il nome e il simbolo"
+about_mark_intro = '''Ogni parte di <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> ha un significato: il nome e il simbolo raccontano la stessa storia.'''
+about_res = '''da <strong class="text-gray-900 dark:text-white">resiliente</strong> — una sicurezza che si piega senza spezzarsi.'''
+about_y = '''per <strong class="text-gray-900 dark:text-white">Cyber</strong> — il dominio digitale che difendiamo.'''
+about_sto = '''da <strong class="text-gray-900 dark:text-white">estote parati</strong>, il motto scout «siate preparati» — pronti per definizione.'''
+about_hexagon_title = "Esagono"
+about_hexagon_text = "Protezione e struttura: una cella di sicurezza, verificabile per natura."
+about_curved_y_title = "La «y» curva"
+about_curved_y_text = '''Cyber — la lettera al centro di res<span class="text-accent-green">y</span>sto.'''
+about_curves_title = "Le curve verso l'alto"
+about_curves_text = "Prontezza e resilienza — <em>estote parati</em>, recuperare e risalire."
+about_lines_title = "Rette e curve"
+about_lines_text = "La struttura rigorosa dell'esagono incontra il tratto umano della «y»."
+
+[languages.es.translations]
+# Spanish translations
+posted_on = "Publicado el"
+by = "por"
+about_author = "Sobre el autor"
+privacy_policy = "Política de privacidad"
+cookie_policy = "Política de cookies"
+related_topics = "Temas relacionados:"
+back_to_blog = "Volver al blog"
+article_technical = "Técnico"
+article_informative = "Informativo"
+product_by = "Un producto desarrollado por"
+home = "Inicio"
+features = "Funcionalidades"
+roadmap = "Hoja de ruta"
+partners = "Partners"
+blog = "Blog"
+about = "Quiénes somos"
+access = "Acceso"
+contact = "Contacto"
+privacy = "Privacidad"
+terms = "Términos"
+language = "Idioma"
+status_active = "Disponible"
+status_in_progress = "En desarrollo"
+language_name = "Español"
+og_locale = "es_ES"
+meta_keywords_extra = "plataforma de ciberseguridad, gestión de incidentes, cumplimiento de seguridad"
+platform_services = "Servicios de la plataforma"
+footer_tagline = "Plataforma central de Cyber Resilience para gobernar y gestionar los procesos y las herramientas de ciberseguridad."
+footer_solutions = "Soluciones"
+footer_company = "Empresa"
+footer_resources = "Recursos y contacto"
+request_access = "Solicitar acceso"
+all_features = "Todas las funcionalidades"
+in_development = "En desarrollo"
+subscribe_rss = "Suscríbase por RSS"
+explore_modules = "Explorar módulos"
+explore_services = "Explorar servicios"
+discover_mission = "Descubra nuestra misión"
+discover_roadmap = "Descubra nuestra hoja de ruta"
+read_insights = "Lea nuestros artículos"
+about_mark_title = "El nombre y el símbolo"
+about_mark_intro = '''Cada parte de <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> tiene un significado: el nombre y el símbolo cuentan la misma historia.'''
+about_res = '''de <strong class="text-gray-900 dark:text-white">resiliente</strong> — una seguridad que se dobla sin romperse.'''
+about_y = '''por <strong class="text-gray-900 dark:text-white">Cyber</strong> — el dominio digital que defendemos.'''
+about_sto = '''de <strong class="text-gray-900 dark:text-white">estote parati</strong>, el lema scout «estad preparados» — preparados por definición.'''
+about_hexagon_title = "Hexágono"
+about_hexagon_text = "Protección y estructura: una celda de seguridad, verificable por naturaleza."
+about_curved_y_title = "La «y» curva"
+about_curved_y_text = '''Cyber — la letra en el centro de res<span class="text-accent-green">y</span>sto.'''
+about_curves_title = "Curvas hacia arriba"
+about_curves_text = "Preparación y resiliencia — <em>estote parati</em>, recuperarse y llegar más alto."
+about_lines_title = "Rectas y curvas"
+about_lines_text = "El rigor del hexágono se encuentra con el trazo humano y orgánico de la «y»."
+
+[languages.fr.translations]
+# French translations
+posted_on = "Publié le"
+by = "par"
+about_author = "À propos de l'auteur"
+privacy_policy = "Politique de confidentialité"
+cookie_policy = "Politique de cookies"
+related_topics = "Sujets connexes :"
+back_to_blog = "Retour au blog"
+article_technical = "Technique"
+article_informative = "Informatif"
+product_by = "Un produit développé par"
+home = "Accueil"
+features = "Fonctionnalités"
+roadmap = "Feuille de route"
+partners = "Partenaires"
+blog = "Blog"
+about = "À propos"
+access = "Accès"
+contact = "Contact"
+privacy = "Confidentialité"
+terms = "Conditions"
+language = "Langue"
+status_active = "En ligne"
+status_in_progress = "En développement"
+language_name = "Français"
+og_locale = "fr_FR"
+meta_keywords_extra = "plateforme de cybersécurité, gestion des incidents, conformité de la sécurité"
+platform_services = "Services de la plateforme"
+footer_tagline = "Plateforme centrale de Cyber Resilience pour piloter et gérer les processus et les outils de cybersécurité."
+footer_solutions = "Solutions"
+footer_company = "Entreprise"
+footer_resources = "Ressources et contact"
+request_access = "Demander un accès"
+all_features = "Toutes les fonctionnalités"
+in_development = "En développement"
+subscribe_rss = "S'abonner via RSS"
+explore_modules = "Explorer les modules"
+explore_services = "Explorer les services"
+discover_mission = "Découvrez notre mission"
+discover_roadmap = "Découvrez notre feuille de route"
+read_insights = "Lire nos analyses"
+about_mark_title = "Le nom et le symbole"
+about_mark_intro = '''Chaque partie de <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> a un sens : le nom et le symbole racontent la même histoire.'''
+about_res = '''de <strong class="text-gray-900 dark:text-white">résilient</strong> — une sécurité qui plie sans rompre.'''
+about_y = '''pour <strong class="text-gray-900 dark:text-white">Cyber</strong> — le domaine numérique que nous défendons.'''
+about_sto = '''de <strong class="text-gray-900 dark:text-white">estote parati</strong>, la devise scoute « soyez prêts » — prêts par conception.'''
+about_hexagon_title = "Hexagone"
+about_hexagon_text = "Protection et structure : une cellule de sécurité, vérifiable par nature."
+about_curved_y_title = "Le « y » courbe"
+about_curved_y_text = '''Cyber — la lettre au cœur de res<span class="text-accent-green">y</span>sto.'''
+about_curves_title = "Des courbes vers le haut"
+about_curves_text = "Préparation et résilience — <em>estote parati</em>, se relever et viser plus haut."
+about_lines_title = "Droites et courbes"
+about_lines_text = "La rigueur de l'hexagone rencontre le tracé humain et organique du « y »."
 
 [markdown.highlighting]
 enabled = true
@@ -73,6 +286,11 @@ default_image = "/images/og-default.svg"
 canonical_base = "https://resysto.ai"
 company_name = "Agora Security"
 contact_email = "support@resysto.io"
+
+# Every configured language, default first, in the order the language
+# switcher lists them. Zola exposes config.languages as an unordered map
+# without the default language, so templates loop over this list instead.
+languages = ["en", "it", "es", "fr"]
 
 # Layout configuration
 default_layout_type = "content_heavy"
@@ -107,6 +325,13 @@ keywords = [
   "NIST CSF",
   "cybersecurity governance"
 ]
+
+# Blog authors, referenced by `author_id` in a post's [extra].
+[extra.authors.matteo-brunati]
+name = "Matteo Brunati"
+role = "CEO, Agorà Security"
+avatar = "/images/authors/matteo-brunati.webp"
+linkedin = "https://www.linkedin.com/in/matteo-brunati-36820048/"
 
 [extra.nav]
 items = [

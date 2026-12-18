@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "macros.html" as macros %}
 
 {% block content %}
 {% set p = page | default(value=section) %}
@@ -25,11 +26,53 @@
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M6.18 15.64a2.18 2.18 0 012.18 2.18C8.36 19 7.38 20 6.18 20S4 19 4 17.82a2.18 2.18 0 012.18-2.18zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z" />
             </svg>
-            <span>{% if lang == 'it' %}Iscriviti via RSS{% else %}Subscribe via RSS{% endif %}</span>
+            <span>{{ trans(key="subscribe_rss", lang=lang) }}</span>
         </a>
     </div>
 </section>
 
+<!-- Posts -->
+{% set posts = section.pages | default(value=[]) %}
+{% if posts | length > 0 %}
+<section class="container mx-auto px-6 pb-24">
+    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        {% for post in posts %}
+        {% set author = false %}
+        {% if post.extra.author_id and config.extra.authors[post.extra.author_id] %}{% set author = config.extra.authors[post.extra.author_id] %}{% endif %}
+        <a href="{{ post.permalink }}" class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 dark:border-dark-border bg-white/70 dark:bg-dark-surface/60 shadow-lg hover:border-accent-blue hover:shadow-neon-blue transition-all duration-300">
+            {% if post.extra.cover %}
+            <div class="aspect-[16/9] overflow-hidden bg-dark-bg">
+                <img src="{{ post.extra.cover }}" alt="{{ post.extra.cover_alt | default(value=post.title) }}" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500">
+            </div>
+            {% else %}
+            <div class="aspect-[16/9] flex items-center justify-center bg-gradient-to-br from-accent-blue/20 via-accent-purple/10 to-accent-green/20">
+                {{ macros::logo_mark(class="h-20 w-20 text-gray-900 dark:text-white") }}
+            </div>
+            {% endif %}
+            <div class="flex flex-col flex-grow p-6">
+                {% if post.extra.tags %}
+                <div class="flex flex-wrap gap-2 mb-3">
+                    {% for tag in post.extra.tags %}<span class="px-2.5 py-0.5 text-xs font-medium bg-accent-green/10 text-accent-green border border-accent-green/20 rounded-full">{{ tag }}</span>{% endfor %}
+                </div>
+                {% endif %}
+                <h2 class="text-2xl font-heading font-bold leading-snug mb-3 text-gray-900 dark:text-white group-hover:text-accent-blue transition-colors">{{ post.title }}</h2>
+                {% if post.description %}
+                <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">{{ post.description }}</p>
+                {% endif %}
+                <div class="mt-auto flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                    {% if author %}
+                    <img src="{{ author.avatar }}" alt="{{ author.name }}" width="32" height="32" class="w-8 h-8 rounded-full object-cover">
+                    <span><span class="font-medium text-gray-800 dark:text-gray-200">{{ author.name }}</span> · {{ post.date | date(format="%e %B %Y", locale=trans(key="og_locale", lang=lang)) }}</span>
+                    {% else %}
+                    <span>{{ post.extra.author | default(value="The Resysto Team") }} · {{ post.date | date(format="%e %B %Y", locale=trans(key="og_locale", lang=lang)) }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
 <!-- Coming Soon Section -->
 <section class="container mx-auto px-6 py-12 mb-20">
     <div class="max-w-3xl mx-auto text-center">
@@ -52,5 +95,7 @@
         </div>
     </div>
 </section>
+
+{% endif %}
 
 {% endblock content %}

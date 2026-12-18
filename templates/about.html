@@ -60,10 +60,10 @@
     <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-accent-purple/5 dark:bg-accent-purple/10 rounded-full blur-[100px] pointer-events-none -z-10"></div>
     <div class="max-w-4xl mx-auto">
         <h2 class="text-4xl font-heading font-bold mb-4 text-gray-900 dark:text-white">
-            {% if lang == 'it' %}Il nome e il simbolo{% else %}The name &amp; the mark{% endif %}
+            {{ trans(key="about_mark_title", lang=lang) | safe }}
         </h2>
         <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed mb-10 max-w-3xl">
-            {% if lang == 'it' %}Ogni parte di <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> ha un significato: il nome e il simbolo raccontano la stessa storia.{% else %}Every part of <span class="font-semibold">res<span class="text-accent-green">y</span>sto</span> means something — the name and the mark tell the same story.{% endif %}
+            {{ trans(key="about_mark_intro", lang=lang) | safe }}
         </p>
 
         <div class="grid md:grid-cols-2 gap-8 items-stretch bg-gradient-to-br from-accent-green/10 via-white/80 to-white/90 dark:from-accent-green/10 dark:via-dark-surface/90 dark:to-dark-surface backdrop-blur-xl border border-accent-green/30 dark:border-accent-green/40 rounded-2xl p-8 md:p-10 shadow-lg">
@@ -76,15 +76,15 @@
             <div class="flex flex-col justify-center gap-6">
                 <div class="flex items-baseline gap-4">
                     <span class="font-heading text-2xl font-bold text-gray-900 dark:text-white w-12 flex-shrink-0">res</span>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{% if lang == 'it' %}da <strong class="text-gray-900 dark:text-white">resiliente</strong> — una sicurezza che si piega senza spezzarsi.{% else %}from <strong class="text-gray-900 dark:text-white">resilient</strong> — security that bends without breaking.{% endif %}</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{{ trans(key="about_res", lang=lang) | safe }}</p>
                 </div>
                 <div class="flex items-baseline gap-4">
                     <span class="font-heading text-2xl font-bold text-accent-green w-12 flex-shrink-0">y</span>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{% if lang == 'it' %}per <strong class="text-gray-900 dark:text-white">Cyber</strong> — il dominio digitale che difendiamo.{% else %}for <strong class="text-gray-900 dark:text-white">Cyber</strong> — the digital domain we defend.{% endif %}</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{{ trans(key="about_y", lang=lang) | safe }}</p>
                 </div>
                 <div class="flex items-baseline gap-4">
                     <span class="font-heading text-2xl font-bold text-gray-900 dark:text-white w-12 flex-shrink-0">sto</span>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{% if lang == 'it' %}da <strong class="text-gray-900 dark:text-white">estote parati</strong>, il motto scout «siate preparati» — pronti per definizione.{% else %}from <strong class="text-gray-900 dark:text-white">estote parati</strong>, the Scout motto &ldquo;be prepared&rdquo; — readiness by design.{% endif %}</p>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">{{ trans(key="about_sto", lang=lang) | safe }}</p>
                 </div>
             </div>
         </div>
@@ -92,20 +92,20 @@
         <!-- What the mark encodes -->
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
             <div class="bg-white/60 dark:bg-dark-surface/40 backdrop-blur-sm border border-gray-200 dark:border-dark-border/70 rounded-xl p-5">
-                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{% if lang == 'it' %}Esagono{% else %}Hexagon{% endif %}</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{% if lang == 'it' %}Protezione e struttura: una cella di sicurezza, verificabile per natura.{% else %}Protection &amp; structure: a security cell, auditable by design.{% endif %}</p>
+                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{{ trans(key="about_hexagon_title", lang=lang) | safe }}</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ trans(key="about_hexagon_text", lang=lang) | safe }}</p>
             </div>
             <div class="bg-white/60 dark:bg-dark-surface/40 backdrop-blur-sm border border-gray-200 dark:border-dark-border/70 rounded-xl p-5">
-                <h4 class="font-heading font-semibold text-accent-green mb-1.5">{% if lang == 'it' %}La «y» curva{% else %}The curved &ldquo;y&rdquo;{% endif %}</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{% if lang == 'it' %}Cyber — la lettera al centro di res<span class="text-accent-green">y</span>sto.{% else %}Cyber — the letter at the heart of res<span class="text-accent-green">y</span>sto.{% endif %}</p>
+                <h4 class="font-heading font-semibold text-accent-green mb-1.5">{{ trans(key="about_curved_y_title", lang=lang) | safe }}</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ trans(key="about_curved_y_text", lang=lang) | safe }}</p>
             </div>
             <div class="bg-white/60 dark:bg-dark-surface/40 backdrop-blur-sm border border-gray-200 dark:border-dark-border/70 rounded-xl p-5">
-                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{% if lang == 'it' %}Le curve verso l'alto{% else %}Curves reaching up{% endif %}</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{% if lang == 'it' %}Prontezza e resilienza — <em>estote parati</em>, recuperare e risalire.{% else %}Readiness &amp; resilience — <em>estote parati</em>, recover and reach higher.{% endif %}</p>
+                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{{ trans(key="about_curves_title", lang=lang) | safe }}</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ trans(key="about_curves_text", lang=lang) | safe }}</p>
             </div>
             <div class="bg-white/60 dark:bg-dark-surface/40 backdrop-blur-sm border border-gray-200 dark:border-dark-border/70 rounded-xl p-5">
-                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{% if lang == 'it' %}Rette e curve{% else %}Straight &amp; curved{% endif %}</h4>
-                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{% if lang == 'it' %}La struttura rigorosa dell'esagono incontra il tratto umano della «y».{% else %}The hexagon&rsquo;s rigour meets the human, organic stroke of the &ldquo;y&rdquo;.{% endif %}</p>
+                <h4 class="font-heading font-semibold text-gray-900 dark:text-white mb-1.5">{{ trans(key="about_lines_title", lang=lang) | safe }}</h4>
+                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ trans(key="about_lines_text", lang=lang) | safe }}</p>
             </div>
         </div>
     </div>

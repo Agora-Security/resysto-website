@@ -1,5 +1,6 @@
 +++
 title = "Beyond the Checkbox: Why We Built Resysto"
+description = "Why compliance should be a lever for growth, not a checklist: the idea behind resysto, built for SMEs, professional firms and local authorities."
 date = 2025-10-21
 template = "blog_page.html"
 

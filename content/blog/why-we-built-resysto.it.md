@@ -1,5 +1,6 @@
 +++
 title = "Oltre la spunta: perché abbiamo creato Resysto"
+description = "Perché la conformità dovrebbe essere una leva di crescita e non una lista di controllo: l'idea alla base di resysto, pensata per PMI, studi professionali ed enti locali."
 date = 2025-10-21
 template = "blog_page.html"
 

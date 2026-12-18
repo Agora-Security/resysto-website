@@ -1,4 +1,11 @@
-{% import "macros.html" as brand %}<!DOCTYPE html>
+{% import "macros.html" as brand %}{#
+  Language-neutral path handling. Zola's current_path carries the language
+  prefix (/it/features/) and, on a language home generated without content,
+  can lack the leading slash (es/). lang_prefix is "" for the default language
+  and "/<lang>" otherwise; base_path is current_path without it, always
+  starting with "/". translations lists the versions of this page or section
+  that exist (empty on taxonomy and 404 pages).
+#}{% set lang_prefix = "" %}{% if lang != config.default_language %}{% set lang_prefix = "/" ~ lang %}{% endif %}{% set raw_path = current_path | default(value="/") %}{% if raw_path is not starting_with("/") %}{% set raw_path = "/" ~ raw_path %}{% endif %}{% set base_path = raw_path %}{% if lang_prefix != "" and raw_path is starting_with(lang_prefix ~ "/") %}{% set lang_home = lang_prefix ~ "/" %}{% set path_tail = raw_path | trim_start_matches(pat=lang_home) %}{% set base_path = "/" ~ path_tail %}{% endif %}{% set translations = [] %}{% if page %}{% set translations = page.translations %}{% elif section %}{% set translations = section.translations %}{% endif %}<!DOCTYPE html>
 <html lang="{{ lang }}" class="dark">
 
 <head>
@@ -15,7 +22,7 @@
 
     <!-- SEO: Keywords -->
     <meta name="keywords"
-        content="cyber resilience, cybersecurity platform, data protection, GDPR, NIS2, vCISO, incident management, security compliance, ISO 27001, NIST CSF, security operations, cyber risk management, MSSP platform{% if lang == 'it' %}, piattaforma cybersecurity, gestione incidenti, conformità sicurezza{% endif %}" />
+        content="cyber resilience, cybersecurity platform, data protection, GDPR, NIS2, vCISO, incident management, security compliance, ISO 27001, NIST CSF, security operations, cyber risk management, MSSP platform{% set keywords_extra = trans(key="meta_keywords_extra", lang=lang) %}{% if keywords_extra != "" %}, {{ keywords_extra }}{% endif %}" />
 
     <!-- SEO: Author and Organization -->
     <meta name="author" content="Resysto" />
@@ -23,16 +30,16 @@
 
     <!-- SEO: Canonical URL -->
     <link rel="canonical"
-        href="{{ config.base_url }}{% if lang != config.default_language %}/{{ lang }}{% endif %}{{ current_path | default(value='/') }}" />
+        href="{{ config.base_url }}{{ raw_path }}" />
 
     <!-- SEO: Hreflang Tags for Multi-language Support -->
-    <link rel="alternate" hreflang="en" href="{{ config.base_url }}{{ current_path | default(value='/') | replace(from='/it', to='') | replace(from='/it/', to='/') }}" />
-    <link rel="alternate" hreflang="it" href="{{ config.base_url }}/it{{ current_path | default(value='/') | replace(from='/it', to='') | replace(from='/it/', to='') }}" />
-    <link rel="alternate" hreflang="x-default" href="{{ config.base_url }}{{ current_path | default(value='/') | replace(from='/it', to='') | replace(from='/it/', to='/') }}" />
+    {% for code in config.extra.languages %}{% for t in translations %}{% if t.lang == code %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ t.permalink }}" />{% if code == config.default_language %}
+    <link rel="alternate" hreflang="x-default" href="{{ t.permalink }}" />{% endif %}{% endif %}{% endfor %}{% endfor %}
 
     <!-- RSS Feed Auto-Discovery -->
     <link rel="alternate" type="application/atom+xml" title="Resysto Blog Feed" href="{{ config.base_url }}/blog/atom.xml" />
-    {% if lang == 'it' %}<link rel="alternate" type="application/atom+xml" title="Resysto Blog Feed (Italiano)" href="{{ config.base_url }}/it/blog/atom.xml" />{% endif %}
+    {% if lang != config.default_language %}<link rel="alternate" type="application/atom+xml" title="Resysto Blog Feed ({{ trans(key="language_name", lang=lang) }})" href="{{ config.base_url }}{{ lang_prefix }}/blog/atom.xml" />{% endif %}
 
     <!-- SEO: Open Graph Meta Tags (Facebook, LinkedIn) -->
     <meta property="og:type"
@@ -43,16 +50,14 @@
     <meta property="og:description"
         content="{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}" />
     <meta property="og:url"
-        content="{{ config.base_url }}{% if lang != config.default_language %}/{{ lang }}{% endif %}{{ current_path | default(value='/') }}" />
+        content="{{ config.base_url }}{{ raw_path }}" />
     <meta property="og:image"
         content="{% if page.extra.image %}{{ config.base_url }}{{ page.extra.image }}{% elif section.extra.image %}{{ config.base_url }}{{ section.extra.image }}{% else %}{{ config.base_url }}{{ config.extra.default_image }}{% endif %}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="{% if lang == 'it' %}it_IT{% else %}en_US{% endif %}" />
-    {% if lang == 'en' %}
-    <meta property="og:locale:alternate" content="it_IT" />{% endif %}
-    {% if lang == 'it' %}
-    <meta property="og:locale:alternate" content="en_US" />{% endif %}
+    <meta property="og:locale" content="{{ trans(key="og_locale", lang=lang) }}" />
+    {% for code in config.extra.languages %}{% if code != lang %}
+    <meta property="og:locale:alternate" content="{{ trans(key="og_locale", lang=code) }}" />{% endif %}{% endfor %}
 
     <!-- SEO: Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -105,7 +110,7 @@
       "name": "Resysto",
       "url": "{{ config.base_url }}",
       "description": "{{ config.description }}",
-      "inLanguage": ["en", "it"],
+      "inLanguage": {{ config.extra.languages | json_encode | safe }},
       "potentialAction": {
         "@type": "SearchAction",
         "target": "{{ config.base_url }}/search?q={search_term_string}",
@@ -121,7 +126,7 @@
       "@type": "{% if page.extra.schema_type %}{{ page.extra.schema_type }}{% else %}WebPage{% endif %}",
       "name": "{% if page.title %}{{ page.title }}{% elif section.title %}{{ section.title }}{% else %}Resysto{% endif %}",
       "description": "{% if page.description %}{{ page.description }}{% elif section.description %}{{ section.description }}{% else %}{{ config.description }}{% endif %}",
-      "url": "{{ config.base_url }}{% if lang != config.default_language %}/{{ lang }}{% endif %}{{ current_path | default(value='/') }}",
+      "url": "{{ config.base_url }}{{ raw_path }}",
       "inLanguage": "{{ lang }}",
       "isPartOf": {
         "@type": "WebSite",
@@ -202,9 +207,11 @@
                             <!-- Invisible bridge to prevent hover loss -->
                             <div class="absolute -top-3 left-0 w-full h-4"></div>
                             <div class="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl shadow-xl overflow-hidden py-2">
-                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/vciso/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">vCISO</a>
-                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/incident-management/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">{% if lang == 'it' %}Gestione Incidenti{% else %}Incident Management{% endif %}</a>
-                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/platform-services/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">{% if lang == 'it' %}Servizi Piattaforma{% else %}Platform Services{% endif %}</a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberboard/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">CyberBoard</a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cybergov/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">CyberGov</a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberops/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">CyberOps</a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberdev/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">CyberDev</a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/platform-services/" class="block px-4 py-2.5 text-sm text-gray-700 dark:text-gray-300 hover:bg-accent-blue/10 hover:text-accent-blue transition-colors">{{ trans(key="platform_services", lang=lang) }}</a>
                             </div>
                         </div>
                     </li>
@@ -268,16 +275,13 @@
                         </button>
                         <div id="language-menu"
                             class="hidden absolute right-0 mt-2 w-32 rounded-xl bg-white/95 dark:bg-dark-surface/95 backdrop-blur-md border border-gray-200 dark:border-dark-border/80 shadow-xl">
-                            <a href="#" id="lang-en"
-                                class="block px-4 py-2.5 text-sm hover:bg-gray-100 dark:hover:bg-dark-border transition-colors rounded-t-xl {% if lang == 'en' %}text-accent-blue font-semibold{% endif %}"
-                                data-lang="en">
-                                English
+                            {% for code in config.extra.languages %}{% set_global switch_href = config.base_url ~ "/" %}{% if code != config.default_language %}{% set_global switch_href = config.base_url ~ "/" ~ code ~ "/" %}{% endif %}{% for t in translations %}{% if t.lang == code %}{% set_global switch_href = t.permalink %}{% endif %}{% endfor %}
+                            <a href="{{ switch_href }}" id="lang-{{ code }}"
+                                class="block px-4 py-2.5 text-sm hover:bg-gray-100 dark:hover:bg-dark-border transition-colors{% if loop.first %} rounded-t-xl{% endif %}{% if loop.last %} rounded-b-xl{% endif %} {% if lang == code %}text-accent-blue font-semibold{% endif %}"
+                                data-lang="{{ code }}">
+                                {{ trans(key="language_name", lang=code) }}
                             </a>
-                            <a href="#" id="lang-it"
-                                class="block px-4 py-2.5 text-sm hover:bg-gray-100 dark:hover:bg-dark-border transition-colors rounded-b-xl {% if lang == 'it' %}text-accent-blue font-semibold{% endif %}"
-                                data-lang="it">
-                                Italiano
-                            </a>
+                            {% endfor %}
                         </div>
                     </div>
                 </div>
@@ -294,22 +298,30 @@
                     <li>
                         <div class="flex flex-col">
                             <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/"
-                                class="mobile-nav-link py-2 text-gray-700 dark:text-gray-300 hover:text-accent-blue transition-colors {% if current_path == '/features/' or current_path == '/it/features/' %}text-accent-blue font-bold{% endif %}"
+                                class="mobile-nav-link py-2 text-gray-700 dark:text-gray-300 hover:text-accent-blue transition-colors {% if base_path == '/features/' %}text-accent-blue font-bold{% endif %}"
                                 data-page="/features/">
                                 {{ trans(key="features", lang=lang) }}
                             </a>
                             <div class="pl-4 border-l-2 border-gray-100 dark:border-dark-border mt-1 space-y-1">
-                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/vciso/"
-                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/vciso' in current_path %}text-accent-blue font-medium{% endif %}">
-                                    vCISO
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberboard/"
+                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/cyberboard' in current_path %}text-accent-blue font-medium{% endif %}">
+                                    CyberBoard
                                 </a>
-                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/incident-management/"
-                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/incident-management' in current_path %}text-accent-blue font-medium{% endif %}">
-                                    {% if lang == 'it' %}Gestione Incidenti{% else %}Incident Management{% endif %}
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cybergov/"
+                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/cybergov' in current_path %}text-accent-blue font-medium{% endif %}">
+                                    CyberGov
+                                </a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberops/"
+                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/cyberops' in current_path %}text-accent-blue font-medium{% endif %}">
+                                    CyberOps
+                                </a>
+                                <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberdev/"
+                                    class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/cyberdev' in current_path %}text-accent-blue font-medium{% endif %}">
+                                    CyberDev
                                 </a>
                                 <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/platform-services/"
                                     class="mobile-nav-link block py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors {% if '/features/platform-services' in current_path %}text-accent-blue font-medium{% endif %}">
-                                    {% if lang == 'it' %}Servizi Piattaforma{% else %}Platform Services{% endif %}
+                                    {{ trans(key="platform_services", lang=lang) }}
                                 </a>
                             </div>
                         </div>
@@ -340,20 +352,20 @@
     </header>
 
     <main class="flex-grow">
-        {% if current_path and current_path != "/" and current_path != "/it/" %}
+        {% if current_path and base_path != "/" %}
         <div class="container mx-auto px-6 pt-8 pb-2">
             <nav class="flex text-sm text-gray-500 dark:text-gray-400 font-medium" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3">
                     <li class="inline-flex items-center">
-                        <a href="{{ config.base_url }}{% if lang == 'it' %}/it/{% else %}/{% endif %}" class="inline-flex items-center hover:text-accent-blue transition-colors">
+                        <a href="{{ config.base_url }}{{ lang_prefix }}/" class="inline-flex items-center hover:text-accent-blue transition-colors">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                             {{ trans(key="home", lang=lang) }}
                         </a>
                     </li>
-                    {% set path_parts = current_path | split(pat="/") %}
+                    {% set path_parts = base_path | split(pat="/") %}
                     {% set_global current_build_path = "" %}
                     {% for part in path_parts %}
-                        {% if part != "" and part != "it" %}
+                        {% if part != "" %}
                             {% set_global current_build_path = current_build_path ~ "/" ~ part %}
                             
                             {% set is_last = false %}
@@ -369,24 +381,28 @@
                             {% endif %}
                             
                             {% set clean_part = part | replace(from="-", to=" ") | capitalize %}
-                            {% if part == "vciso" %}{% set clean_part = "vCISO" %}
+                            {% if part == "cyberboard" %}{% set clean_part = "CyberBoard" %}
+                            {% elif part == "cybergov" %}{% set clean_part = "CyberGov" %}
+                            {% elif part == "cyberops" %}{% set clean_part = "CyberOps" %}
+                            {% elif part == "cyberdev" %}{% set clean_part = "CyberDev" %}
                             {% elif part == "features" %}{% set clean_part = trans(key="features", lang=lang) %}
                             {% elif part == "roadmap" %}{% set clean_part = trans(key="roadmap", lang=lang) %}
                             {% elif part == "partners" %}{% set clean_part = trans(key="partners", lang=lang) %}
                             {% elif part == "blog" %}{% set clean_part = trans(key="blog", lang=lang) %}
                             {% elif part == "about" %}{% set clean_part = trans(key="about", lang=lang) %}
                             {% elif part == "access" %}{% set clean_part = trans(key="access", lang=lang) %}
-                            {% elif part == "platform-services" %}{% if lang == 'it' %}{% set clean_part = "Servizi Piattaforma" %}{% else %}{% set clean_part = "Platform Services" %}{% endif %}
-                            {% elif part == "incident-management" %}{% if lang == 'it' %}{% set clean_part = "Gestione Incidenti" %}{% else %}{% set clean_part = "Incident Management" %}{% endif %}
+                            {% elif part == "platform-services" %}{% set clean_part = trans(key="platform_services", lang=lang) %}
                             {% endif %}
-                            
+                            {% if is_last and page and page.title and part != "cyberboard" and part != "cybergov" and part != "cyberops" and part != "cyberdev" and part != "platform-services" %}{% set clean_part = page.title | truncate(length=60) %}
+                            {% elif is_last and section and section.title and part in ["privacy", "cookie", "subprocessors"] %}{% set clean_part = section.title %}{% endif %}
+
                             <li>
                                 <div class="flex items-center">
                                     <svg class="w-4 h-4 text-gray-400 mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                                     {% if is_last %}
                                         <span class="ml-1 md:ml-2 text-gray-800 dark:text-gray-200">{{ clean_part }}</span>
                                     {% else %}
-                                        <a href="{{ config.base_url }}{% if lang == 'it' %}/it{% endif %}{{ current_build_path }}/" class="ml-1 md:ml-2 hover:text-accent-blue transition-colors">{{ clean_part }}</a>
+                                        <a href="{{ config.base_url }}{{ lang_prefix }}{{ current_build_path }}/" class="ml-1 md:ml-2 hover:text-accent-blue transition-colors">{{ clean_part }}</a>
                                     {% endif %}
                                 </div>
                             </li>
@@ -413,24 +429,26 @@
                         <span>{{ brand::wordmark() }}</span>
                     </a>
                     <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed max-w-xs">
-                        {% if lang == 'it' %}Piattaforma centrale di Cyber Resilience per governare e gestire processi e strumenti di cybersecurity.{% else %}Central Cyber Resilience platform to govern and manage cybersecurity and data protection processes.{% endif %}
+                        {{ trans(key="footer_tagline", lang=lang) }}
                     </p>
                 </div>
 
                 <!-- Solutions -->
                 <div>
-                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{% if lang == 'it' %}Soluzioni{% else %}Solutions{% endif %}</h4>
+                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{{ trans(key="footer_solutions", lang=lang) }}</h4>
                     <ul class="space-y-4 text-sm">
-                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/vciso/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">vCISO</a></li>
-                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/incident-management/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{% if lang == 'it' %}Gestione Incidenti{% else %}Incident Management{% endif %}</a></li>
-                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/platform-services/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{% if lang == 'it' %}Servizi di Piattaforma{% else %}Platform Services{% endif %}</a></li>
-                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{% if lang == 'it' %}Tutte le funzionalità{% else %}All features{% endif %}</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberboard/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">CyberBoard</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cybergov/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">CyberGov</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberops/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">CyberOps</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/cyberdev/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">CyberDev</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/platform-services/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{{ trans(key="platform_services", lang=lang) }}</a></li>
+                        <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}features/" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{{ trans(key="all_features", lang=lang) }}</a></li>
                     </ul>
                 </div>
 
                 <!-- Company -->
                 <div>
-                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{% if lang == 'it' %}Azienda{% else %}Company{% endif %}</h4>
+                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{{ trans(key="footer_company", lang=lang) }}</h4>
                     <ul class="space-y-4 text-sm">
                         <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}about" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{{ trans(key="about", lang=lang) }}</a></li>
                         <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}partners" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors">{{ trans(key="partners", lang=lang) }}</a></li>
@@ -441,7 +459,7 @@
 
                 <!-- Contact & Resources -->
                 <div>
-                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{% if lang == 'it' %}Risorse e Contatti{% else %}Resources & Contact{% endif %}</h4>
+                    <h4 class="text-gray-900 dark:text-white font-semibold mb-6 uppercase tracking-wider text-sm">{{ trans(key="footer_resources", lang=lang) }}</h4>
                     <ul class="space-y-4 text-sm">
                         <li><a href="mailto:support@resysto.io" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
@@ -449,7 +467,7 @@
                         </a></li>
                         <li><a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}access" class="text-gray-600 dark:text-gray-400 hover:text-accent-blue transition-colors flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
-                            {% if lang == 'it' %}Richiedi Accesso{% else %}Request Access{% endif %}
+                            {{ trans(key="request_access", lang=lang) }}
                         </a></li>
                     </ul>
                 </div>
@@ -458,11 +476,11 @@
             <!-- Bottom Bar -->
             <div class="pt-8 border-t border-gray-200 dark:border-dark-border flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-gray-500 dark:text-gray-500 text-xs text-center md:text-left">
-                    © 2024–2026 Resysto.io | A product developed by Agorà Security S.r.l. — P.IVA 04450760246
+                    © 2024–2026 Resysto.io | {{ trans(key="product_by", lang=lang) }} Agorà Security S.r.l. — P.IVA 04450760246
                 </p>
                 <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-500">
-                    <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}privacy/" class="hover:text-accent-blue transition-colors">Privacy Policy</a>
-                    <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}cookie/" class="hover:text-accent-blue transition-colors">Cookie Policy</a>
+                    <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}privacy/" class="hover:text-accent-blue transition-colors">{{ trans(key="privacy_policy", lang=lang) }}</a>
+                    <a href="{{config.base_url}}/{% if lang != config.default_language %}{{ lang }}/{% endif %}cookie/" class="hover:text-accent-blue transition-colors">{{ trans(key="cookie_policy", lang=lang) }}</a>
                 </div>
             </div>
         </div>
@@ -505,6 +523,7 @@
         // Active Navigation Highlighting
         (function () {
             const currentPath = window.location.pathname;
+            const langPrefix = {{ lang_prefix | json_encode | safe }};
             const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
 
             navLinks.forEach(link => {
@@ -515,7 +534,7 @@
                 // Check if current path matches
                 if (linkPath === '/') {
                     // Home page exact match
-                    if (currentPath === '/' || currentPath === '/it/' || currentPath === '/it') {
+                    if (currentPath === '/' || (langPrefix !== '' && (currentPath === langPrefix + '/' || currentPath === langPrefix))) {
                         link.classList.add('active-nav', 'text-accent-blue');
                     }
                 } else {
@@ -529,9 +548,10 @@
 
         // Browser Language Detection and Redirect
         (function () {
-            // Only run on the root/home page to avoid constant redirects
             const currentLang = '{{ lang }}';
-            const currentPath = window.location.pathname;
+            const defaultLang = '{{ config.default_language }}';
+            // Paths of the versions of this page that exist, by language
+            const translatedPaths = { {% for t in translations %}{{ t.lang | json_encode | safe }}: {{ t.permalink | replace(from=config.base_url, to="") | json_encode | safe }}{% if not loop.last %}, {% endif %}{% endfor %} };
 
             // Check if user has manually selected a language (stored in localStorage)
             const userSelectedLang = localStorage.getItem('userSelectedLanguage');
@@ -541,45 +561,20 @@
                 const browserLang = navigator.language || navigator.userLanguage;
                 const primaryLang = browserLang.split('-')[0].toLowerCase();
 
-                // If browser is Italian and we're not already on Italian version
-                if (primaryLang === 'it' && currentLang !== 'it') {
-                    // Check if we're on a page that has an Italian version
-                    if (currentPath === '/' || currentPath === '') {
-                        window.location.href = '/it/';
-                    } else if (!currentPath.startsWith('/it/')) {
-                        // Convert current path to Italian version
-                        window.location.href = '/it' + currentPath;
-                    }
+                // A browser in a non-default site language goes to that version of the page,
+                // when it exists; every other browser stays on the default language
+                const target = translatedPaths[primaryLang];
+                if (primaryLang !== defaultLang && primaryLang !== currentLang && target) {
+                    window.location.href = target;
                 }
-                // For all other languages, stay on English (default)
             }
         })();
 
         // Language Switcher Script
         const languageToggle = document.getElementById('language-toggle');
         const languageMenu = document.getElementById('language-menu');
-        const currentLang = '{{ lang }}';
 
         if (languageToggle && languageMenu) {
-            // Set up correct language URLs based on current page
-            const currentPath = window.location.pathname;
-            const langEnLink = document.getElementById('lang-en');
-            const langItLink = document.getElementById('lang-it');
-
-            if (langEnLink && langItLink) {
-                // Calculate the correct URLs for language switching
-                if (currentLang === 'it') {
-                    // Remove /it from the path for English
-                    const enPath = currentPath.replace(/^\/it(\/|$)/, '/');
-                    langEnLink.href = enPath || '/';
-                    langItLink.href = currentPath;
-                } else {
-                    // Add /it to the path for Italian
-                    langEnLink.href = currentPath;
-                    langItLink.href = '/it' + currentPath;
-                }
-            }
-
             languageToggle.addEventListener('click', function (e) {
                 e.stopPropagation();
                 languageMenu.classList.toggle('hidden');
@@ -699,6 +694,7 @@
             }, { passive: true });
         }
     </script>
+    <script src="{{ get_url(path='js/demo-video.js') }}" defer></script>
 </body>
 
 </html>

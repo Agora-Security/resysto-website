@@ -17,3 +17,24 @@
 
 {# Monolithic wordmark with the single teal "y" (y = Cyber). #}
 {% macro wordmark() %}<span class="text-gray-900 dark:text-white">res</span><span class="text-accent-green">y</span><span class="text-gray-900 dark:text-white">sto</span>{% endmacro wordmark %}
+
+{# Short muted product clip with captions in the reader's language.
+   Expects, under static/videos/: <name>.mp4 (H.264), <name>.webm (VP9),
+   <name>.webp (poster) and <name>.<lang>.vtt for every site language.
+   Loaded only when it scrolls into view and paused when it leaves; with
+   prefers-reduced-motion it shows the poster and the controls instead.
+   The captions are drawn by static/js/demo-video.js from the WebVTT
+   track, so a single video file serves all four languages. #}
+{% macro demo_video(name, lang, label, class="") %}
+<figure class="demo-video relative overflow-hidden rounded-2xl shadow-xl border border-accent-blue/30 dark:border-accent-blue/40 bg-black {{ class }}">
+    <video class="block w-full h-auto" muted loop playsinline preload="none"
+        poster="/videos/{{ name }}.webp" aria-label="{{ label }}" data-demo-video>
+        <source data-src="/videos/{{ name }}.webm" type="video/webm">
+        <source data-src="/videos/{{ name }}.mp4" type="video/mp4">
+        <track kind="captions" srclang="{{ lang }}" src="/videos/{{ name }}.{{ lang }}.vtt" default>
+    </video>
+    <figcaption class="demo-video-caption pointer-events-none absolute inset-x-0 bottom-0 flex justify-center p-4 md:p-6" aria-live="off">
+        <span class="hidden max-w-[90%] rounded-lg bg-black/75 px-4 py-2 text-center text-sm md:text-lg font-medium text-white backdrop-blur-sm" data-demo-caption></span>
+    </figcaption>
+</figure>
+{% endmacro demo_video %}

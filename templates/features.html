@@ -51,7 +51,7 @@
                 {{ app.description }}
             </p>
             <div class="flex items-center text-accent-{{ color }} font-semibold mt-auto">
-                <span class="mr-2">{% if lang == 'it' %}Esplora moduli{% else %}Explore modules{% endif %}</span>
+                <span class="mr-2">{{ trans(key="explore_modules", lang=lang) }}</span>
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </div>
         </a>
@@ -70,7 +70,7 @@
                 {{ ps_item.description }}
             </p>
             <div class="flex items-center text-accent-purple font-semibold mt-auto">
-                <span class="mr-2">{% if lang == 'it' %}Esplora servizi{% else %}Explore services{% endif %}</span>
+                <span class="mr-2">{{ trans(key="explore_services", lang=lang) }}</span>
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </div>
         </a>
