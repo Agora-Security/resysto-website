@@ -1,14 +1,9 @@
-+++
-title = "Beyond the Checkbox: Why We Built Resysto"
-description = "Why compliance should be a lever for growth, not a checklist: the idea behind resysto, built for SMEs, professional firms and local authorities."
-date = 2025-10-21
-template = "blog_page.html"
-
-[extra]
-author = "The Resysto Team"
-article_type = "informative"  # Options: "informative" or "technical"
-tags = ["NIS2", "GRC", "Cyber Resilience"]
-+++
+---
+title: 'Beyond the Checkbox: Why We Built Resysto'
+description: 'Why compliance should be a lever for growth, not a checklist: the idea behind resysto, built for SMEs, professional firms and local authorities.'
+date: 2025-10-21
+tags: [NIS2, GRC, Cyber Resilience]
+---
 
 In the world of cybersecurity, regulations often feel like a burden. Compliance checklists, technical jargon, and the constant threat of audits can seem like a distraction from what you do best: running your business. We've seen this time and time again, especially for Small and Medium-sized Enterprises (SMEs), professional firms, and local authorities. They are the backbone of our economy, yet often the most underserved when it comes to accessible cybersecurity.
 

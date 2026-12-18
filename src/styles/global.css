@@ -103,6 +103,27 @@ code, kbd, pre { font-family: var(--font-mono); }
 
 .arrow::after { content: " →"; }
 
+/* Long-form text from Markdown: blog posts, and later the legal pages. */
+.prose { color: color-mix(in srgb, var(--ink) 86%, var(--muted)); line-height: 1.75; }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { margin-top: 2.25em; font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.prose h3 { margin-top: 1.9em; color: var(--ink); }
+.prose h2 + *, .prose h3 + * { margin-top: 0.75em; }
+.prose strong { font-weight: 600; color: var(--ink); }
+.prose a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.45em; }
+.prose li::marker { color: var(--faint); }
+.prose blockquote { margin: 1.75em 0; padding: 0.1em 0 0.1em 1.25em; border-left: 2px solid var(--brand); font-size: 1.2rem; line-height: 1.55; color: var(--ink); }
+.prose img { margin-top: 2em; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+/* An italic line right under an image is its caption. */
+.prose p:has(> img:only-child) + p:has(> em:only-child) { margin-top: 0.75em; font-size: 0.9rem; line-height: 1.5; color: var(--faint); }
+.prose code { padding: 0.1em 0.35em; border-radius: var(--radius); background: var(--surface); font-size: 0.9em; }
+.prose pre { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
+.prose pre code { padding: 0; background: none; font-size: inherit; }
+.prose hr { margin-block: 2.5em; border: 0; border-top: 1px solid var(--line); }
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

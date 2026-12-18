@@ -1,16 +1,12 @@
-+++
-title = "From vCISO to four applications: what changed in resysto"
-description = "resysto is now four applications on one set of data: CyberBoard for the board, CyberGov for governance, CyberOps for operations and CyberDev for secure development. Here is what each one does and what comes next."
-date = 2026-12-16
-template = "blog_page.html"
-
-[extra]
-author_id = "matteo-brunati"
-article_type = "informative"  # Options: "informative" or "technical"
-tags = ["NIS2", "GRC", "Cyber Resilience"]
-cover = "/images/features/screens/en/board-dashboard/summary.webp"
-cover_alt = "The CyberBoard dashboard: open gaps, incidents in progress and overdue corrective actions"
-+++
+---
+title: 'From vCISO to four applications: what changed in resysto'
+description: 'resysto is now four applications on one set of data: CyberBoard for the board, CyberGov for governance, CyberOps for operations and CyberDev for secure development. Here is what each one does and what comes next.'
+date: 2026-12-16
+author: matteo-brunati
+tags: [NIS2, GRC, Cyber Resilience]
+cover: ./board-dashboard.webp
+coverAlt: 'The CyberBoard dashboard: open gaps, incidents in progress and overdue corrective actions'
+---
 
 When we introduced resysto, it was a single virtual CISO workspace: one place to assess your security posture, track assets and plan the next steps.
 
@@ -33,7 +29,7 @@ NIS 2 makes management bodies accountable for cybersecurity. They need to overse
 - a **periodic PDF report** ready to take into a board meeting;
 - **board training**, completed and recorded in the same place they follow the results.
 
-![The incidents in progress as CyberBoard shows them to the board](/images/features/screens/en/board-incidents/incidents.webp)
+![The incidents in progress as CyberBoard shows them to the board](./board-incidents.webp)
 *Ongoing incidents in CyberBoard, read from the same register the security team works in.*
 
 ## CyberGov: governance built on evidence
@@ -42,7 +38,7 @@ NIS 2 makes management bodies accountable for cybersecurity. They need to overse
 
 The assessment can be filled in **with AI assistance**. The system reads your policies and procedures and proposes an answer for each requirement, citing the document and the page it relied on. The reviewer checks the source before accepting it.
 
-![A requirement of a posture assessment, with its maturity level and the evidence behind it](/images/features/screens/en/vciso-posture/requirement-panel.webp)
+![A requirement of a posture assessment, with its maturity level and the evidence behind it](./posture-requirement.webp)
 *A posture assessment requirement by requirement: every answer shows its maturity level and where it comes from.*
 
 From the assessment come the **gaps** and a **remediation roadmap**. Around them sit the other governance disciplines:
@@ -58,7 +54,7 @@ From the assessment come the **gaps** and a **remediation roadmap**. Around them
 
 **Incident management** now lives here too, absorbing what used to be a separate application. When an incident occurs, CyberOps guides the team through the NIS 2 significance test and the notifications due to the authorities, with the timeline kept in one record.
 
-![The NIS 2 significance test on an incident, with its reasoned decision](/images/features/screens/en/inc-tracker/significance-decision.webp)
+![The NIS 2 significance test on an incident, with its reasoned decision](./significance-decision.webp)
 *The NIS 2 significance test comes prefilled, with a reasoned decision and the deadlines it sets.*
 
 ## CyberDev: security in the code you ship
@@ -71,8 +67,7 @@ From the assessment come the **gaps** and a **remediation roadmap**. Around them
 
 For any company that builds software, this is where secure development becomes visible to governance.
 
-
-![The code findings queue in CyberDev, gathered from several scanners](/images/features/screens/en/dev-findings/findings.webp)
+![The code findings queue in CyberDev, gathered from several scanners](./code-findings.webp)
 *One queue for the findings of every scanner, with severity, repository and due date.*
 
 ## One platform underneath
@@ -81,7 +76,7 @@ The four applications rest on the same [platform services](/features/platform-se
 
 **Real data instead of questionnaires.** 34 connectors read the tools you already use, from identity and cloud platforms to endpoint protection and code hosting. Where a system cannot be reached from the cloud, an on-premises collector runs inside your network and sends back only the results.
 
-![The connector catalogue, grouped by type](/images/features/screens/en/pl-connectors/available-connectors.webp)
+![The connector catalogue, grouped by type](./connectors.webp)
 *The connector catalogue: each connection belongs to one organization and reads its source to the end.*
 
 **AI that proposes, a person who decides.** The AI runs on open models on our own servers in Italy. It proposes answers, summaries and classifications, always citing its sources, and a person reviews them. Your documents are not sent to third-party AI providers.

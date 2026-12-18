@@ -16,11 +16,35 @@ src/
   i18n/en.ts            every string of the layout and the pages, in English
   i18n/index.ts         the languages that exist
   layouts/Base.astro    <head>, SEO and social tags, fonts, header, footer
-  components/           Header, Footer, Logo, and one component per page (Home)
+  components/           Header, Footer, Logo, PostCard, and one component per page (Home)
   pages/                routes; a page is a few lines that render its component
-  styles/global.css     tokens and the shared pieces (buttons, sections, screenshot frame)
-  assets/screens/       product screenshots, optimised at build time by astro:assets
+  pages/blog/           the post list, the post page and the Atom feed (/blog/atom.xml)
+  content/blog/         one folder per post: index.md and its images
+  lib/blog.ts           blog authors and the helpers the blog pages share
+  styles/global.css     tokens and the shared pieces (buttons, sections, screenshot frame, prose)
+  assets/               screenshots, connector logos and the map, optimised by astro:assets
 ```
+
+## Writing a post
+
+Add a folder in `src/content/blog/`; its name is the URL (`/blog/<folder>/`).
+Inside it, `index.md` starts with:
+
+```yaml
+---
+title: 'What changed in resysto'
+description: 'One or two sentences: the list, the feed and search results show them.'
+date: 2026-12-16
+author: matteo-brunati   # a key of `authors` in src/lib/blog.ts; leave out to sign as the team
+tags: [NIS2, GRC]
+cover: ./cover.webp      # optional; also the social preview
+coverAlt: 'What the cover shows'
+---
+```
+
+Images go in the same folder and are linked as `![Alt text](./image.webp)`. An
+italic line right under an image is shown as its caption. A post appears in the
+list and in the feed as soon as it is built.
 
 ## Style
 
@@ -43,6 +67,8 @@ The footer lists only the languages in `ui`.
 
 `content/` holds the Zola sources (four languages) of the pages not migrated
 yet: each page moves into `src/` and its folder in `content/` goes away. The
+English blog posts are migrated; their Italian, Spanish and French versions
+stay in `content/blog/` until those languages exist here. The
 Zola templates, config and `static/` are gone; anything still needed from them
 (author photos, screenshots) is in the history of `develop`. The old site's
 redirects (`/features/vciso/`, `/features/incident-management/`), hreflang and
@@ -50,7 +76,5 @@ browser-language redirect still have to be carried over.
 
 ## Still to come
 
-- Blog: a content collection in `src/content/blog/`, migrating the two posts
-  (in four languages) from the Zola site, with the index and post pages.
 - The other pages: features, partners, roadmap, about, access, legal.
 - Links in the menus already point to the planned URLs; most do not exist yet.

@@ -38,9 +38,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="alternate" type="application/atom+xml" title="resysto blog" href="/blog/atom.xml" />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
     <Font cssVariable="--font-brand" preload />
+    <slot name="head" />
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>

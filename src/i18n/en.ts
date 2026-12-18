@@ -214,4 +214,20 @@ export default {
       secondaryHref: 'mailto:support@resysto.io',
     },
   },
+
+  blog: {
+    meta: {
+      title: 'Blog · resysto',
+      description: 'Product updates, how-tos and notes on European cyber regulation from the team that builds resysto.',
+    },
+    title: 'Blog',
+    lead: 'Product updates, how-tos and notes on European cyber regulation from the team that builds resysto.',
+    feed: 'Subscribe to the feed',
+    back: 'All posts',
+    team: 'The resysto team',
+    minutes: (n: number) => `${n} min read`,
+    toc: 'On this page',
+    writtenBy: 'Written by',
+    more: 'More from the blog',
+  },
 };

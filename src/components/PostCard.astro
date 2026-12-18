@@ -1,0 +1,70 @@
+---
+// A post in a list: its cover (or the mark on the grid when it has none), date, title,
+// summary and author. `featured` lays it out wide, cover beside the text.
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import { ui, type Lang } from '../i18n';
+import { authors, formatDate, minutesToRead, type AuthorId } from '../lib/blog';
+
+interface Props { post: CollectionEntry<'blog'>; lang: Lang; featured?: boolean }
+const { post, lang, featured = false } = Astro.props;
+const t = ui[lang].blog;
+const { title, description, date, cover, coverAlt, author } = post.data;
+const by = author ? authors[author as AuthorId].name : t.team;
+const Heading = featured ? 'h2' : 'h3';
+---
+
+<a class:list={['card', { featured }]} href={`/blog/${post.id}/`}>
+  <div class:list={['cover', { blank: !cover }]}>
+    {cover ? (
+      <Image src={cover} alt={coverAlt} widths={featured ? [720, 1440] : [480, 960]} sizes={featured ? '(min-width: 900px) 640px, 100vw' : '(min-width: 900px) 380px, 100vw'} />
+    ) : (
+      <Logo size={featured ? 88 : 56} />
+    )}
+  </div>
+  <div class="text">
+    <p class="meta"><time datetime={date.toISOString()}>{formatDate(date, lang)}</time> · {t.minutes(minutesToRead(post.body))}</p>
+    <Heading>{title}</Heading>
+    <p class="desc">{description}</p>
+    <p class="by">{by}</p>
+  </div>
+</a>
+
+<style>
+  .card { display: grid; gap: 20px; align-content: start; color: inherit; }
+  .card:hover { text-decoration: none; }
+  .card:hover :is(h2, h3) { color: var(--link); }
+  .cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 0.3s; }
+  .card:hover .cover img { transform: scale(1.02); }
+  /* No cover: the mark on the same grid and glow as the homepage hero. */
+  .cover.blank {
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 55%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--bg-raised);
+  }
+  .text { display: grid; gap: 10px; align-content: start; }
+  .meta, .by { font-size: 0.875rem; color: var(--faint); }
+  .by { color: var(--muted); }
+  h3 { font-size: 1.3rem; transition: color 0.15s; }
+  h2 { font-size: clamp(1.75rem, 3vw, 2.4rem); transition: color 0.15s; }
+  .desc { color: var(--muted); }
+  .featured .desc { font-size: 1.125rem; }
+
+  @media (min-width: 900px) {
+    .featured { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+    .featured .text { gap: 14px; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { ui } from '../../i18n';
+import { byDate } from '../../lib/blog';
+
+const lang = 'en';
+const t = ui[lang].blog;
+const [latest, ...older] = (await getCollection('blog')).sort(byDate);
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+  <header class="top">
+    <div class="wrap">
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      <a class="feed" href="/blog/atom.xml">{t.feed}</a>
+    </div>
+  </header>
+
+  <div class="wrap list">
+    {latest && <PostCard post={latest} lang={lang} featured />}
+    {older.length > 0 && (
+      <div class="grid">
+        {older.map((post) => <PostCard post={post} lang={lang} />)}
+      </div>
+    )}
+  </div>
+</Base>
+
+<style>
+  .top { padding-block: clamp(56px, 8vw, 104px) clamp(40px, 5vw, 64px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: grid; gap: 1.25rem; justify-items: start; }
+  .feed { font-size: 0.925rem; }
+  .list { display: grid; gap: clamp(48px, 6vw, 72px); padding-block: clamp(48px, 6vw, 72px) clamp(72px, 10vw, 128px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
