@@ -1,0 +1,78 @@
+name: Platform services
+title: What every application stands on
+description: 'The services that power every resysto application: 34 connectors and on-premises collectors, an AI
+  engine that cites its evidence, API and MCP access for AI agents, more than 80 regulatory libraries and a multi-tenant
+  hub for service providers.'
+lead: 'What every application stands on: the integrations that bring real data in, an AI that proposes and cites
+  while a person decides, open access for scripts and AI agents, and the libraries and multi-tenant hub that let
+  a provider serve many organizations the same way.'
+hero: ./hero.webp
+heroAlt: Connections to GitHub, DefectDojo, Snyk, SonarQube and other tools, with their last import
+modules:
+- group: Integrations
+  name: Connectors
+  text: '34 connectors to the tools organizations already run: endpoint and EDR (CrowdStrike, SentinelOne, Microsoft
+    Defender for Endpoint, Bitdefender, Sophos, Huntress, Fleet, NinjaOne, Wazuh), vulnerability management (Tenable,
+    Qualys, Rapid7, Wiz), network and detection (Palo Alto Networks, Darktrace, Forescout, QRadar), identity and
+    cloud (Active Directory, Microsoft 365, Azure, Google Workspace), CMDB and ITSM (ServiceNow, CMDBuild, GLPI),
+    code (GitHub, SonarQube, Snyk, DefectDojo), awareness (KnowBe4) and backup immutability on S3 object storage.
+    Each connection belongs to one organization, reads its source page by page to the end and shows its progress
+    live.'
+  image: ./connectors.webp
+  alt: The available connectors, grouped by kind of tool
+- group: Integrations
+  name: On-premises collectors
+  text: 'A small probe installed inside the customer''s network for the sources that answer only there, such as
+    Active Directory or an internal appliance. It runs the same connectors and sends what it reads over an outbound-only
+    connection: nothing is opened towards the customer''s network and no VPN is needed.'
+  image: ./on-premises-collectors.webp
+  alt: On-premises collectors with their status, version and last contact
+- group: Integrations
+  name: Document sources
+  text: Documents on SharePoint, OneDrive, Google Drive, Dropbox, S3 and WebDAV are indexed and searched where they
+    are, without copying them into resysto. When a document changes at the source, the findings that cite it are
+    flagged for a new look.
+  image: ./document-sources.webp
+  alt: A WebDAV document source with the folders to index
+- group: Artificial intelligence
+  name: AI engine
+  text: 'The AI fills in assessments, extracts records from documents and spreadsheets, proposes gaps and remediations
+    without duplicating them and explains each maturity level, citing document and page every time. It runs on open
+    models on our own servers in Italy, and it only proposes: a person confirms or corrects.'
+  image: ./ai-engine.webp
+  alt: 'AI notes on a requirement: what the platform data and the documents say'
+- group: Artificial intelligence
+  name: Knowledge graph
+  text: Everything the platform tracks, not only documents, is linked into a graph of how the organization is actually
+    made. Answers take the relations between assets, services, people, suppliers and controls into account, not
+    just the words.
+  image: ./knowledge-graph.webp
+  alt: A graph of the relations between suppliers, services and assets
+- group: Artificial intelligence
+  name: AI quality
+  text: How often people confirmed or corrected what the AI proposed over the last twelve months, for assessment
+    verdicts and for records extracted from documents. The AI's original proposal stays next to the human decision.
+  image: ./ai-quality.webp
+  alt: How often people confirmed or corrected the AI verdicts, month by month
+- group: Openness
+  name: API and MCP for AI agents
+  text: Every account can create API tokens that let scripts and AI agents work in resysto with its own permissions.
+    Assistants that support MCP, such as Claude, Codex or Cursor, connect with a token and use the platform's functions
+    directly, with paged results, usage limits and a log of every call.
+- group: Content
+  name: Regulatory libraries
+  text: 'More than 80 libraries ready to assess against: NIS 2 for the member states that have transposed it, ISO
+    27001, 22301 and 42001, NIST CSF 2.0, CIS Controls, IEC 62443, DORA, GDPR, the AI Act, the Cyber Resilience
+    Act, the Data Act and national schemes such as Spain''s ENS and Italy''s AgID minimum measures. Each one is
+    mapped to a common catalogue of requirements and controls, so evidence gathered once serves every framework.'
+  image: ./regulatory-libraries.webp
+  alt: 'A regulatory library: its requirements mapped to the common catalogue'
+- group: Content
+  name: Multi-tenant hub
+  text: 'The console for service providers and groups: one tenant per client, shared document templates, libraries
+    and scoring scales, the marketplace of services, and accounts that can be restricted to some organizations.
+    Each client''s data stays in its own tenant.'
+- group: Content
+  name: Four languages
+  text: Interface, handbook, emails and library content in English, Italian, Spanish and French. The AI writes an
+    assessment in the language you choose, and dates, times and amounts follow the reader's language and time zone.

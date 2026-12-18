@@ -4,6 +4,11 @@ import { defineConfig, fontProviders } from 'astro/config';
 export default defineConfig({
   site: 'https://resysto.ai',
   trailingSlash: 'always',
+  // Application pages renamed in October 2026.
+  redirects: {
+    '/features/vciso/': '/features/cybergov/',
+    '/features/incident-management/': '/features/cyberops/',
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'it', 'es', 'fr'],

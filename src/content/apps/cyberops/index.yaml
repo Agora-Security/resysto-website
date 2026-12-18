@@ -1,0 +1,73 @@
+name: CyberOps
+title: From first report to the authority
+description: 'CyberOps is the security operations application of resysto: vulnerabilities, advisories, configuration
+  baselines, posture checks, network flows and the full incident management cycle, NIS 2 notifications included.'
+lead: Day-to-day security operations, fed by the tools already in place. CyberOps keeps the weaknesses, the advisories,
+  the configurations and the network flows that the connectors bring in, and runs incidents from the first report
+  to the notification to the authority and the lessons learned. It includes the former Incident Management application.
+hero: ./hero.webp
+heroAlt: 'The incident tracker: incidents by severity and status, with their NIS 2 significance'
+modules:
+- group: Security operations
+  name: Vulnerabilities
+  text: 'One register for every known weakness: findings pulled by the scanners and endpoint tools, findings from
+    security tests, findings entered by hand. Targets are picked from the inventory, and an open finding can be
+    promoted to a risk scenario in CyberGov in one step.'
+  image: ./vulnerabilities.webp
+  alt: Vulnerability findings with severity, target and source
+- group: Security operations
+  name: Security advisories
+  text: The CSIRT, CERT and vendor feeds you follow, each advisory matched against the software inventory and the
+    vulnerability register. The reasoned decision on every advisory is kept, and it is the evidence that the channels
+    are monitored.
+  image: ./security-advisories.webp
+  alt: A CSIRT advisory matched to the PostgreSQL entries in the software inventory
+- group: Security operations
+  name: Configuration baselines
+  text: The hardened reference each kind of system is held to, a CIS benchmark or your own, and the endpoints that
+    drift from it or were never assessed. A baseline can also be measured by missing security patches, with a threshold
+    in days.
+  image: ./configuration-baselines.webp
+  alt: Configuration baselines with the benchmark, threshold and endpoints they apply to
+- group: Security operations
+  name: Posture checks
+  text: The latest verdict of every check your security tools run on themselves (Microsoft Secure Score, Defender
+    for Cloud, Wazuh CIS benchmarks, Active Directory checks from a collector) linked to the controls it bears on.
+    A failing check is a finding, a passing one is evidence.
+  image: ./posture-checks.webp
+  alt: Posture check verdicts from Active Directory and Wazuh, with status and severity
+- group: Security operations
+  name: Network flows
+  text: The inventory of which system talks to which, over which protocol and port, with approval, a flow matrix
+    and a graph. Flows can be imported from Wazuh.
+  image: ./network-flows.webp
+  alt: Network flows between systems, with protocol, port and approval
+- group: Security operations
+  name: Alerts
+  text: The security alerts raised by connected sources, such as suspicious sign-ins, leaked passwords, phishing
+    and compromised devices, waiting for someone to decide what they are.
+- group: Incident management
+  name: Incident tracker
+  text: Incidents opened, classified and followed to closure, with timeline, affected assets and forensic evidence.
+    The NIS 2 significance test comes prefilled with a reasoned decision and the resulting deadlines, and a short
+    update for the board appears in CyberBoard.
+  image: ./incident-tracker.webp
+  alt: 'An incident overview: participants, objectives, impacts and the notification timeline'
+- group: Incident management
+  name: Playbooks
+  text: Standard operating procedures written once and reused on every incident of the same kind, so every incident
+    is handled with the same steps.
+  image: ./playbooks.webp
+  alt: Playbooks for lost devices, ransomware and phishing
+- group: Incident management
+  name: Notifications to the authorities
+  text: The state of every mandatory notification across incidents, with the authorities of the countries your organizations
+    operate in already proposed on each incident.
+  image: ./notifications-to-the-authorities.webp
+  alt: Regulatory notifications across incidents with authority, deadline and status
+- group: Incident management
+  name: Exercises and lessons learned
+  text: Table-top exercises that rehearse incident handling on a scenario, with debrief and report, and the lessons
+    of real incidents and exercises tracked in one place until they are acted on.
+  image: ./exercises-and-lessons-learned.webp
+  alt: A table-top exercise on a ransomware scenario, with participants and injects

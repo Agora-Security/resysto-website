@@ -1,0 +1,35 @@
+name: CyberBoard
+title: What the board needs to know
+description: 'CyberBoard is the resysto application for top management and the board: the state of security at a
+  glance, training for the management bodies, ongoing incidents and the periodic report.'
+lead: 'For the people accountable for cybersecurity who do not run it day to day. CyberBoard keeps no data of its
+  own: it reads what the security team keeps in CyberGov and CyberOps, and what a board member does in it is written
+  back where the team already sees it.'
+hero: ./hero.webp
+heroAlt: 'The board dashboard: open gaps, incidents in progress and overdue corrective actions'
+modules:
+- group: The state of security
+  name: Dashboard
+  text: Posture, open gaps, remediation progress and incidents for the organizations you choose, on one page and
+    in plain terms.
+  image: ./dashboard.webp
+  alt: Top risks and open deadlines on the board dashboard
+- group: The state of security
+  name: Periodic report
+  text: 'A PDF to hand to the management bodies as it is: the state of security, the outcome of the effectiveness
+    evaluations and what happened in the period. Every report generated is recorded with who generated it and for
+    which period, as evidence that the board was informed.'
+  image: ./periodic-report.webp
+  alt: Reports to the management bodies with period, author and language
+- group: Accountability
+  name: Ongoing incidents
+  text: The incidents in progress as the board needs to see them, with the update the incident team wrote for them.
+    A board member acknowledges the update and the team sees it on the incident.
+  image: ./ongoing-incidents.webp
+  alt: Ongoing incidents as the board sees them, with the updates to acknowledge
+- group: Accountability
+  name: Board training
+  text: 'The training the management bodies owe under NIS 2 and similar rules: board members go through the courses
+    and record their completion, which lands in the training register as proof.'
+  image: ./board-training.webp
+  alt: 'Board training: the courses owed by the management bodies and their completion'

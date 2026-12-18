@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Final from './Final.astro';
 import { ui, type Lang } from '../i18n';
 import europe from '../assets/europe.json';
 import posture from '../assets/screens/posture-requirement.webp';
@@ -203,39 +204,12 @@ const connectors: Connector[][] = [
     </div>
   </section>
 
-  <section class="final">
-    <div class="wrap">
-      <h2>{h.final.title}</h2>
-      <p class="lead">{h.final.text}</p>
-      <div class="ctas">
-        <a class="btn" href={ui[lang].nav.cta.href}>{h.final.cta}</a>
-        <a class="btn ghost" href={h.final.secondaryHref}>{h.final.secondary}</a>
-      </div>
-    </div>
-  </section>
+  <Final lang={lang} />
 </Base>
 
 <style>
-  /* Hero: a faint grid fading out from the top, and one blue light behind the product. */
-  .hero {
-    position: relative;
-    isolation: isolate;
-    padding-block: clamp(56px, 9vw, 120px) 0;
-    background: radial-gradient(ellipse 60% 40% at 50% 70%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000 30%, transparent 80%);
-  }
   .hero h1 { max-width: 16ch; }
   .hero .lead { margin-top: 1.5rem; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--faint); }
   /* The assessment being filled in, with the AI notes on the requirement laid over its corner. */
   .hero-shot { position: relative; margin-top: clamp(48px, 7vw, 80px); padding-right: clamp(0px, 14vw, 180px); }
@@ -353,9 +327,6 @@ const connectors: Connector[][] = [
   .audiences li { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 0 32px; border-left: 1px solid var(--line-strong); }
   .audiences li:first-child { padding-left: 0; border-left: 0; }
 
-  .final { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 55% 60% at 50% 45%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%); }
-  .final .wrap { display: grid; justify-items: center; gap: 1.25rem; }
-  .final .ctas { justify-content: center; margin-top: 0.75rem; }
 
   @media (max-width: 900px) {
     .ai, .frameworks { grid-template-columns: minmax(0, 1fr); }

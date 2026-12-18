@@ -19,4 +19,24 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+// An application page (/features/<folder>/): index.yaml and its screenshots, one per module at most.
+const apps = defineCollection({
+  loader: glob({ base: './src/content/apps', pattern: '*/index.yaml' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      /** The page's h1; the name sits above it. */
+      title: z.string(),
+      tag: z.string().optional(),
+      description: z.string(),
+      lead: z.string(),
+      hero: image(),
+      heroAlt: z.string(),
+      /** In page order; modules of the same group are shown together under it. */
+      modules: z.array(
+        z.object({ group: z.string(), name: z.string(), text: z.string(), image: image().optional(), alt: z.string().default('') }),
+      ),
+    }),
+});
+
+export const collections = { blog, apps };

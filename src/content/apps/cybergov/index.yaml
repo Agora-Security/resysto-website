@@ -1,0 +1,109 @@
+name: CyberGov
+title: Governance on real evidence
+description: 'CyberGov is the governance, risk and compliance application of resysto: assets, identities, documents,
+  cybersecurity posture, gaps and roadmap, risk management, third parties and privacy, in one place.'
+lead: Governance, risk and compliance on real data. CyberGov holds what the organization owns, who can reach it,
+  the documents it is governed by and the frameworks it answers to, then measures the posture requirement by requirement
+  and turns every shortfall into planned work. It was called vCISO until October 2026.
+hero: ./hero.webp
+heroAlt: CIS Controls v8.1 assessments of two organizations, with completion and maturity
+modules:
+- group: Governance
+  name: People and training
+  text: The organization chart with people, teams and organizational roles such as CISO and DPO, the RACI matrix
+    and competences. The training register tracks courses, completions and renewal dates, with attendance importable
+    from KnowBe4.
+  image: ./people-and-training.webp
+  alt: People with their teams, job titles and organizational roles
+- group: Governance
+  name: Documents
+  text: Policies, procedures and evidence in one archive, uploaded or read in place from SharePoint, OneDrive, Google
+    Drive, Dropbox, S3 and WebDAV. The AI reads every document and proposes the people, assets, suppliers and services
+    it mentions, for you to confirm. Approval is tied to the revision it was given on, so a changed file shows it
+    needs approving again.
+  image: ./documents.webp
+  alt: 'The ISMS folder: policies and procedures with their approval state'
+- group: Governance
+  name: Compliance calendar
+  text: 'Every deadline the organization carries on one time axis: periodic reviews, remediation target dates, training
+    renewals and register expiries, with what is late at the top. Each owner has a page of the gaps and remediations
+    assigned to them.'
+  image: ./compliance-calendar.webp
+  alt: A month of the compliance calendar with reviews, deadlines and overdue items
+- group: Assets and identities
+  name: Assets
+  text: The inventory of data, endpoints, software, business services and the systems behind them, filled by the
+    connectors and by the documents rather than typed in. Each endpoint shows its protection state and maintenance
+    history, each asset its criticality and the source it came from, and a relation graph shows what depends on
+    what.
+  image: ./assets.webp
+  alt: The endpoint inventory with operating system, protection and source
+- group: Assets and identities
+  name: Identities and remote access
+  text: Accounts, remote access paths and access recertifications, imported from Microsoft 365, Google Workspace
+    and Active Directory. Identity risk compares the authentication each identity needs with the one it actually
+    has; every remote access path is ranked by the risk it carries, with no manual scoring.
+  image: ./identities-and-remote-access.webp
+  alt: 'Identity risk: the authentication each identity needs next to the one it has'
+- group: Assets and identities
+  name: Security tools
+  text: The inventory of the security tools in use (SIEM, EDR, firewalls and the rest), linked to the software that
+    implements them and to the connectors that read from them.
+  image: ./security-tools.webp
+  alt: The security tools in use, with category, vendor and version
+- group: Posture and compliance
+  name: Cybersecurity posture
+  text: 'The posture measured requirement by requirement against the frameworks that apply: NIS 2 in every member
+    state that has transposed it, ISO 27001, NIST CSF 2.0, CIS Controls, DORA, GDPR, the AI Act and the Cyber Resilience
+    Act among others. One click lets the AI fill in an assessment from documents and platform data, citing document
+    and page and explaining each maturity level. You can also compare it with an external assessment.'
+  image: ./cybersecurity-posture.webp
+  alt: A requirement of the assessment open beside the list, with the AI analysis and maturity
+- group: Posture and compliance
+  name: Gaps and remediation roadmap
+  text: One gap per deficiency, shared across frameworks and assessments, that closes when its requirements are
+    met and reopens if they fail again. Remediations are grouped into projects with owners and target dates. resysto
+    proposes merging duplicates, and a dependency graph shows the chain of work that decides when the plan ends.
+  image: ./gaps-and-remediation-roadmap.webp
+  alt: 'The remediation roadmap: projects by topic with their progress'
+- group: Posture and compliance
+  name: Compliance
+  text: 'The regulatory workbench for NIS 2 as Italy''s ACN applies it: entity categorization, relevant suppliers,
+    the significance of systems and services, and the regulatory exports. Workbenches for other national regimes
+    can be requested and prioritized on demand.'
+  image: ./compliance.webp
+  alt: NIS 2 relevant suppliers with their criteria and country
+- group: Risk and resilience
+  name: Risk management
+  text: 'One path from impact to treatment: impact reference tables, a business impact assessment that derives recovery
+    objectives from the impact curve, the threat register and a continuous cyber risk register. Risk scenarios are
+    scoped on the inventory and linked to vulnerabilities, identities and remote access, and any open vulnerability
+    finding can be promoted to a scenario.'
+  image: ./risk-management.webp
+  alt: Risk scenarios with inherent, current and residual risk and their treatment
+- group: Risk and resilience
+  name: Continuity and assurance
+  text: 'What was actually tested: backup restores, failovers, drills and table-top exercises with measured recovery
+    times against the objectives. Assurance programmes record who verified the measures and what happened to the
+    findings, and the exceptions register keeps every derogation with its compensating measures and expiry.'
+  image: ./continuity-and-assurance.webp
+  alt: Restore tests and exercises with measured recovery times
+- group: Third parties
+  name: Third-party risk
+  text: Suppliers and customers with the assets they touch, risk scored on five criteria, periodic verification
+    campaigns and a library of contractual security clauses suggested by the supplier's risk.
+  image: ./third-party-risk.webp
+  alt: Suppliers with their risk, services and verification state
+- group: Privacy
+  name: Privacy
+  text: 'The register of processing activities and the rights impact assessment that runs on the activities a screening
+    flags: necessity, proportionality, rationales and consulted parties, recorded the way a supervisory authority
+    would read them.'
+  image: ./privacy.webp
+  alt: The register of processing activities with role and screening outcome
+- group: Third parties
+  name: Marketplace
+  text: The catalogue of tools and managed services your provider offers, with quotation requests sent straight
+    from the platform.
+  image: ./marketplace.webp
+  alt: The catalogue of tools and services offered by the provider

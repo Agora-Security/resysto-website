@@ -230,4 +230,8 @@ export default {
     writtenBy: 'Written by',
     more: 'More from the blog',
   },
+
+  app: {
+    jump: 'Sections of this page',
+  },
 };

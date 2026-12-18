@@ -1,0 +1,24 @@
+---
+import { ui, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = ui[lang].home.final;
+---
+
+<section class="final">
+  <div class="wrap">
+    <h2>{f.title}</h2>
+    <p class="lead">{f.text}</p>
+    <div class="ctas">
+      <a class="btn" href={ui[lang].nav.cta.href}>{f.cta}</a>
+      <a class="btn ghost" href={f.secondaryHref}>{f.secondary}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 55% 60% at 50% 45%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 70%); }
+  .final .wrap { display: grid; justify-items: center; gap: 1.25rem; }
+  .final .ctas { justify-content: center; margin-top: 0.75rem; }
+</style>

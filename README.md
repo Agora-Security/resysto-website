@@ -16,11 +16,13 @@ src/
   i18n/en.ts            every string of the layout and the pages, in English
   i18n/index.ts         the languages that exist
   layouts/Base.astro    <head>, SEO and social tags, fonts, header, footer
-  components/           Header, Footer, Logo, PostCard, and one component per page (Home)
+  components/           Header, Footer, Logo, PostCard, Final (the closing band), and one component per page (Home)
   pages/                routes; a page is a few lines that render its component
   pages/blog/           the post list, the post page and the Atom feed (/blog/atom.xml)
   content/blog/         one folder per post: index.md and its images
   lib/blog.ts           blog authors and the helpers the blog pages share
+  pages/features/       the application pages, one per folder of content/apps
+  content/apps/         one folder per application: index.yaml (copy and modules) and its screenshots
   styles/global.css     tokens and the shared pieces (buttons, sections, screenshot frame, prose)
   assets/               screenshots, connector logos and the map, optimised by astro:assets
 ```
@@ -67,14 +69,17 @@ The footer lists only the languages in `ui`.
 
 `content/` holds the Zola sources (four languages) of the pages not migrated
 yet: each page moves into `src/` and its folder in `content/` goes away. The
-English blog posts are migrated; their Italian, Spanish and French versions
-stay in `content/blog/` until those languages exist here. The
+English blog posts and application pages are migrated; their Italian, Spanish
+and French versions stay in `content/` until those languages exist here. An
+application page shows one screenshot per module, picked from the ones the old
+page cycled through. The
 Zola templates, config and `static/` are gone; anything still needed from them
 (author photos, screenshots) is in the history of `develop`. The old site's
-redirects (`/features/vciso/`, `/features/incident-management/`), hreflang and
-browser-language redirect still have to be carried over.
+redirects for the renamed applications are in `astro.config.mjs`; hreflang and
+the browser-language redirect still have to be carried over.
 
 ## Still to come
 
-- The other pages: features, partners, roadmap, about, access, legal.
+- The other pages: the platform overview (/features/), solutions, frameworks,
+  partners, roadmap, about, access, legal.
 - Links in the menus already point to the planned URLs; most do not exist yet.

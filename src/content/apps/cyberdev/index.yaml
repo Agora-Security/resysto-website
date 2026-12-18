@@ -1,0 +1,31 @@
+name: CyberDev
+title: Secure development
+tag: In progress
+description: 'CyberDev is the resysto application for the security of software development: code repositories with
+  their SBOMs, triage of code scanning findings and security policies that count as compliance evidence.'
+lead: Secure development, governed rather than run. CyberDev sits on top of the repositories, pipelines and scanners
+  a development team already uses, and gives the security function one place to see what is built, what the tools
+  find and whether the agreed rules are followed. It is the base for the Cyber Resilience Act work on the roadmap.
+hero: ./hero.webp
+heroAlt: Code repositories with their hosting, business service, exposure and scanning engines
+modules:
+- group: Secure development
+  name: Code repositories
+  text: 'The register of what the organization builds: each repository, where it is hosted, the business service
+    it serves, whether it faces the internet, which engines scan it, and its SBOM. Repositories arrive from GitHub
+    and from the scanners'' own inventories.'
+  image: ./code-repositories.webp
+  alt: 'The SBOM of a repository: components, versions, package URLs and licences'
+- group: Secure development
+  name: Code findings
+  text: One queue of what static analysis, secret scanning and infrastructure-as-code scanning report, imported
+    from GitHub, SonarQube, Snyk, DefectDojo or any SARIF file. The decision taken on each finding survives the
+    next scan.
+  image: ./code-findings.webp
+  alt: Code findings from static analysis, secret scanning and IaC scanning
+- group: Secure development
+  name: Security policies
+  text: The rules every repository is held to, judged per organization from what CyberDev already knows. Each verdict
+    is written as a posture check, so it counts as evidence for the controls it bears on.
+  image: ./security-policies.webp
+  alt: Security policies with the verdict for each repository
