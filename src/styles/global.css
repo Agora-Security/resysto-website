@@ -1,0 +1,113 @@
+/* Tokens follow the app (resysto v2, crates/web/style/tailwind.css): the same
+   slate surfaces, blue primary and teal accent, small radii, flat surfaces. */
+:root {
+  color-scheme: dark;
+  --bg: #1c1f27;
+  --bg-raised: #222630;
+  --surface: #2a2e38;
+  --surface-2: #343842;
+  --line: #2f333d;
+  --line-strong: #3c404a;
+  --ink: #f0f4f8;
+  --muted: #a3acb9;
+  --faint: #7d8694;
+  --brand: #2f6dff;
+  --primary: #155dfc;
+  --primary-hover: #2f6dff;
+  --link: #7aa5ff;
+  --accent: #00d3bb;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --wrap: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius); }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; }
+h2 { font-size: clamp(2rem, 3.8vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
+p { margin: 0; text-wrap: pretty; }
+code, kbd, pre { font-family: var(--font-mono); }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+.lead { font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.55; color: var(--muted); max-width: 62ch; }
+.muted { color: var(--muted); }
+
+/* A section is a band with a ruled top edge; the small crosses where the rule
+   meets the content edges are the one technical detail the site repeats. */
+.section { position: relative; padding-block: clamp(64px, 9vw, 128px); border-top: 1px solid var(--line); }
+.section > .wrap { position: relative; }
+.section > .wrap::before,
+.section > .wrap::after {
+  content: "+";
+  position: absolute;
+  top: calc(-1 * clamp(64px, 9vw, 128px) - 0.72em);
+  font: 400 1rem/1 var(--font-mono);
+  color: var(--faint);
+}
+.section > .wrap::before { left: calc(var(--gutter) - 0.3em); }
+.section > .wrap::after { right: calc(var(--gutter) - 0.3em); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font: 500 0.975rem/1 var(--font-sans);
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--primary-hover); text-decoration: none; }
+.btn.ghost { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--faint); background: var(--surface); }
+.btn.sm { min-height: 36px; padding: 0 0.9rem; font-size: 0.9rem; }
+
+/* Product screenshots sit in the same frame everywhere. */
+.shot {
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 6px;
+}
+.shot img { border-radius: calc(var(--radius-lg) - 3px); }
+
+.arrow::after { content: " →"; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

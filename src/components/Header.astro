@@ -1,0 +1,172 @@
+---
+import Logo from './Logo.astro';
+import type { ui } from '../i18n';
+
+interface Props { t: (typeof ui)['en'] }
+const { t } = Astro.props;
+const { announcement: a, nav } = t;
+---
+
+<p class="announce">
+  <span>{a.text}</span> <a href={a.href} class="arrow">{a.link}</a>
+</p>
+
+<header class="top">
+  <div class="wrap bar">
+    <a href="/" class="home" aria-label="resysto home"><Logo wordmark /></a>
+
+    <nav aria-label={nav.label} class="desk">
+      <ul class="menu">
+        {nav.groups.map((g) => (
+          <li class="group">
+            <button type="button" aria-haspopup="true">{g.label}</button>
+            <div class="panel">
+              <ul>
+                {g.items.map((i) => (
+                  <li>
+                    <a href={i.href}><strong>{i.name}</strong><span>{i.desc}</span></a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+        {nav.links.map((l) => <li><a class="item" href={l.href}>{l.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="login" href={nav.login.href}>{nav.login.name}</a>
+      <a class="btn sm" href={nav.cta.href}>{nav.cta.name}</a>
+    </div>
+
+    <details class="mobile">
+      <summary>{nav.menu}</summary>
+      <div class="sheet">
+        {nav.groups.map((g) => (
+          <div>
+            <p class="label">{g.label}</p>
+            <ul>{g.items.map((i) => <li><a href={i.href}>{i.name}</a></li>)}</ul>
+          </div>
+        ))}
+        <ul>{nav.links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+        <a class="btn" href={nav.cta.href}>{nav.cta.name}</a>
+        <a class="btn ghost" href={nav.login.href}>{nav.login.name}</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .announce {
+    margin: 0;
+    padding: 0.6rem var(--gutter);
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .announce a { color: var(--ink); font-weight: 500; }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 64px; }
+  .home:hover { text-decoration: none; }
+
+  .menu { display: flex; align-items: center; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  .group { position: relative; }
+  .group > button, .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--muted);
+    font: 450 0.95rem/1 var(--font-sans);
+    cursor: pointer;
+  }
+  .group > button::after {
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-0.15em) rotate(45deg);
+  }
+  .group:hover > button, .group:focus-within > button, .item:hover { color: var(--ink); background: var(--surface); text-decoration: none; }
+
+  /* Menus open on hover and on keyboard focus, so they need no script. */
+  .panel {
+    position: absolute;
+    top: 100%;
+    left: -0.5rem;
+    padding-top: 0.5rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.12s, transform 0.12s, visibility 0.12s;
+  }
+  .group:hover .panel, .group:focus-within .panel { visibility: visible; opacity: 1; transform: none; }
+  .panel ul {
+    width: 340px;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background: var(--bg-raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+  }
+  .panel a { display: grid; gap: 0.15rem; padding: 0.65rem 0.75rem; border-radius: var(--radius); color: var(--ink); }
+  .panel a:hover { background: var(--surface); text-decoration: none; }
+  .panel strong { font-weight: 500; font-size: 0.95rem; }
+  .panel span { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+
+  .actions { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+  .login { color: var(--muted); font-size: 0.95rem; }
+  .login:hover { color: var(--ink); text-decoration: none; }
+
+  .mobile { display: none; margin-left: auto; }
+  .mobile summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem var(--gutter) 2rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.15rem; }
+  .sheet a:not(.btn) { display: block; padding: 0.5rem 0; color: var(--ink); }
+  .label { font-size: 0.8rem; color: var(--faint); margin-bottom: 0.25rem; }
+
+  @media (max-width: 1000px) {
+    .desk, .actions { display: none; }
+    .mobile { display: block; }
+  }
+</style>

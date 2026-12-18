@@ -1,14 +1,18 @@
 {
   "name": "resysto-website",
   "private": true,
-  "scripts": {
-    "dev": "tailwindcss -i ./static/css/input.css -o ./static/css/main.css --watch",
-    "build:css": "tailwindcss -i ./static/css/input.css -o ./static/css/main.css --minify",
-    "build": "npm run build:css && zola build",
-    "serve": "zola serve"
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
   },
-  "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "tailwindcss": "^4.3.3"
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.2"
   }
 }

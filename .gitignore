@@ -1,11 +1,18 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
 node_modules/
 
-# Environment variables
+# logs
+*.log
+
+# environment variables and secrets
 .env
 .env.*
 !.env.example
-
-# Secrets & credentials
 *.key
 *.pem
 *.p12
@@ -14,10 +21,6 @@ credentials.json
 secrets.yaml
 secrets.yml
 
-# Build outputs
-public/
-*.log
-
 # IDE & OS
 .DS_Store
 .vscode/
@@ -25,6 +28,3 @@ public/
 *.swp
 *.swo
 *~
-
-# Zola
-.zola-cache/

@@ -1,216 +1,56 @@
-# resysto Website
+# resysto.ai
 
-Static marketing site for resysto with internationalization support.
+The marketing site, rebuilt in Astro. It replaces the Zola site in
+`Agora-Security/resysto-website`, one page at a time.
 
-## Prerequisites
-- Zola (Rust SSG) available in PATH, or use `zola` from CI steps
-- Node 20+ (for Tailwind CLI only)
-
-## Install
 ```bash
 npm install
+npm run dev       # http://localhost:4321
+npm run build     # static output in dist/
 ```
 
-## Develop
-In one terminal:
-```bash
-npm run dev
+## Layout
+
+```
+src/
+  i18n/en.ts            every string of the layout and the pages, in English
+  i18n/index.ts         the languages that exist
+  layouts/Base.astro    <head>, SEO and social tags, fonts, header, footer
+  components/           Header, Footer, Logo, and one component per page (Home)
+  pages/                routes; a page is a few lines that render its component
+  styles/global.css     tokens and the shared pieces (buttons, sections, screenshot frame)
+  assets/screens/       product screenshots, optimised at build time by astro:assets
 ```
 
-In another terminal:
-```bash
-zola serve
-```
+## Style
 
-Open `http://127.0.0.1:1111`.
+Tokens follow the app (resysto v2, `crates/web/style/tailwind.css` in
+resysto-aio): slate surfaces, blue primary, teal accent used sparingly, 4px
+radii, flat surfaces with 1px rules. The logo is the app's mark (hexagon in
+`currentColor`, `y` in `#2f6dff`). Type is Geist and Geist Mono; Space Grotesk
+is loaded for the wordmark only. Fonts are self-hosted by Astro's font API.
 
-## Build
-```bash
-npm run build
-zola build
-```
-The built site will be in the `public/` directory.
+## Adding a language
 
-## Internationalization (i18n)
+1. Copy `src/i18n/en.ts` to `it.ts`, translate it, and type it
+   `satisfies typeof en`.
+2. Add it to `ui` in `src/i18n/index.ts`.
+3. Add `src/pages/it/index.astro` rendering `<Home lang="it" />`.
 
-The website supports multiple languages using Zola's built-in multilingual capabilities.
+The footer lists only the languages in `ui`.
 
-### Supported Languages
-- **English (en)** - Default language, served at `/`
-- **Italian (it)** - Served at `/it/`
+## Migrating from Zola
 
-### Content Structure
-Following [Zola's multilingual documentation](https://www.getzola.org/documentation/content/multilingual/):
+`content/` holds the Zola sources (four languages) of the pages not migrated
+yet: each page moves into `src/` and its folder in `content/` goes away. The
+Zola templates, config and `static/` are gone; anything still needed from them
+(author photos, screenshots) is in the history of `develop`. The old site's
+redirects (`/features/vciso/`, `/features/incident-management/`), hreflang and
+browser-language redirect still have to be carried over.
 
-- **English content**: `index.md` (no language suffix)
-- **Italian content**: `index.it.md`
+## Still to come
 
-Example:
-```
-content/
-  _index.md           # English homepage
-  _index.it.md        # Italian homepage
-  about/
-    index.md          # English about page
-    index.it.md       # Italian about page
-```
-
-### Adding New Languages
-
-1. **Update `config.toml`:**
-```toml
-[languages.fr]
-generate_feeds = true
-build_search_index = true
-taxonomies = [...]
-
-[languages.fr.translations]
-home = "Accueil"
-features = "Fonctionnalités"
-# ... more translations
-```
-
-2. **Create translated content files:**
-```bash
-# For French
-cp content/about/index.md content/about/index.fr.md
-# Then translate the content
-```
-
-3. **Update language switcher** in `templates/base.html`:
-```html
-<a href="#" id="lang-fr" class="..." data-lang="fr">
-    Français
-</a>
-```
-
-4. **Update JavaScript** in `templates/base.html` to handle new language routes.
-
-### Language Features
-
-- **Automatic Detection**: Visitors are automatically redirected to their browser's language if supported (Italian users → `/it/`)
-- **Manual Selection**: Language switcher in header allows users to manually select their preferred language
-- **Persistent Preference**: User's manual language selection is saved in `localStorage`
-- **Context-Aware Switching**: Language switcher maintains the current page context (e.g., `/features/` ↔ `/it/features/`)
-
-### URL Structure
-- English (default): `https://resysto.io/`
-- Italian: `https://resysto.io/it/`
-- Other languages will follow the pattern: `https://resysto.io/{lang}/`
-
-## Internationalization (i18n)
-
-The website supports multiple languages using Zola's built-in multilingual capabilities.
-
-### Supported Languages
-- **English (en)** - Default language, served at `/`
-- **Italian (it)** - Served at `/it/`
-
-### Content Structure
-Following [Zola's multilingual documentation](https://www.getzola.org/documentation/content/multilingual/):
-
-- **English content**: `index.md` (no language suffix)
-- **Italian content**: `index.it.md`
-
-Example:
-```
-content/
-  _index.md           # English homepage
-  _index.it.md        # Italian homepage
-  about/
-    index.md          # English about page
-    index.it.md       # Italian about page
-```
-
-### Adding New Languages
-
-1. **Update `config.toml`:**
-```toml
-[languages.fr]
-generate_feeds = true
-build_search_index = true
-taxonomies = [...]
-
-[languages.fr.translations]
-home = "Accueil"
-features = "Fonctionnalités"
-# ... more translations
-```
-
-2. **Create translated content files:**
-```bash
-# For French
-cp content/about/index.md content/about/index.fr.md
-# Then translate the content
-```
-
-3. **Update language switcher** in `templates/base.html`:
-```html
-<a href="#" id="lang-fr" class="..." data-lang="fr">
-    Français
-</a>
-```
-
-4. **Update JavaScript** in `templates/base.html` to handle new language routes.
-
-### Language Features
-
-- **Automatic Detection**: Visitors are automatically redirected to their browser's language if supported (Italian users → `/it/`)
-- **Manual Selection**: Language switcher in header allows users to manually select their preferred language
-- **Persistent Preference**: User's manual language selection is saved in `localStorage`
-- **Context-Aware Switching**: Language switcher maintains the current page context (e.g., `/features/` ↔ `/it/features/`)
-
-### URL Structure
-- English (default): `https://resysto.io/`
-- Italian: `https://resysto.io/it/`
-- Other languages will follow the pattern: `https://resysto.io/{lang}/`
-
-## Content
-
-### Page Structure
-- Pages under `content/`
-- Templates in `templates/`
-- CSS entry at `assets/css/main.css` → built to `static/css/main.css`
-
-### Translated Pages
-All major pages are available in English and Italian:
-- Home page (`_index.md` / `_index.it.md`)
-- About (`about/index.md` / `about/index.it.md`)
-- Features (`features/index.md` / `features/index.it.md`)
-- Roadmap (`roadmap/index.md` / `roadmap/index.it.md`)
-- Partners (`partners/index.md` / `partners/index.it.md`)
-- Access (`access/index.md` / `access/index.it.md`)
-- Blog (`blog/index.md` / `blog/index.it.md`)
-
-## SEO & Sharing
-
-The site includes comprehensive SEO implementation:
-- Complete meta tags (description, Open Graph, Twitter Cards)
-- Structured data (JSON-LD) for Organization, WebSite, and WebPage schemas
-- Multi-language support with hreflang tags
-- Canonical URLs to prevent duplicate content
-- Favicons and PWA manifest
-- Sitemap generation (automatic)
-- RSS/Atom feeds (automatic)
-
-**Files:**
-- Meta tags: `templates/base.html`
-- Default OG image: `static/images/og-default.svg`
-- Robots.txt: `static/robots.txt`
-- PWA manifest: `static/site.webmanifest`
-- Favicons: `static/images/favicon-*.png` and `static/favicon.ico`
-
-## Technical Notes
-
-### Search Indexing
-For Chinese and Japanese support in the future, Zola needs to be built with additional features:
-```bash
-cargo build --features indexing-zh --features indexing-ja
-```
-Note: This increases binary size significantly (Chinese: ~5MB, Japanese: ~70MB).
-
-### Configuration
-Language configuration is in `config.toml`:
-- Default language settings at the base level
-- Additional languages under `[languages.{code}]` sections
-- UI translations under `[translations]` and `[languages.{code}.translations]`
+- Blog: a content collection in `src/content/blog/`, migrating the two posts
+  (in four languages) from the Zola site, with the index and post pages.
+- The other pages: features, partners, roadmap, about, access, legal.
+- Links in the menus already point to the planned URLs; most do not exist yet.

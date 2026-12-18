@@ -1,0 +1,272 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { ui, type Lang } from '../i18n';
+import posture from '../assets/screens/posture-requirement.webp';
+import notes from '../assets/screens/ai-notes.webp';
+import gaps from '../assets/screens/gaps.webp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = ui[lang].home;
+
+// EU member states on a tile map: [ISO code, row, column]. Highlighted when the
+// library carries the national NIS 2 text (aio: library/frameworks/<cc>-nis2-*).
+const tiles: [string, number, number][] = [
+  ['SE', 0, 4], ['FI', 0, 5], ['EE', 1, 5], ['IE', 2, 0], ['DK', 2, 3], ['LV', 2, 5],
+  ['NL', 3, 2], ['DE', 3, 3], ['PL', 3, 4], ['LT', 3, 5], ['BE', 4, 2], ['LU', 4, 3],
+  ['CZ', 4, 4], ['SK', 4, 5], ['FR', 5, 2], ['AT', 5, 4], ['HU', 5, 5], ['RO', 5, 6],
+  ['PT', 6, 0], ['ES', 6, 1], ['IT', 6, 3], ['SI', 6, 4], ['HR', 6, 5], ['BG', 6, 6],
+  ['MT', 7, 3], ['GR', 7, 6], ['CY', 7, 7],
+];
+const inLibrary = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']);
+const regions = new Intl.DisplayNames([lang], { type: 'region' });
+---
+
+<Base lang={lang}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{h.hero.title}</h1>
+      <p class="lead">{h.hero.lead}</p>
+      <div class="ctas">
+        <a class="btn" href={ui[lang].nav.cta.href}>{h.hero.cta}</a>
+        <a class="btn ghost" href={h.hero.secondaryHref}>{h.hero.secondary}</a>
+      </div>
+      <p class="note">{h.hero.note}</p>
+      <div class="hero-shot">
+        <figure class="shot main">
+          <Image src={posture} alt={h.hero.imageAlt} widths={[720, 1184]} sizes="(max-width: 1200px) 100vw, 920px" loading="eager" fetchpriority="high" />
+        </figure>
+        <figure class="shot notes">
+          <Image src={notes} alt={h.hero.notesAlt} widths={[492]} sizes="300px" loading="eager" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <dl class="facts">
+        {h.proof.facts.map((f) => (
+          <div><dt>{f.value}</dt><dd>{f.label}</dd></div>
+        ))}
+      </dl>
+      <p class="tools"><span>{h.proof.worksWith}</span> {h.proof.tools.map((name) => <b>{name}</b>)}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="head">
+        <h2>{h.platform.title}</h2>
+        <p class="lead">{h.platform.lead}</p>
+      </header>
+      <div class="apps">
+        {h.platform.apps.map((app) => (
+          <article class="app">
+            <p class="name">{app.name}{app.tag && <span class="tag">{app.tag}</span>}</p>
+            <h3>{app.title}</h3>
+            <p class="muted">{app.text}</p>
+            <a class="arrow" href={app.href}>{h.platform.more} {app.name}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="ai">
+        <header class="head">
+          <h2>{h.ai.title}</h2>
+          <p class="lead">{h.ai.lead}</p>
+        </header>
+        <figure class="shot">
+          <Image src={gaps} alt={h.ai.imageAlt} widths={[560, 840, 1120]} sizes="(max-width: 900px) 100vw, 600px" />
+        </figure>
+      </div>
+      <ul class="services">
+        {h.ai.services.map((s) => (
+          <li><h3>{s.name}</h3><p class="muted">{s.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap frameworks">
+      <div>
+        <header class="head">
+          <h2>{h.frameworks.title}</h2>
+          <p class="lead">{h.frameworks.lead}</p>
+        </header>
+        <div class="cols">
+          {h.frameworks.columns.map((c) => (
+            <div>
+              <h3>{c.title}</h3>
+              <ul>{c.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <a class="arrow" href={h.frameworks.moreHref}>{h.frameworks.more}</a>
+      </div>
+      <figure class="map">
+        <ol aria-label={h.frameworks.mapLabel}>
+          {tiles.map(([cc, row, col]) => (
+            <li
+              class:list={{ on: inLibrary.has(cc) }}
+              style={`grid-row:${row + 1};grid-column:${col + 1}`}
+              title={regions.of(cc)}
+            >
+              <abbr title={regions.of(cc)}>{cc}</abbr>
+              <span class="sr-only">{inLibrary.has(cc) ? '✓' : '–'}</span>
+            </li>
+          ))}
+        </ol>
+        <figcaption><i></i>{h.frameworks.mapLabel}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="narrow">{h.audiences.title}</h2>
+      <ul class="audiences">
+        {h.audiences.items.map((a) => (
+          <li>
+            <h3>{a.name}</h3>
+            <p class="muted">{a.text}</p>
+            <a class="arrow" href={a.href}>{a.link}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>{h.final.title}</h2>
+      <p class="lead">{h.final.text}</p>
+      <div class="ctas">
+        <a class="btn" href={ui[lang].nav.cta.href}>{h.final.cta}</a>
+        <a class="btn ghost" href={h.final.secondaryHref}>{h.final.secondary}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: a faint grid fading out from the top, and one blue light behind the product. */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(56px, 9vw, 120px) 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 70%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000 30%, transparent 80%);
+  }
+  .hero h1 { max-width: 16ch; }
+  .hero .lead { margin-top: 1.5rem; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--faint); }
+  /* The assessment being filled in, with the AI notes on the requirement laid over its corner. */
+  .hero-shot { position: relative; margin-top: clamp(48px, 7vw, 80px); padding-right: clamp(0px, 14vw, 180px); }
+  .hero-shot .notes {
+    position: absolute;
+    right: 0;
+    bottom: -48px;
+    width: clamp(220px, 27%, 320px);
+    background: var(--bg-raised);
+    box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.6);
+  }
+  @media (max-width: 720px) {
+    .hero-shot { padding-right: 0; }
+    .hero-shot .notes { display: none; }
+  }
+
+  .proof { padding-block: 104px 72px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+  .facts div { padding: 0.25rem 1.5rem 0.25rem 0; border-left: 1px solid var(--line-strong); padding-left: 1.5rem; }
+  .facts dt { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .facts dd { margin: 0.6rem 0 0; color: var(--muted); max-width: 30ch; }
+  .tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-top: 56px; color: var(--faint); font-size: 0.9rem; }
+  .tools b { font-weight: 600; font-size: 1.05rem; color: var(--muted); letter-spacing: -0.01em; }
+
+  .head { display: grid; gap: 1.25rem; max-width: 760px; }
+  .narrow { max-width: 18ch; }
+
+  .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 80px); }
+  .app { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 4px 28px 0; border-left: 1px solid var(--line-strong); }
+  .app:first-child { padding-left: 0; border-left: 0; }
+  .app .muted { font-size: 0.975rem; }
+  .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--link); }
+  .tag { font-size: 0.75rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 0.1rem 0.55rem; }
+
+  .ai { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: clamp(56px, 7vw, 96px) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .services li { padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 0.6rem; align-content: start; }
+  .services h3 { font-size: 1.1rem; }
+  .services p { font-size: 0.975rem; }
+
+  .frameworks { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 48px 0 32px; }
+  .cols h3 { font-size: 0.95rem; font-weight: 500; color: var(--faint); margin-bottom: 0.9rem; }
+  .cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.975rem; }
+
+  .map { margin: 0; }
+  .map ol { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; max-width: 440px; }
+  .map li {
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font: 500 0.8rem/1 var(--font-mono);
+    color: var(--faint);
+  }
+  .map li.on { background: color-mix(in srgb, var(--brand) 18%, transparent); border-color: var(--brand); color: var(--ink); }
+  .map abbr { text-decoration: none; }
+  .map figcaption { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.875rem; color: var(--muted); }
+  .map figcaption i { width: 14px; height: 14px; border: 1px solid var(--brand); background: color-mix(in srgb, var(--brand) 18%, transparent); border-radius: 2px; }
+
+  .audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 56px 0 0; padding: 0; list-style: none; }
+  .audiences li { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 0 32px; border-left: 1px solid var(--line-strong); }
+  .audiences li:first-child { padding-left: 0; border-left: 0; }
+
+  .final { padding-block: clamp(72px, 10vw, 136px); border-top: 1px solid var(--line); text-align: center; background: radial-gradient(ellipse 50% 70% at 50% 100%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%); }
+  .final .wrap { display: grid; justify-items: center; gap: 1.25rem; }
+  .final .ctas { justify-content: center; margin-top: 0.75rem; }
+
+  @media (max-width: 900px) {
+    .ai, .frameworks { grid-template-columns: minmax(0, 1fr); }
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 0; }
+    .app:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .services, .audiences { grid-template-columns: minmax(0, 1fr); }
+    .audiences { gap: 40px; }
+    .audiences li { padding: 0; border-left: 0; }
+    .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .apps { grid-template-columns: minmax(0, 1fr); }
+    .app { padding-left: 0; border-left: 0; }
+    .proof { padding-top: 56px; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

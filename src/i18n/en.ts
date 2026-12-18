@@ -1,0 +1,218 @@
+// Every string the layout and the homepage show, in English. A new language is
+// a copy of this file, translated, typed `satisfies typeof en`.
+export default {
+  meta: {
+    title: 'resysto · Cyber resilience built on evidence',
+    description:
+      'resysto reads the security tools you already run, keeps NIS 2, ISO 27001 and NIST CSF posture current, and takes incidents from first report to notification. One platform for security, operations and the board.',
+  },
+
+  announcement: {
+    text: 'resysto is now four applications on one set of data.',
+    link: 'Read what changed',
+    href: '/blog/whats-new-four-applications/',
+  },
+
+  nav: {
+    label: 'Main',
+    menu: 'Menu',
+    groups: [
+      {
+        label: 'Platform',
+        items: [
+          { name: 'CyberGov', desc: 'Governance, compliance, risk and third parties', href: '/features/cybergov/' },
+          { name: 'CyberOps', desc: 'Vulnerabilities, incidents and notifications', href: '/features/cyberops/' },
+          { name: 'CyberBoard', desc: 'What the board needs to know, and proof it was told', href: '/features/cyberboard/' },
+          { name: 'CyberDev', desc: 'Repositories, code findings and security policies', href: '/features/cyberdev/' },
+          { name: 'Platform services', desc: 'Connectors, AI engine, API and MCP', href: '/features/platform-services/' },
+        ],
+      },
+      {
+        label: 'Solutions',
+        items: [
+          { name: 'SMBs', desc: 'Security governance without a full-time CISO', href: '/solutions/smb/' },
+          { name: 'Enterprise', desc: 'One source of truth for security teams', href: '/solutions/enterprise/' },
+          { name: 'MSSPs and advisors', desc: 'One service for many clients, from a single hub', href: '/solutions/mssp/' },
+        ],
+      },
+      {
+        label: 'Frameworks',
+        items: [
+          { name: 'NIS 2', desc: 'In every member state that transposed it', href: '/frameworks/nis2/' },
+          { name: 'DORA', desc: 'The regulation with its RTS and ITS', href: '/frameworks/dora/' },
+          { name: 'Cyber Resilience Act', desc: 'Secure development for products with digital elements', href: '/frameworks/cra/' },
+          { name: 'ISO 27001', desc: 'And the other ISO and NIST standards', href: '/frameworks/iso-27001/' },
+          { name: 'All libraries', desc: 'More than 80 regulatory libraries', href: '/frameworks/' },
+        ],
+      },
+    ],
+    links: [
+      { name: 'Partners', href: '/partners/' },
+      { name: 'Blog', href: '/blog/' },
+    ],
+    login: { name: 'Log in', href: '/access/' },
+    cta: { name: 'Book a demo', href: '/access/' },
+  },
+
+  footer: {
+    tagline: 'The cyber resilience platform for European regulation. Made in Italy by Agorà Security.',
+    columns: [
+      {
+        title: 'Platform',
+        links: [
+          { name: 'CyberGov', href: '/features/cybergov/' },
+          { name: 'CyberOps', href: '/features/cyberops/' },
+          { name: 'CyberBoard', href: '/features/cyberboard/' },
+          { name: 'CyberDev', href: '/features/cyberdev/' },
+          { name: 'Platform services', href: '/features/platform-services/' },
+        ],
+      },
+      {
+        title: 'Frameworks',
+        links: [
+          { name: 'NIS 2', href: '/frameworks/nis2/' },
+          { name: 'DORA', href: '/frameworks/dora/' },
+          { name: 'Cyber Resilience Act', href: '/frameworks/cra/' },
+          { name: 'AI Act', href: '/frameworks/ai-act/' },
+          { name: 'GDPR', href: '/frameworks/gdpr/' },
+          { name: 'ISO 27001', href: '/frameworks/iso-27001/' },
+          { name: 'All libraries', href: '/frameworks/' },
+        ],
+      },
+      {
+        title: 'Solutions',
+        links: [
+          { name: 'SMBs', href: '/solutions/smb/' },
+          { name: 'Enterprise', href: '/solutions/enterprise/' },
+          { name: 'MSSPs and advisors', href: '/solutions/mssp/' },
+          { name: 'Partner program', href: '/partners/' },
+        ],
+      },
+      {
+        title: 'Resources',
+        links: [
+          { name: 'Blog', href: '/blog/' },
+          { name: 'Roadmap', href: '/roadmap/' },
+        ],
+      },
+      {
+        title: 'Company',
+        links: [
+          { name: 'About', href: '/about/' },
+          { name: 'Book a demo', href: '/access/' },
+          { name: 'support@resysto.io', href: 'mailto:support@resysto.io' },
+        ],
+      },
+      {
+        title: 'Legal',
+        links: [
+          { name: 'Privacy policy', href: '/privacy/' },
+          { name: 'Cookie policy', href: '/cookie/' },
+          { name: 'Subprocessors', href: '/subprocessors/' },
+        ],
+      },
+    ],
+    legal: '© 2026 Agorà Security S.r.l. · VAT IT04450760246',
+    languages: 'Language',
+  },
+
+  home: {
+    hero: {
+      title: 'Cyber resilience built on evidence, not questionnaires.',
+      lead: 'resysto reads the security tools you already run, keeps your NIS 2, ISO 27001 and NIST CSF posture current, and takes an incident from the first report to the notification to the authority.',
+      cta: 'Book a demo',
+      secondary: 'Explore the platform',
+      secondaryHref: '/features/',
+      note: 'On a demo tenant with our team, or as a trial on your own data.',
+      imageAlt: 'Filling in a CIS Controls v8.1 assessment: the list of requirements, the open requirement, AI analysis and maturity score',
+      notesAlt: 'AI-assisted notes on a requirement: what the platform data and the documents say, and the synthesis',
+    },
+
+    proof: {
+      facts: [
+        { value: '80+', label: 'regulatory libraries, NIS 2 in every member state that transposed it' },
+        { value: '34', label: 'connectors and on-premises collectors for the tools already in place' },
+        { value: '4', label: 'applications on one set of data, from operations to the board' },
+      ],
+      worksWith: 'Reads from',
+      tools: ['CrowdStrike', 'SentinelOne', 'Microsoft 365', 'Wiz', 'Qualys', 'Tenable', 'Palo Alto Networks', 'QRadar', 'ServiceNow', 'GitHub', 'Snyk', 'KnowBe4'],
+    },
+
+    platform: {
+      title: 'Four applications. One set of data.',
+      lead: 'An asset registered in CyberGov is the same asset a vulnerability points to in CyberOps. An incident handled in CyberOps is the one the board follows in CyberBoard. Nobody copies information from one tool to another.',
+      more: 'Explore',
+      apps: [
+        {
+          name: 'CyberGov',
+          title: 'Governance on real evidence',
+          text: 'Posture against NIS 2, ISO 27001 or NIST CSF, filled in by the AI from your documents and tools, with one gap per deficiency shared across frameworks.',
+          href: '/features/cybergov/',
+        },
+        {
+          name: 'CyberOps',
+          title: 'From first report to the authority',
+          text: 'Vulnerabilities, posture checks and incidents, with the NIS 2 significance test prefilled and the right authority proposed.',
+          href: '/features/cyberops/',
+        },
+        {
+          name: 'CyberBoard',
+          title: 'What the board needs to know',
+          text: 'Posture, gaps and incidents in plain terms, a periodic report ready to hand over, and proof that management was told and trained.',
+          href: '/features/cyberboard/',
+        },
+        {
+          name: 'CyberDev',
+          title: 'Secure development',
+          text: 'Repositories with their SBOMs and one queue for code findings, with security policies whose verdicts count as evidence.',
+          href: '/features/cyberdev/',
+          tag: 'In progress',
+        },
+      ],
+    },
+
+    ai: {
+      title: 'AI that shows its sources.',
+      lead: 'The AI engine fills in assessments from your documents and your tools, cites the document and page behind each answer, and proposes merging gaps that record the same shortfall. You confirm or dismiss every proposal.',
+      imageAlt: 'Gap merge proposals: two open gaps the AI judges to record the same shortfall',
+      services: [
+        { name: 'Connectors and collectors', text: 'EDR, scanners, identity, cloud, ITSM and code, read on a schedule. Collectors reach sources inside the network without a VPN.' },
+        { name: 'Cited answers', text: 'Every answer comes with the document and page it rests on, so an auditor can check it.' },
+        { name: 'Knowledge graph', text: 'Documents, assets and requirements linked, so a question finds everything that relates to it.' },
+        { name: 'API and MCP', text: 'API tokens and MCP access for your own agents, with the same permissions as the interface.' },
+        { name: 'Regulatory libraries', text: 'More than 80, mapped to one set of requirements and controls, so evidence is reused across frameworks.' },
+        { name: 'Multi-tenant hub', text: 'One tenant per client, shared templates, libraries and scales, managed from a single hub.' },
+      ],
+    },
+
+    frameworks: {
+      title: 'NIS 2 as each country wrote it.',
+      lead: 'NIS 2 is a directive: every member state transposed it into its own law, with its own authority and deadlines. resysto carries the national texts next to the EU regulations and the standards your auditors ask for.',
+      mapLabel: 'Member states whose national NIS 2 text is in the library',
+      columns: [
+        { title: 'EU regulation', items: ['NIS 2 directive', 'DORA, with its RTS and ITS', 'Cyber Resilience Act', 'AI Act', 'GDPR', 'Data Act', 'Machinery Regulation'] },
+        { title: 'Standards', items: ['ISO/IEC 27001, 27017, 27018', 'ISO/IEC 42001', 'ISO 22301', 'NIST CSF 2.0', 'CIS Controls v8.1', 'IEC 62443'] },
+        { title: 'National', items: ['Italy: NIS 2 (ACN), Law 90/2024, AgID minimum measures', 'Spain: ENS', 'Germany: BSIG', 'The NIS 2 transposition of each member state'] },
+      ],
+      more: 'See all libraries',
+      moreHref: '/frameworks/',
+    },
+
+    audiences: {
+      title: 'Built for the people who answer for security.',
+      items: [
+        { name: 'SMBs without a security team', text: 'Enterprise-grade governance without hiring a full-time CISO. Start from what your tools and documents already say.', link: 'For SMBs', href: '/solutions/smb/' },
+        { name: 'Enterprise CISOs', text: 'One source of truth for governance and operations, consistent workflows across teams, and board reports generated from the records.', link: 'For enterprise', href: '/solutions/enterprise/' },
+        { name: 'MSSPs and advisors', text: 'The same security service for many organizations: one tenant per client, shared templates and collectors inside the client network.', link: 'Partner program', href: '/partners/' },
+      ],
+    },
+
+    final: {
+      title: 'See resysto on a demo tenant.',
+      text: 'Book a session with our team, or ask for a trial and connect the tools you already use.',
+      cta: 'Book a demo',
+      secondary: 'Write to us',
+      secondaryHref: 'mailto:support@resysto.io',
+    },
+  },
+};

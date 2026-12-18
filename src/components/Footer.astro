@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import { ui } from '../i18n';
+
+interface Props { t: (typeof ui)['en'] }
+const { t } = Astro.props;
+const { footer: f } = t;
+// Only languages that exist are listed, each in its own name.
+const languages = Object.keys(ui).map((code) => ({
+  code,
+  name: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+  href: code === 'en' ? '/' : `/${code}/`,
+}));
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div class="brand">
+        <Logo wordmark />
+        <p>{f.tagline}</p>
+      </div>
+      {f.columns.map((c) => (
+        <div>
+          <h2>{c.title}</h2>
+          <ul>{c.links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="base">
+      <p>{f.legal}</p>
+      <ul aria-label={f.languages}>
+        {languages.map((l) => <li><a href={l.href} hreflang={l.code} lang={l.code}>{l.name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--line); background: var(--bg-raised); padding-block: 64px 32px; font-size: 0.925rem; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(6, minmax(0, 1fr)); gap: 40px 24px; }
+  .brand p { margin-top: 1rem; color: var(--muted); max-width: 30ch; line-height: 1.5; }
+  h2 { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--ink); margin-bottom: 0.9rem; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+  a { color: var(--muted); overflow-wrap: anywhere; }
+  a:hover { color: var(--ink); }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+  .base ul { display: flex; gap: 1rem; }
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

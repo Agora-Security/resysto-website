@@ -1,0 +1,21 @@
+---
+// The v2 mark from the app (crates/web/src/ui/components/logo.rs): hexagon in
+// currentColor, the `y` in app blue. With `wordmark`, the lockup used in the header.
+interface Props { wordmark?: boolean; size?: number }
+const { wordmark = false, size = 28 } = Astro.props;
+---
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden={wordmark ? 'true' : undefined} role={wordmark ? undefined : 'img'} aria-label={wordmark ? undefined : 'resysto'}>
+    <path d="M19 9.5 L45 9.5 L58 32 L45 54.5 L19 54.5 L6 32 Z" stroke="currentColor" stroke-width="3.2" />
+    <path d="M32 49 L32 33" stroke="var(--brand)" stroke-width="5" />
+    <path d="M32 33 C29 24 25 21 18 17" stroke="var(--brand)" stroke-width="5" />
+    <path d="M32 33 C35 24 39 21 46 17" stroke="var(--brand)" stroke-width="5" />
+  </svg>
+  {wordmark && <span class="word">res<span>y</span>sto</span>}
+</span>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); }
+  .word { font: 700 1.375rem/1 var(--font-brand); letter-spacing: -0.04em; }
+  .word span { color: var(--brand); }
+</style>
