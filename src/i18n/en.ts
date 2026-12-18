@@ -231,7 +231,111 @@ export default {
     more: 'More from the blog',
   },
 
+  features: {
+    meta: {
+      title: 'The platform · resysto',
+      description: 'resysto is four applications on one set of data (CyberGov, CyberOps, CyberBoard and CyberDev) and the platform services behind them, for governance, risk, compliance and security operations.',
+    },
+    title: 'One platform, four applications.',
+    lead: 'The board, governance, operations and development each see what they need, on the same data, fed by the tools you already run.',
+    secondary: 'See the roadmap',
+    secondaryHref: '/roadmap/',
+    stack: {
+      label: 'How resysto is built: four applications on one set of data, on the platform services, fed by the tools already in place',
+      data: 'One set of data',
+      entities: ['Assets', 'Identities', 'Documents', 'Requirements', 'Gaps', 'Risks', 'Suppliers', 'Vulnerabilities', 'Incidents', 'Repositories'],
+      services: 'Platform services',
+      tools: 'The tools you already run',
+      more: (n: number) => `and ${n} more`,
+    },
+    story: {
+      title: 'One incident, every application.',
+      lead: 'Follow a suspicious sign-in from the first alert to the board. Nobody copies it from one tool to another along the way.',
+      steps: [
+        { app: 'cyberops', title: 'The alert', text: 'Microsoft 365 reports a suspicious sign-in. It waits in CyberOps for someone to decide what it is.' },
+        { app: 'cybergov', title: 'The context', text: 'The account and the systems it reaches are already in the inventory CyberGov keeps, so the incident starts with its affected assets.' },
+        { app: 'cyberops', title: 'The significance', text: 'The NIS 2 significance test comes prefilled with a reasoned decision and the deadlines that follow, with the authorities to notify proposed.' },
+        { app: 'cyberboard', title: 'The board', text: 'The team writes a short update for the board. A board member acknowledges it in CyberBoard, and the team sees that on the incident.' },
+        { app: 'cyberops', title: 'The lessons', text: 'What the incident taught is tracked in one place until it is acted on, next to the lessons of the exercises.' },
+      ],
+    },
+    apps: {
+      title: 'Everything in each application.',
+      modules: (n: number) => `${n} modules`,
+    },
+  },
+
+  // The groups of connectors, by `kind` in src/lib/connectors.ts.
+  connectors: {
+    endpoint: 'Endpoint and EDR',
+    vulnerabilities: 'Vulnerability management',
+    network: 'Network and detection',
+    identity: 'Identity and cloud',
+    itsm: 'CMDB and ITSM',
+    code: 'Code',
+    awareness: 'Awareness',
+    storage: 'Backup immutability',
+    documents: 'Document sources',
+  },
+
+  // What each application page adds to its copy in src/content/apps.
   app: {
-    jump: 'Sections of this page',
+    cybergov: {
+      map: 'Every module, by area',
+    },
+    cyberops: {
+      clock: {
+        title: 'The clock NIS 2 starts',
+        text: 'Once an incident is judged significant, the directive sets these deadlines. CyberOps works them out from the significance decision and tracks every notification due.',
+        steps: [
+          { at: '0', what: 'Aware of the incident' },
+          { at: '24 h', what: 'Early warning' },
+          { at: '72 h', what: 'Incident notification' },
+          { at: '+1 month', what: 'Final report, a month after the notification' },
+        ],
+      },
+    },
+    cyberboard: {
+      reads: 'Reads',
+      writes: 'Writes back',
+      board: 'The board',
+      fromGov: 'Posture, gaps and remediation progress',
+      fromOps: 'Incidents and the updates written for the board',
+      back: ['Acknowledged incident updates', 'Completed board training'],
+    },
+    cyberdev: {
+      sources: 'Imported from',
+      sarif: 'any SARIF file',
+      flow: [
+        'One queue for static analysis, secret scanning and infrastructure-as-code findings',
+        'The decision on each finding survives the next scan',
+        'Security policies judged for each organization',
+        'Each verdict is a posture check, evidence for the controls in CyberGov',
+      ],
+      next: {
+        title: 'Next: the Cyber Resilience Act',
+        text: 'CyberDev is the base for the Cyber Resilience Act work on the roadmap: secure development for products with digital elements.',
+        link: 'See the roadmap',
+        href: '/roadmap/',
+      },
+    },
+    platform: {
+      apps: 'The applications',
+      tools: (n: number) => `${n} connectors to the tools already in place`,
+      collector: {
+        inside: 'Customer network',
+        sources: ['Active Directory', 'Internal appliance'],
+        probe: 'Collector',
+        out: 'Outbound only',
+        no: 'No inbound ports, no VPN',
+      },
+      italy: 'Open models on our own servers in Italy',
+      human: 'The AI proposes, a person decides',
+      agents: ['Claude', 'Codex', 'Cursor'],
+      token: 'MCP or API, with a token',
+      grants: ['The account’s own permissions', 'Paged results', 'Usage limits', 'A log of every call'],
+      libraries: '80+',
+      languages: ['EN', 'IT', 'ES', 'FR'],
+    },
   },
 };

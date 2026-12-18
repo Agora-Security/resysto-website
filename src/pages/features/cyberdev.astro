@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import App from '../../layouts/App.astro';
+import { ui } from '../../i18n';
+import { loadApp, anchor } from '../../lib/apps';
+import { connector, logo } from '../../lib/connectors';
+
+const t = ui.en;
+const d = t.app.cyberdev;
+const { app } = await loadApp('cyberdev');
+const { name, title, tag, lead, modules } = app.data;
+const sources = ['github', 'sonarqube', 'snyk', 'defectdojo'].map(connector);
+---
+
+<App app={app}>
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">{name}{tag && <span class="pill">{tag}</span>}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+      </div>
+
+      <!-- What happens to a finding, from the scanner to the evidence, as a terminal would list it. -->
+      <div class="term">
+        <p class="bar" aria-hidden="true"><span /><span /><span /><code>cyberdev</code></p>
+        <div class="term-body">
+          <p class="label">{d.sources}</p>
+          <ul class="srcs">
+            {sources.map((c) => <li><Image src={logo(c.id)} alt={c.name} height={60} style={`--h: ${Math.round((c.h ?? 24) * 0.85)}px`} /></li>)}
+            <li class="sarif"><code>*.sarif</code> {d.sarif}</li>
+          </ul>
+          <ol class="steps">
+            {d.flow.map((s) => <li>{s}</li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {modules.map((m, i) => (
+        <article id={anchor(m.name)} class:list={['row', { flip: i % 2 === 1 }]}>
+          <div class="row-text">
+            <p class="big" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+            <h2>{m.name}</h2>
+            <p class="muted">{m.text}</p>
+          </div>
+          {m.image && <figure class="shot"><Image src={m.image} alt={m.alt} widths={[800, 1200]} sizes="(min-width: 1240px) 680px, 100vw" /></figure>}
+        </article>
+      ))}
+
+      <aside class="next">
+        <div>
+          <h2>{d.next.title}</h2>
+          <p class="muted">{d.next.text}</p>
+        </div>
+        <a class="btn ghost" href={d.next.href}>{d.next.link}</a>
+      </aside>
+    </div>
+  </section>
+</App>
+
+<style>
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .split h1 { margin-top: 1.25rem; max-width: 12ch; }
+  .split .lead { margin-top: 1.5rem; }
+
+  /* The terminal */
+  .term { overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: #15171d; box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--c) 55%, transparent); }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .bar span { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); }
+  .bar code { margin-left: auto; margin-right: auto; padding-right: 38px; font-size: 0.75rem; color: var(--faint); }
+  .term-body { display: grid; gap: 1.1rem; padding: 22px 24px 26px; }
+  .srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 0; padding: 0 0 1.1rem; list-style: none; border-bottom: 1px dashed var(--line-strong); }
+  .srcs img { width: auto; height: var(--h); }
+  .sarif { font-size: 0.85rem; color: var(--muted); }
+  .sarif code { color: var(--c); }
+  .steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; padding: 0 0 1.1rem 2.1rem; font: 400 0.875rem/1.5 var(--font-mono); color: var(--ink); counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border: 1px solid var(--c); border-radius: 4px; font-size: 0.7rem; color: var(--c); }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.675rem - 0.5px); top: 1.5rem; bottom: 0.2rem; border-left: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); }
+  .steps li:last-child { padding-bottom: 0; color: var(--c); }
+
+  /* Modules: big numbers, screens alternating sides. */
+  .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .row + .row { margin-top: clamp(64px, 8vw, 104px); }
+  .row.flip .row-text { order: 2; }
+  .row-text { display: grid; gap: 0.9rem; }
+  .big { font: 500 clamp(3rem, 6vw, 4.5rem)/1 var(--font-mono); color: color-mix(in srgb, var(--c) 75%, transparent); }
+  .row h2 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); }
+  .row .shot { margin: 0; }
+  .row .shot img { width: 100%; max-height: 480px; object-fit: cover; object-position: top left; }
+
+  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: clamp(72px, 9vw, 120px); padding: clamp(24px, 3vw, 36px); border: 1px dashed color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 6%, transparent); }
+  .next div { display: grid; gap: 0.6rem; max-width: 640px; }
+  .next h2 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); }
+
+  @media (max-width: 960px) {
+    .split, .row { grid-template-columns: minmax(0, 1fr); }
+    .row.flip .row-text { order: 0; }
+  }
+</style>

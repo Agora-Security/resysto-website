@@ -1,39 +1,33 @@
 name: Platform services
 title: What every application stands on
+order: 5
+tint: '#7aa5ff'
+summary: 34 connectors and on-premises collectors, the AI engine, API and MCP for AI agents, regulatory libraries,
+  the multi-tenant hub and four languages.
 description: 'The services that power every resysto application: 34 connectors and on-premises collectors, an AI
   engine that cites its evidence, API and MCP access for AI agents, more than 80 regulatory libraries and a multi-tenant
   hub for service providers.'
-lead: 'What every application stands on: the integrations that bring real data in, an AI that proposes and cites
-  while a person decides, open access for scripts and AI agents, and the libraries and multi-tenant hub that let
-  a provider serve many organizations the same way.'
+lead: The integrations that bring real data in, an AI that proposes and cites while a person decides, open access
+  for scripts and AI agents, and the libraries and multi-tenant hub that let a provider serve many organizations
+  the same way.
 hero: ./hero.webp
 heroAlt: Connections to GitHub, DefectDojo, Snyk, SonarQube and other tools, with their last import
 modules:
 - group: Integrations
   name: Connectors
-  text: '34 connectors to the tools organizations already run: endpoint and EDR (CrowdStrike, SentinelOne, Microsoft
-    Defender for Endpoint, Bitdefender, Sophos, Huntress, Fleet, NinjaOne, Wazuh), vulnerability management (Tenable,
-    Qualys, Rapid7, Wiz), network and detection (Palo Alto Networks, Darktrace, Forescout, QRadar), identity and
-    cloud (Active Directory, Microsoft 365, Azure, Google Workspace), CMDB and ITSM (ServiceNow, CMDBuild, GLPI),
-    code (GitHub, SonarQube, Snyk, DefectDojo), awareness (KnowBe4) and backup immutability on S3 object storage.
-    Each connection belongs to one organization, reads its source page by page to the end and shows its progress
-    live.'
-  image: ./connectors.webp
-  alt: The available connectors, grouped by kind of tool
+  text: 34 connectors to the tools organizations already run, from endpoint protection and vulnerability scanners
+    to identity, ITSM and code, plus backup immutability on S3 object storage. Each connection belongs to one organization,
+    reads its source page by page to the end and shows its progress live.
 - group: Integrations
   name: On-premises collectors
   text: 'A small probe installed inside the customer''s network for the sources that answer only there, such as
     Active Directory or an internal appliance. It runs the same connectors and sends what it reads over an outbound-only
     connection: nothing is opened towards the customer''s network and no VPN is needed.'
-  image: ./on-premises-collectors.webp
-  alt: On-premises collectors with their status, version and last contact
 - group: Integrations
   name: Document sources
   text: Documents on SharePoint, OneDrive, Google Drive, Dropbox, S3 and WebDAV are indexed and searched where they
     are, without copying them into resysto. When a document changes at the source, the findings that cite it are
     flagged for a new look.
-  image: ./document-sources.webp
-  alt: A WebDAV document source with the folders to index
 - group: Artificial intelligence
   name: AI engine
   text: 'The AI fills in assessments, extracts records from documents and spreadsheets, proposes gaps and remediations

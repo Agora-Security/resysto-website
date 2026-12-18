@@ -1,5 +1,10 @@
 name: CyberOps
 title: From first report to the authority
+order: 2
+tint: '#2f6dff'
+audience: Operations team
+summary: 'Security operations: vulnerabilities, advisories, configuration baselines, posture checks, network flows
+  and incident management from the first report to the NIS 2 notification.'
 description: 'CyberOps is the security operations application of resysto: vulnerabilities, advisories, configuration
   baselines, posture checks, network flows and the full incident management cycle, NIS 2 notifications included.'
 lead: Day-to-day security operations, fed by the tools already in place. CyberOps keeps the weaknesses, the advisories,

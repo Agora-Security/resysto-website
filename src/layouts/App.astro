@@ -1,0 +1,18 @@
+---
+// An application page: its colour on everything inside (--c, and the hero light), the closing band after it.
+// Each page composes its own sections; only the frame is shared.
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import Final from '../components/Final.astro';
+
+interface Props { app: CollectionEntry<'apps'> }
+const lang = 'en';
+const { name, title, description, tint } = Astro.props.app.data;
+---
+
+<Base lang={lang} title={`${name}: ${title[0].toLowerCase()}${title.slice(1)} · resysto`} description={description}>
+  <div style={`--c: ${tint}; --glow: ${tint}`}>
+    <slot />
+  </div>
+  <Final lang={lang} />
+</Base>

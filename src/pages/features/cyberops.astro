@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import App from '../../layouts/App.astro';
+import { ui } from '../../i18n';
+import { loadApp, anchor } from '../../lib/apps';
+
+const t = ui.en;
+const c = t.app.cyberops;
+const { app, groups } = await loadApp('cyberops');
+const { name, title, lead, hero, heroAlt } = app.data;
+const operations = groups.get('Security operations')!;
+const incidents = groups.get('Incident management')!;
+---
+
+<App app={app}>
+  <section class="hero">
+    <div class="wrap centred">
+      <p class="kicker">{name}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+      <figure class="shot tilt">
+        <Image src={hero} alt={heroAlt} widths={[800, 1200, 1600]} sizes="(min-width: 1240px) 1136px, 100vw" loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Day-to-day operations: a grid of what the connectors keep current. -->
+  <section class="section" id={anchor('Security operations')}>
+    <div class="wrap">
+      <h2>Security operations</h2>
+      <div class="grid">
+        {operations.map((m) => (
+          <article id={anchor(m.name)} class:list={{ bare: !m.image }}>
+            {m.image && <figure class="crop"><Image src={m.image} alt={m.alt} widths={[640, 960]} sizes="(min-width: 1240px) 370px, 100vw" /></figure>}
+            <div class="body">
+              <h3>{m.name}</h3>
+              <p class="muted">{m.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Incidents: the NIS 2 clock first, then the incident's life from the first report to the lessons. -->
+  <section class="section" id={anchor('Incident management')}>
+    <div class="wrap">
+      <h2>Incident management</h2>
+      <div class="clock">
+        <div class="clock-text">
+          <h3>{c.clock.title}</h3>
+          <p class="muted">{c.clock.text}</p>
+        </div>
+        <ol class="ticks">
+          {c.clock.steps.map((s) => (
+            <li><span class="at">{s.at}</span><span class="what">{s.what}</span></li>
+          ))}
+        </ol>
+      </div>
+      <ol class="life">
+        {incidents.map((m, i) => (
+          <li id={anchor(m.name)}>
+            <span class="node" aria-hidden="true">{i + 1}</span>
+            <div class="step-text">
+              <h3>{m.name}</h3>
+              <p class="muted">{m.text}</p>
+            </div>
+            {m.image && <figure class="shot"><Image src={m.image} alt={m.alt} widths={[800, 1200]} sizes="(min-width: 1240px) 640px, 100vw" /></figure>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</App>
+
+<style>
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .centred { display: grid; justify-items: center; text-align: center; }
+  .centred h1 { max-width: 15ch; margin-top: 1.25rem; }
+  .centred .lead { margin-top: 1.5rem; }
+  /* The tracker leaning back, as if on a desk. */
+  .tilt { margin-top: clamp(48px, 7vw, 80px); transform: perspective(2400px) rotateX(10deg); transform-origin: 50% 0; box-shadow: 0 60px 120px -60px color-mix(in srgb, var(--c) 70%, transparent); text-align: left; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
+  .grid article { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .grid article.bare { border-style: dashed; background: transparent; }
+  .crop { height: 220px; margin: 0; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .body { display: grid; gap: 0.65rem; padding: 22px 24px 26px; }
+  .body .muted { font-size: 0.95rem; }
+
+  /* The clock: four ticks on one line, the first at zero. */
+  .clock { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: center; margin-top: clamp(40px, 5vw, 56px); padding: clamp(24px, 3vw, 36px); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
+  .clock-text { display: grid; gap: 0.65rem; }
+  .ticks { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .ticks::before { content: ""; position: absolute; left: 6px; right: 0; top: 6px; height: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, var(--line-strong))); }
+  .ticks li { position: relative; display: grid; gap: 0.4rem; padding-top: 28px; padding-right: 12px; }
+  .ticks li::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border: 2px solid var(--c); border-radius: 50%; background: var(--bg); }
+  .ticks li:first-child::before { background: var(--c); }
+  .at { font: 600 clamp(1.25rem, 2vw, 1.6rem)/1 var(--font-mono); color: var(--ink); }
+  .what { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+
+  /* The incident's life: a rail on the left, each stop with its screen. */
+  .life { position: relative; display: grid; gap: clamp(48px, 6vw, 72px); margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; list-style: none; }
+  .life::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 20%, var(--line))); }
+  .life li { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px clamp(32px, 4vw, 56px); padding-left: 64px; align-items: start; }
+  .node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--c); border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 6px var(--bg); font: 500 0.875rem/1 var(--font-mono); color: var(--c); }
+  .step-text { display: grid; gap: 0.75rem; padding-top: 4px; }
+  .life .shot { margin: 0; }
+  .life .shot img { max-height: 460px; width: 100%; object-fit: cover; object-position: top left; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .clock, .life li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .ticks::before { display: none; }
+    .life li { padding-left: 52px; }
+    .tilt { transform: none; }
+  }
+</style>

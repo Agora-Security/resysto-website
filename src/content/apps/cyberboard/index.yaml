@@ -1,5 +1,10 @@
 name: CyberBoard
 title: What the board needs to know
+order: 3
+tint: '#a78bfa'
+audience: The board
+summary: 'For top management and the board: the state of security at a glance, training for the management bodies,
+  updates on ongoing incidents and a periodic report ready to hand over.'
 description: 'CyberBoard is the resysto application for top management and the board: the state of security at a
   glance, training for the management bodies, ongoing incidents and the periodic report.'
 lead: 'For the people accountable for cybersecurity who do not run it day to day. CyberBoard keeps no data of its

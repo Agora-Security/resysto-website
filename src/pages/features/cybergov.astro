@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import App from '../../layouts/App.astro';
+import { ui } from '../../i18n';
+import { loadApp, anchor } from '../../lib/apps';
+
+const t = ui.en;
+const { app, groups } = await loadApp('cybergov');
+const { name, title, lead } = app.data;
+
+// Modules numbered in the order the page shows them, the same number on the map and on the section.
+const numbered = [...groups.values()].flat();
+const no = (m: (typeof numbered)[number]) => String(numbered.indexOf(m) + 1).padStart(2, '0');
+---
+
+<App app={app}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kicker">{name}</p>
+          <h1>{title}</h1>
+        </div>
+        <div>
+          <p class="lead">{lead}</p>
+          <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+        </div>
+      </div>
+
+      <!-- The application at a glance: every module, by area, each a way into its section. -->
+      <nav class="map" aria-label={t.app.cybergov.map}>
+        {[...groups].map(([group, items]) => (
+          <div class="area">
+            <p class="label">{group}</p>
+            <ol>
+              {items.map((m) => (
+                <li><a href={`#${anchor(m.name)}`}><span class="no">{no(m)}</span>{m.name}</a></li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {[...groups].map(([group, items]) => (
+    <section class="section">
+      <div class="wrap group">
+        <h2>{group}</h2>
+        <div class="modules">
+          {items.map((m) => (
+            <article id={anchor(m.name)}>
+              <p class="no">{no(m)}</p>
+              <h3>{m.name}</h3>
+              <p class="muted">{m.text}</p>
+              {m.image && (
+                <figure class="shot">
+                  <Image src={m.image} alt={m.alt} widths={[800, 1200]} sizes="(min-width: 1240px) 820px, 100vw" />
+                </figure>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</App>
+
+<style>
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 72px); align-items: end; }
+  .intro h1 { margin-top: 1.25rem; }
+  .intro .ctas { margin-top: 1.75rem; }
+
+  /* The map: six areas side by side, fourteen numbered stops. */
+  .map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: clamp(56px, 8vw, 88px); padding: 20px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 5%, var(--bg-raised)); }
+  .area .label { margin: 4px 0 12px; color: var(--c); }
+  .area ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .area a { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; padding: 10px 12px; border-left: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--bg-raised); font-size: 0.9rem; line-height: 1.35; color: var(--ink); transition: background-color 0.15s, border-color 0.15s; }
+  .area a:hover { border-color: var(--c); background: var(--surface); text-decoration: none; }
+  .no { font: 500 0.75rem/1 var(--font-mono); color: var(--c); }
+
+  /* A group: its name held at the left while its modules scroll by on the right. */
+  .group { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px 64px; align-items: start; }
+  .group h2 { position: sticky; top: 112px; font-size: clamp(1.75rem, 2.4vw, 2.25rem); }
+  .modules { display: grid; gap: clamp(56px, 7vw, 88px); }
+  .modules .no { margin-bottom: 0.6rem; }
+  .modules h3 { font-size: 1.4rem; }
+  .modules .muted { margin-top: 0.75rem; max-width: 68ch; }
+  /* Screenshots keep their own size: a narrow dialog is not blown up to the column. */
+  .modules .shot { width: fit-content; margin-top: 1.75rem; }
+  .modules .shot img { width: 100%; max-height: 540px; object-fit: cover; object-position: top left; }
+
+  @media (max-width: 1100px) {
+    .map { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+  }
+  @media (max-width: 900px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .group { grid-template-columns: minmax(0, 1fr); }
+    .group h2 { position: static; }
+  }
+  @media (max-width: 560px) {
+    .map { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  }
+</style>

@@ -76,7 +76,7 @@ code, kbd, pre { font-family: var(--font-mono); }
   position: relative;
   isolation: isolate;
   padding-block: clamp(56px, 9vw, 120px) 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 70%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%);
+  background: radial-gradient(ellipse 60% 40% at 50% 70%, color-mix(in srgb, var(--glow, var(--brand)) 22%, transparent), transparent 70%);
 }
 .hero::before {
   content: "";
@@ -90,6 +90,12 @@ code, kbd, pre { font-family: var(--font-mono); }
 }
 
 .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* The name of an application above a heading, in its colour (--c), with an optional pill. */
+.kicker { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--c, var(--link)); }
+.pill { font-size: 0.75rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 0.1rem 0.55rem; }
+/* A small uppercase label in mono. */
+.label { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
 
 .btn {
   display: inline-flex;

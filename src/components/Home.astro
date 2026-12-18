@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Final from './Final.astro';
+import { connectors, logo } from '../lib/connectors';
 import { ui, type Lang } from '../i18n';
 import europe from '../assets/europe.json';
 import posture from '../assets/screens/posture-requirement.webp';
@@ -20,55 +21,7 @@ const memberStates = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'E
 const inLibrary = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GR', 'HR', 'HU', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK']);
 const regions = new Intl.DisplayNames([lang], { type: 'region' });
 
-// The 34 connectors (aio: crates/handbook/content/en/pl-connectors-*), as the vendors' logos.
-// `label` sits beside a logo that is only an icon; `h` is the logo's height in px where 24
-// would make it look too big or too small next to the others. The files are the vendors'
-// versions for dark backgrounds: brand colours kept, dark wordmarks in white. WebDAV shows the servers it
-// reads (Nextcloud, ownCloud); both S3 connectors share one tile.
-type Connector = { id: string; name: string; label?: string; h?: number };
-const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/connectors/*', { eager: true });
-const logo = (id: string) => Object.entries(logos).find(([path]) => path.includes(`/${id}.`))?.[1].default;
-const connectors: Connector[][] = [
-  [
-    { id: 'crowdstrike', name: 'CrowdStrike Falcon', h: 26 },
-    { id: 'sentinelone', name: 'SentinelOne' },
-    { id: 'sophos', name: 'Sophos Central', h: 18 },
-    { id: 'bitdefender', name: 'Bitdefender GravityZone', h: 18 },
-    { id: 'huntress', name: 'Huntress', h: 36 },
-    { id: 'qualys', name: 'Qualys', h: 26 },
-    { id: 'tenable', name: 'Tenable' },
-    { id: 'rapid7', name: 'Rapid7 InsightVM', h: 20 },
-    { id: 'defectdojo', name: 'DefectDojo' },
-    { id: 'wiz', name: 'Wiz', h: 26 },
-    { id: 'paloalto', name: 'Palo Alto Networks' },
-    { id: 'darktrace', name: 'Darktrace' },
-    { id: 'forescout', name: 'Forescout' },
-    { id: 'qradar', name: 'IBM QRadar', label: 'QRadar' },
-    { id: 'wazuh', name: 'Wazuh', h: 22 },
-    { id: 'knowbe4', name: 'KnowBe4', h: 20 },
-    { id: 'snyk', name: 'Snyk', h: 26 },
-    { id: 'sonarqube', name: 'SonarQube' },
-  ],
-  [
-    { id: 'microsoft365', name: 'Microsoft 365', label: 'Microsoft 365', h: 22 },
-    { id: 'googleworkspace', name: 'Google Workspace' },
-    { id: 'activedirectory', name: 'Active Directory', label: 'Active Directory', h: 22 },
-    { id: 'azure', name: 'Microsoft Azure', label: 'Azure', h: 22 },
-    { id: 'servicenow', name: 'ServiceNow', h: 18 },
-    { id: 'glpi', name: 'GLPI', h: 40 },
-    { id: 'cmdbuild', name: 'CMDBuild', h: 40 },
-    { id: 'ninjaone', name: 'NinjaOne', h: 20 },
-    { id: 'fleet', name: 'Fleet' },
-    { id: 'github', name: 'GitHub', h: 22 },
-    { id: 'sharepoint', name: 'SharePoint', label: 'SharePoint', h: 22 },
-    { id: 'onedrive', name: 'OneDrive', label: 'OneDrive', h: 20 },
-    { id: 'googledrive', name: 'Google Drive', label: 'Google Drive', h: 22 },
-    { id: 'dropbox', name: 'Dropbox', h: 30 },
-    { id: 'nextcloud', name: 'Nextcloud', h: 40 },
-    { id: 'owncloud', name: 'ownCloud', h: 40 },
-    { id: 'amazons3', name: 'Amazon S3 and S3-compatible storage', label: 'Amazon S3', h: 22 },
-  ],
-];
+const rows = [connectors.slice(0, 18), connectors.slice(18)];
 ---
 
 <Base lang={lang}>
@@ -102,13 +55,13 @@ const connectors: Connector[][] = [
       <p class="tools">{h.proof.connectorsLabel}</p>
     </div>
     <div class="marquee">
-      {connectors.map((row, i) => (
+      {rows.map((row, i) => (
         <div class:list={['track', { rev: i % 2 === 1 }]}>
           {[false, true].map((copy) => (
             <ul aria-hidden={copy ? 'true' : undefined}>
               {row.map((c) => (
                 <li>
-                  <Image src={logo(c.id)!} alt={c.label ? '' : c.name} height={80} loading="eager" style={c.h && `--h:${c.h}px`} />
+                  <Image src={logo(c.id)} alt={c.label ? '' : c.name} height={80} loading="eager" style={c.h && `--h:${c.h}px`} />
                   {c.label && <span>{c.label}</span>}
                 </li>
               ))}

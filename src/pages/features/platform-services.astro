@@ -1,0 +1,326 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import App from '../../layouts/App.astro';
+import Logo from '../../components/Logo.astro';
+import { ui } from '../../i18n';
+import { loadApp, anchor } from '../../lib/apps';
+import { connectors, connector, logo } from '../../lib/connectors';
+
+const t = ui.en;
+const p = t.app.platform;
+const { app, module, groups } = await loadApp('platform-services');
+const { name, title, lead } = app.data;
+const apps = (await getCollection('apps')).filter((a) => a.data.audience).sort((a, b) => a.data.order - b.data.order);
+
+// The connector wall: one box per kind, as wide as it has logos. Document sources get their own row.
+const kinds = [...Map.groupBy(connectors.filter((c) => c.kind !== 'documents'), (c) => c.kind)];
+const documents = ['sharepoint', 'onedrive', 'googledrive', 'dropbox', 'amazons3', 'nextcloud', 'owncloud'].map(connector);
+const feed = ['crowdstrike', 'tenable', 'darktrace', 'wazuh', 'paloalto', 'servicenow', 'github', 'qualys', 'sentinelone'].map(connector);
+
+const ai = groups.get('Artificial intelligence')!;
+const api = module('API and MCP for AI agents');
+const libraries = module('Regulatory libraries');
+const hub = module('Multi-tenant hub');
+const languages = module('Four languages');
+---
+
+<App app={app}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">{name}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+
+      <!-- The applications standing on the platform, the platform fed from below by the tools. -->
+      <div class="foundation">
+        <ul class="on" aria-label={p.apps}>
+          {apps.map((a) => (
+            <li style={`--c: ${a.data.tint}`}>
+              <a href={`/features/${a.id}/`}><strong>{a.data.name}</strong><span>{a.data.title}</span></a>
+            </li>
+          ))}
+        </ul>
+        <div class="slab">
+          <p class="slab-name"><Logo size={22} /> {name}</p>
+          <div class="slab-groups">
+            {[...groups].map(([group, items]) => (
+              <div>
+                <p class="label">{group}</p>
+                <ul>{items.map((m) => <li><a href={`#${anchor(m.name)}`}>{m.name}</a></li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="roots" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span style={`--i: ${i}`} />)}</div>
+        <div class="feed">
+          <ul>{feed.map((c) => <li><Image src={logo(c.id)} alt={c.name} height={60} style={`--h: ${Math.round((c.h ?? 24) * 0.8)}px`} /></li>)}</ul>
+          <p class="label">{p.tools(34)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id={anchor('Integrations')}>
+    <div class="wrap">
+      <article class="lede" id={anchor('Connectors')}>
+        <p class="label">Integrations</p>
+        <h2>{module('Connectors').name}</h2>
+        <p class="lead">{module('Connectors').text}</p>
+      </article>
+      <div class="wall">
+        {kinds.map(([kind, items]) => (
+          <div class="box" style={`--n: ${items.length}`}>
+            <p class="label">{t.connectors[kind]}</p>
+            <ul>
+              {items.map((c) => (
+                <li>
+                  <Image src={logo(c.id)} alt={c.label ? '' : c.name} height={80} style={`--h: ${c.h ?? 24}px`} />
+                  {c.label && <span>{c.label}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="pair">
+        <article id={anchor('On-premises collectors')}>
+          <h3>{module('On-premises collectors').name}</h3>
+          <p class="muted">{module('On-premises collectors').text}</p>
+          <div class="net" aria-hidden="true">
+            <div class="zone">
+              <p class="label">{p.collector.inside}</p>
+              <ul>{p.collector.sources.map((s) => <li>{s}</li>)}</ul>
+              <p class="probe">{p.collector.probe}</p>
+            </div>
+            <div class="link"><span class="label">{p.collector.out}</span></div>
+            <div class="cloud"><Logo wordmark size={24} /></div>
+            <p class="no">{p.collector.no}</p>
+          </div>
+        </article>
+        <article id={anchor('Document sources')}>
+          <h3>{module('Document sources').name}</h3>
+          <p class="muted">{module('Document sources').text}</p>
+          <ul class="docs">
+            {documents.map((c) => (
+              <li>
+                <Image src={logo(c.id)} alt={c.label ? '' : c.name} height={80} style={`--h: ${c.h ?? 24}px`} />
+                {c.label && <span>{c.label}</span>}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id={anchor('Artificial intelligence')}>
+    <div class="wrap">
+      <header class="split-head">
+        <h2>Artificial intelligence</h2>
+        <ul class="badges"><li>{p.italy}</li><li>{p.human}</li></ul>
+      </header>
+      <div class="trio">
+        {ai.map((m) => (
+          <article id={anchor(m.name)}>
+            {m.image && <figure class="crop"><Image src={m.image} alt={m.alt} widths={[640, 960]} sizes="(min-width: 1240px) 370px, 100vw" /></figure>}
+            <h3>{m.name}</h3>
+            <p class="muted">{m.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id={anchor('Openness')}>
+    <div class="wrap api" id={anchor(api.name)}>
+      <div>
+        <p class="label">Openness</p>
+        <h2>{api.name}</h2>
+        <p class="lead">{api.text}</p>
+      </div>
+      <div class="mcp" aria-hidden="true">
+        <ul class="agents">{p.agents.map((a) => <li>{a}</li>)}</ul>
+        <p class="pipe"><span>{p.token}</span></p>
+        <div class="dest">
+          <Logo wordmark size={24} />
+          <ul>{p.grants.map((g) => <li>{g}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id={anchor('Content')}>
+    <div class="wrap">
+      <h2 class="content-title">Content</h2>
+      <div class="content">
+      <article class="libraries" id={anchor(libraries.name)}>
+        <p class="big">{p.libraries}</p>
+        <h3>{libraries.name}</h3>
+        <p class="muted">{libraries.text}</p>
+        {libraries.image && <figure class="crop"><Image src={libraries.image} alt={libraries.alt} widths={[800, 1200]} sizes="(min-width: 1240px) 640px, 100vw" /></figure>}
+      </article>
+      <article id={anchor(hub.name)}>
+        <p class="big tenants" aria-hidden="true"><span /><span /><span /><span /><span /><span /></p>
+        <h3>{hub.name}</h3>
+        <p class="muted">{hub.text}</p>
+      </article>
+      <article id={anchor(languages.name)}>
+        <p class="big mono">{p.languages.map((l) => <span>{l}</span>)}</p>
+        <h3>{languages.name}</h3>
+        <p class="muted">{languages.text}</p>
+      </article>
+      </div>
+    </div>
+  </section>
+</App>
+
+<style>
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .hero h1 { max-width: 16ch; margin-top: 1.25rem; }
+  .hero .lead { margin-top: 1.5rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  /* Foundation: the applications as blocks standing on the platform slab. */
+  .foundation { margin-top: clamp(56px, 8vw, 96px); }
+  .on { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 clamp(12px, 3vw, 40px); }
+  .on a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 16px 18px 18px;
+    border: 1px solid var(--line-strong);
+    border-bottom: 0;
+    border-top: 2px solid var(--c);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, var(--bg-raised)), var(--bg-raised));
+    color: var(--ink);
+    transition: transform 0.2s;
+  }
+  .on a:hover { transform: translateY(-4px); text-decoration: none; }
+  .on strong { font-weight: 600; color: var(--c); }
+  .on span { font-size: 0.875rem; color: var(--muted); }
+  .slab {
+    position: relative;
+    padding: clamp(24px, 3vw, 36px);
+    border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line));
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(color-mix(in srgb, var(--c) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      color-mix(in srgb, var(--c) 8%, var(--bg-raised));
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 6%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .slab-name { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 600; }
+  .slab-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 1.75rem; }
+  .slab-groups .label { margin-bottom: 0.9rem; color: var(--c); }
+  .slab-groups ul { display: grid; gap: 0.5rem; }
+  .slab-groups a { color: var(--ink); font-size: 0.975rem; }
+  .roots { display: flex; justify-content: space-around; height: 44px; margin: 0 8%; }
+  .roots span { position: relative; width: 1px; border-left: 1px dashed var(--line-strong); }
+  .roots span::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c);
+    opacity: 0;
+    animation: climb 2.4s linear infinite;
+    animation-delay: calc(var(--i) * -0.4s);
+  }
+  @keyframes climb {
+    0% { transform: translateY(0); opacity: 0; }
+    20%, 80% { opacity: 1; }
+    100% { transform: translateY(-40px); opacity: 0; }
+  }
+  .feed { display: grid; justify-items: center; gap: 1rem; padding: 22px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
+  .feed ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 32px; }
+  .feed img { width: auto; height: var(--h); opacity: 0.85; }
+
+  /* Integrations */
+  .lede { display: grid; gap: 1rem; max-width: 760px; }
+  .wall { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(40px, 5vw, 56px); }
+  .box { flex: var(--n) 1 calc(var(--n) * 120px); display: grid; align-content: start; gap: 1.1rem; padding: 20px 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .box ul, .docs { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  .box li, .docs li { display: flex; align-items: center; gap: 0.5rem; min-height: 40px; }
+  .box img, .docs img { width: auto; height: var(--h); max-width: 150px; object-fit: contain; }
+  .box span, .docs span { font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .pair article { display: grid; align-content: start; gap: 0.75rem; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .docs { margin-top: 1.25rem; }
+
+  /* The collector: inside the customer's network, talking only outwards. */
+  .net { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: center; margin-top: 1.25rem; }
+  .zone { display: grid; gap: 0.6rem; padding: 14px; border: 1px dashed var(--faint); border-radius: var(--radius-lg); }
+  .zone ul { display: grid; gap: 0.4rem; }
+  .zone li { padding: 0.3rem 0.6rem; border-radius: var(--radius); background: var(--surface); font-size: 0.85rem; }
+  .probe { padding: 0.45rem 0.6rem; border: 1px solid var(--c); border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; text-align: center; color: var(--c); }
+  .link { position: relative; height: 1px; margin-inline: 8px; background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 12px); background-size: 24px 1px; animation: march 0.8s linear infinite; }
+  .link::after { content: ""; position: absolute; right: -2px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--c); border-right: 0; }
+  .link span { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; color: var(--c); }
+  @keyframes march { to { background-position: 24px 0; } }
+  .cloud { padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+  .no { grid-column: 1 / -1; margin-top: 0.9rem; font-size: 0.85rem; color: var(--faint); }
+
+  /* AI */
+  .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges li { padding: 0.4rem 0.8rem; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); border-radius: 99px; background: color-mix(in srgb, var(--c) 8%, transparent); font-size: 0.875rem; color: var(--ink); }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
+  .trio article { display: grid; align-content: start; gap: 0.75rem; }
+  .crop { height: 240px; margin: 0 0 0.5rem; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+  .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+  /* Openness */
+  .api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .api h2 { margin-block: 1rem; }
+  .mcp { display: grid; grid-template-columns: auto minmax(70px, 1fr) auto; align-items: center; }
+  .agents { display: grid; gap: 8px; }
+  .agents li { padding: 0.55rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); font-weight: 500; }
+  .pipe { position: relative; height: 1px; margin-inline: 10px; background: linear-gradient(90deg, var(--line-strong), var(--c)); }
+  .pipe span { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 500 0.72rem/1.3 var(--font-mono); letter-spacing: 0.04em; text-align: center; color: var(--c); width: max-content; max-width: 140px; }
+  .dest { display: grid; gap: 0.9rem; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
+  .dest ul { display: grid; gap: 0.35rem; font-size: 0.875rem; color: var(--muted); }
+  .dest li::before { content: "✓ "; color: var(--c); }
+
+  /* Content */
+  .content-title { margin-bottom: clamp(32px, 4vw, 48px); }
+  .content { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: auto auto; gap: 16px; }
+  .content article { display: grid; align-content: start; gap: 0.75rem; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .libraries { grid-row: span 2; }
+  .libraries .crop { height: 280px; margin-top: 0.75rem; }
+  .big { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--c); }
+  .big.mono { display: flex; gap: 0.6em; font: 500 clamp(1.5rem, 2.6vw, 2rem)/1 var(--font-mono); letter-spacing: 0; }
+  .tenants { display: flex; gap: 6px; height: 2.25rem; align-items: end; }
+  .tenants span { width: 22px; height: 100%; border: 1px solid var(--c); border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .tenants span:nth-child(2n) { height: 70%; }
+  .tenants span:nth-child(3n) { height: 85%; }
+
+  @media (max-width: 960px) {
+    .slab-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pair, .trio, .api, .content { grid-template-columns: minmax(0, 1fr); }
+    .libraries { grid-row: auto; }
+  }
+  @media (max-width: 640px) {
+    .on { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+    .on li:nth-child(-n + 2) a { border-bottom: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
+    .on { row-gap: 8px; }
+    .slab-groups { grid-template-columns: minmax(0, 1fr); }
+    .net { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+    .link { width: 1px; height: 40px; margin: 8px 24px; background: repeating-linear-gradient(180deg, var(--c) 0 6px, transparent 6px 12px); animation: none; }
+    .link::after { right: -4px; top: auto; bottom: -2px; border: 4.5px solid transparent; border-top: 7px solid var(--c); border-bottom: 0; }
+    .link span { left: 16px; bottom: 50%; transform: translateY(50%); }
+    .mcp { grid-template-columns: minmax(0, 1fr); }
+    .pipe { width: 1px; height: 48px; margin: 8px 24px; background: linear-gradient(180deg, var(--line-strong), var(--c)); }
+    .pipe span { left: 16px; bottom: 50%; transform: translateY(50%); text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .roots span::after { display: none; }
+    .link { animation: none; }
+  }
+</style>

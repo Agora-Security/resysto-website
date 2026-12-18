@@ -16,13 +16,16 @@ src/
   i18n/en.ts            every string of the layout and the pages, in English
   i18n/index.ts         the languages that exist
   layouts/Base.astro    <head>, SEO and social tags, fonts, header, footer
+  layouts/App.astro     the frame of an application page: its colour and the closing band
   components/           Header, Footer, Logo, PostCard, Final (the closing band), and one component per page (Home)
   pages/                routes; a page is a few lines that render its component
   pages/blog/           the post list, the post page and the Atom feed (/blog/atom.xml)
   content/blog/         one folder per post: index.md and its images
   lib/blog.ts           blog authors and the helpers the blog pages share
-  pages/features/       the application pages, one per folder of content/apps
-  content/apps/         one folder per application: index.yaml (copy and modules) and its screenshots
+  lib/apps.ts           loads an application's copy, its modules by name and by group
+  lib/connectors.ts     the 34 connectors with their logos and kinds (homepage, platform pages)
+  pages/features/       the platform overview and one page per application, each composed its own way
+  content/apps/         one folder per application: index.yaml (copy, colour, modules) and its screenshots
   styles/global.css     tokens and the shared pieces (buttons, sections, screenshot frame, prose)
   assets/               screenshots, connector logos and the map, optimised by astro:assets
 ```
@@ -80,6 +83,5 @@ the browser-language redirect still have to be carried over.
 
 ## Still to come
 
-- The other pages: the platform overview (/features/), solutions, frameworks,
-  partners, roadmap, about, access, legal.
+- The other pages: solutions, frameworks, partners, roadmap, about, access, legal.
 - Links in the menus already point to the planned URLs; most do not exist yet.

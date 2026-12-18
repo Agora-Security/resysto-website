@@ -1,5 +1,10 @@
 name: CyberGov
 title: Governance on real evidence
+order: 1
+tint: '#00d3bb'
+audience: Security office
+summary: 'Governance, risk and compliance: assets and identities, documents, cybersecurity posture against more
+  than 80 frameworks, gaps and roadmap, risk management, continuity, third parties and privacy.'
 description: 'CyberGov is the governance, risk and compliance application of resysto: assets, identities, documents,
   cybersecurity posture, gaps and roadmap, risk management, third parties and privacy, in one place.'
 lead: Governance, risk and compliance on real data. CyberGov holds what the organization owns, who can reach it,

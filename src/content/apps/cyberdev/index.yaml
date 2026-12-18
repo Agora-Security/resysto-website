@@ -1,6 +1,11 @@
 name: CyberDev
 title: Secure development
 tag: In progress
+order: 4
+tint: '#f2b94b'
+audience: Developers
+summary: 'Secure development: code repositories with their SBOMs, one queue for code scanning findings and security
+  policies that count as compliance evidence.'
 description: 'CyberDev is the resysto application for the security of software development: code repositories with
   their SBOMs, triage of code scanning findings and security policies that count as compliance evidence.'
 lead: Secure development, governed rather than run. CyberDev sits on top of the repositories, pipelines and scanners

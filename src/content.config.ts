@@ -28,6 +28,14 @@ const apps = defineCollection({
       /** The page's h1; the name sits above it. */
       title: z.string(),
       tag: z.string().optional(),
+      /** Position on /features/. */
+      order: z.number(),
+      /** The application's colour, on its page and wherever it is named on /features/. */
+      tint: z.string(),
+      /** Who works in it, on the /features/ diagram; the platform services have none. */
+      audience: z.string().optional(),
+      /** The paragraph on /features/. */
+      summary: z.string(),
       description: z.string(),
       lead: z.string(),
       hero: image(),
