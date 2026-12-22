@@ -278,6 +278,91 @@ export default {
     documents: 'Document sources',
   },
 
+  // /solutions/smb/. Every claim is checked against aio's handbook; the module names must match src/content/apps.
+  smb: {
+    meta: {
+      title: 'For SMBs · resysto',
+      description: 'resysto for companies without a security team: connect the tools you already run, let the AI do the first NIS 2 or ISO 27001 assessment, and keep deadlines, suppliers, incidents and board training in one place.',
+    },
+    kicker: 'For SMBs',
+    title: 'Security governance without a full-time CISO.',
+    lead: 'For the IT manager, the consultant or the managing director who answers for security in a company without a security team. resysto starts from what your tools and documents already say, does the first assessment, and keeps track of what NIS 2 asks of you and by when.',
+    cta: 'Book a demo',
+    secondary: 'How to start',
+    secondaryHref: '#start',
+
+    start: {
+      label: 'Three steps to a first picture',
+      title: 'Start from what you already run.',
+      lead: 'No questionnaire to fill in from a blank page. The connectors and your documents give the AI something to read, and you review what it found.',
+      steps: [
+        { name: 'Connect your tools', text: 'Identities from Microsoft 365 or Google Workspace, endpoints from the EDR or RMM you use, policies read in place from SharePoint, OneDrive or Google Drive. Connections run on a schedule, so the picture stays current without exports.' },
+        { name: 'Let the AI do the first assessment', text: 'One click fills in a NIS 2 or ISO 27001 assessment from your documents and tool data. Each answer says what the tools show and what the documents say, with the page cited. You confirm or correct it, and a confirmed answer carries over to the same requirement in the other frameworks.' },
+        { name: 'Work the list', text: 'A gap opens on every requirement below the threshold, one per shortfall even when several frameworks ask for the same thing. Severity goes up when a critical asset is involved, so you know what to fix first. Each remediation has an owner: someone in the company, a supplier or your service provider.' },
+      ],
+      tools: 'Some of the tools it reads from',
+    },
+
+    duties: {
+      label: 'What NIS 2 asks',
+      title: 'Every obligation has a place to live.',
+      lead: 'NIS 2 reaches medium-sized companies in the sectors it covers, and makes their management answer for security. This is where each obligation is kept, so none of it depends on one person remembering.',
+      items: [
+        {
+          name: 'Know what you have',
+          text: 'Endpoints, software, data and services, filled in by the connectors and the documents rather than typed in. Identity risk shows the accounts that lack the authentication they need.',
+          modules: [{ app: 'cybergov', name: 'Assets' }, { app: 'cybergov', name: 'Identities and remote access' }],
+        },
+        {
+          name: 'Apply the baseline measures',
+          text: 'The NIS 2 text of your member state as an assessment, the measures of Italy’s ACN included. For Italy, the compliance workbench prepares the ACN filings from the same registers.',
+          modules: [{ app: 'cybergov', name: 'Cybersecurity posture' }, { app: 'cybergov', name: 'Compliance' }],
+        },
+        {
+          name: 'Meet the deadlines',
+          text: 'The three annual ACN filing windows are in the calendar’s catalogue, ready to adopt. Policy reviews, remediation dates and training renewals sit on the same time axis, and the owner of each obligation gets an email before it falls due.',
+          modules: [{ app: 'cybergov', name: 'Compliance calendar' }],
+        },
+        {
+          name: 'Check your suppliers',
+          text: 'One supplier register, rated on five criteria and shared with the NIS 2 relevant-supplier filing, with the security clauses each contract should carry.',
+          modules: [{ app: 'cybergov', name: 'Third-party risk' }],
+        },
+        {
+          name: 'Report an incident in time',
+          text: 'The NIS 2 significance test comes prefilled with a reasoned decision and its deadlines, 24 hours for the early warning and 72 for the notification, and the incident proposes the authority to notify.',
+          modules: [{ app: 'cyberops', name: 'Incident tracker' }, { app: 'cyberops', name: 'Notifications to the authorities' }],
+        },
+        {
+          name: 'Train management, and prove it',
+          text: 'Board members take the training NIS 2 requires of them in CyberBoard, and each completion lands in the training register. Staff awareness can be imported from KnowBe4, and every periodic report generated is kept as proof the board was informed.',
+          modules: [{ app: 'cyberboard', name: 'Board training' }, { app: 'cybergov', name: 'People and training' }, { app: 'cyberboard', name: 'Periodic report' }],
+        },
+      ],
+    },
+
+    provider: {
+      label: 'With your provider',
+      title: 'Your IT provider can run it with you.',
+      lead: 'Many companies without a security team already rely on an MSP, an MSSP or a consultant. They can run resysto for you from their hub, with your data kept apart from their other clients.',
+      items: [
+        { name: 'Work assigned to them', text: 'A remediation can be owned by your service provider, so what they owe you sits on the same board as what your staff owe.' },
+        { name: 'Their catalogue in the platform', text: 'The marketplace lists the tools and services your provider offers. You ask for a quotation from the platform, and every price they quote stays on record.' },
+        { name: 'Templates already written', text: 'Providers share document templates, libraries and scales across their clients, so you do not start from a blank page.' },
+      ],
+      link: 'Find a partner',
+      href: '/partners/',
+    },
+
+    final: {
+      title: 'See resysto on a company your size.',
+      text: 'Book a session with our team on demo data, or start a trial and connect the tools you already have.',
+      cta: 'Book a demo',
+      secondary: 'Write to us',
+      secondaryHref: 'mailto:support@resysto.io',
+    },
+  },
+
   // What each application page adds to its copy in src/content/apps.
   app: {
     cybergov: {

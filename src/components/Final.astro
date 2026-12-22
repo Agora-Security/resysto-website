@@ -1,9 +1,11 @@
 ---
 import { ui, type Lang } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const f = ui[lang].home.final;
+type Copy = (typeof ui)['en']['home']['final'] & { ctaHref?: string };
+// `copy` replaces the homepage's closing words, as on /partners/.
+interface Props { lang: Lang; copy?: Copy }
+const { lang, copy } = Astro.props;
+const f: Copy = copy ?? ui[lang].home.final;
 ---
 
 <section class="final">
@@ -11,7 +13,7 @@ const f = ui[lang].home.final;
     <h2>{f.title}</h2>
     <p class="lead">{f.text}</p>
     <div class="ctas">
-      <a class="btn" href={ui[lang].nav.cta.href}>{f.cta}</a>
+      <a class="btn" href={f.ctaHref ?? ui[lang].nav.cta.href}>{f.cta}</a>
       <a class="btn ghost" href={f.secondaryHref}>{f.secondary}</a>
     </div>
   </div>
