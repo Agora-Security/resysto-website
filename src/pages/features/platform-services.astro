@@ -1,8 +1,10 @@
 ---
+import { noise } from '../../lib/noise';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import App from '../../layouts/App.astro';
 import Logo from '../../components/Logo.astro';
+import KnowledgeGraph from '../../components/KnowledgeGraph.astro';
 import { ui } from '../../i18n';
 import { loadApp, anchor } from '../../lib/apps';
 import { connectors, connector, logo } from '../../lib/connectors';
@@ -16,48 +18,72 @@ const apps = (await getCollection('apps')).filter((a) => a.data.audience).sort((
 // The connector wall: one box per kind, as wide as it has logos. Document sources get their own row.
 const kinds = [...Map.groupBy(connectors.filter((c) => c.kind !== 'documents'), (c) => c.kind)];
 const documents = ['sharepoint', 'onedrive', 'googledrive', 'dropbox', 'amazons3', 'nextcloud', 'owncloud'].map(connector);
-const feed = ['crowdstrike', 'tenable', 'darktrace', 'wazuh', 'paloalto', 'servicenow', 'github', 'qualys', 'sentinelone'].map(connector);
+// The hero numbers the modules in page order.
+const seq = new Map(app.data.modules.map((m, i) => [m, String(i + 1).padStart(2, '0')]));
 
-const ai = groups.get('Artificial intelligence')!;
+// The knowledge graph has a section of its own after the other two.
+const ai = groups.get('Artificial intelligence')!.filter((m) => m.name !== 'Knowledge graph');
+const graph = module('Knowledge graph');
 const api = module('API and MCP for AI agents');
 const libraries = module('Regulatory libraries');
-const hub = module('Multi-tenant hub');
-const languages = module('Four languages');
+const hub = module('Hub for service providers');
+const languages = module('Your language');
+// The hero's background: circuit traces running in from the edges, down to a via above the text and into the
+// sides of the panel.
+const traces = [
+  ...Array.from({ length: 9 }, (_, i) => {
+    const [x, y1, y2] = [200 + i * 130, 24 + noise(i + 1) * 30, 84 + noise(i + 60) * 30];
+    const dx = (noise(i + 20) < 0.5 ? -1 : 1) * (16 + noise(i + 40) * 24);
+    return { d: `M${x} 0 V${y1.toFixed(1)} L${(x + dx).toFixed(1)} ${(y1 + Math.abs(dx)).toFixed(1)} V${y2.toFixed(1)}`, via: [x + dx, y2] };
+  }),
+  ...Array.from({ length: 8 }, (_, j) => {
+    const [y, x1] = [490 + Math.floor(j / 2) * 40, 40 + noise(j + 80) * 50];
+    return j % 2 === 0
+      ? { d: `M0 ${y} H${x1.toFixed(1)} l20 20 H152`, via: null }
+      : { d: `M1440 ${y} H${(1440 - x1).toFixed(1)} l-20 20 H1288`, via: null };
+  }),
+];
+const vias = traces.flatMap((tr) => (tr.via ? [tr.via.map((v) => v.toFixed(1))] : []));
 ---
 
 <App app={app}>
+  <!-- The four applications standing on the platform: one column per group, its headline figure, its modules. -->
   <section class="hero">
+    <svg class="bg circuit" viewBox="0 0 1440 700" aria-hidden="true" style={`--c: ${app.data.tint}`}>
+      {traces.map((tr) => <path d={tr.d} />)}
+      {vias.map(([x, y], i) => <circle class:list={{ lit: i % 3 === 1 }} cx={x} cy={y} r="4.5" />)}
+    </svg>
     <div class="wrap">
-      <p class="kicker">{name}</p>
-      <h1>{title}</h1>
-      <p class="lead">{lead}</p>
-      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+      <div class="intro">
+        <div>
+          <p class="kicker">{name}</p>
+          <h1>{title}</h1>
+        </div>
+        <div>
+          <p class="lead">{lead}</p>
+          <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+        </div>
+      </div>
 
-      <!-- The applications standing on the platform, the platform fed from below by the tools. -->
-      <div class="foundation">
-        <ul class="on" aria-label={p.apps}>
-          {apps.map((a) => (
-            <li style={`--c: ${a.data.tint}`}>
-              <a href={`/features/${a.id}/`}><strong>{a.data.name}</strong><span>{a.data.title}</span></a>
-            </li>
-          ))}
+      <div class="stand">
+        <ul class="apps">
+          {apps.map((a) => <li style={`--c: ${a.data.tint}`}><a href={`/features/${a.id}/`}><strong>{a.data.name}</strong><span>{a.data.audience}</span></a></li>)}
         </ul>
-        <div class="slab">
-          <p class="slab-name"><Logo size={22} /> {name}</p>
-          <div class="slab-groups">
-            {[...groups].map(([group, items]) => (
-              <div>
+        <nav class="base" aria-label={name}>
+          {[...groups].map(([group, items]) => {
+            const g = p.groups[group as keyof typeof p.groups];
+            return (
+              <div class="area">
                 <p class="label">{group}</p>
-                <ul>{items.map((m) => <li><a href={`#${anchor(m.name)}`}>{m.name}</a></li>)}</ul>
+                <p class="value">{g.value}</p>
+                <p class="muted">{g.text}</p>
+                <ol>
+                  {items.map((m) => <li><a href={`#${anchor(m.name)}`}><span class="n">{seq.get(m)}</span>{m.name}</a></li>)}
+                </ol>
               </div>
-            ))}
-          </div>
-        </div>
-        <div class="roots" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span style={`--i: ${i}`} />)}</div>
-        <div class="feed">
-          <ul>{feed.map((c) => <li><Image src={logo(c.id)} alt={c.name} height={60} style={`--h: ${Math.round((c.h ?? 24) * 0.8)}px`} /></li>)}</ul>
-          <p class="label">{p.tools(34)}</p>
-        </div>
+            );
+          })}
+        </nav>
       </div>
     </div>
   </section>
@@ -125,13 +151,17 @@ const languages = module('Four languages');
       <div class="trio">
         {ai.map((m) => (
           <article id={anchor(m.name)}>
-            {m.image && <figure class="crop"><Image src={m.image} alt={m.alt} widths={[640, 960]} sizes="(min-width: 1240px) 370px, 100vw" /></figure>}
+            {m.image && <figure class="crop"><Image src={m.image} alt={m.alt} widths={[640, 960]} sizes="(min-width: 1240px) 560px, 100vw" /></figure>}
             <h3>{m.name}</h3>
             <p class="muted">{m.text}</p>
           </article>
         ))}
       </div>
     </div>
+  </section>
+
+  <section class="section kg-section" id={anchor(graph.name)}>
+    <div class="wrap"><KnowledgeGraph name={graph.name} text={graph.text} /></div>
   </section>
 
   <section class="section" id={anchor('Openness')}>
@@ -179,68 +209,31 @@ const languages = module('Four languages');
 
 <style>
   .hero { padding-bottom: clamp(64px, 9vw, 120px); }
-  .hero h1 { max-width: 16ch; margin-top: 1.25rem; }
-  .hero .lead { margin-top: 1.5rem; }
-  ul { margin: 0; padding: 0; list-style: none; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
 
-  /* Foundation: the applications as blocks standing on the platform slab. */
-  .foundation { margin-top: clamp(56px, 8vw, 96px); }
-  .on { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 clamp(12px, 3vw, 40px); }
-  .on a {
-    display: grid;
-    gap: 0.2rem;
-    padding: 16px 18px 18px;
-    border: 1px solid var(--line-strong);
-    border-bottom: 0;
-    border-top: 2px solid var(--c);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, var(--bg-raised)), var(--bg-raised));
-    color: var(--ink);
-    transition: transform 0.2s;
-  }
-  .on a:hover { transform: translateY(-4px); text-decoration: none; }
-  .on strong { font-weight: 600; color: var(--c); }
-  .on span { font-size: 0.875rem; color: var(--muted); }
-  .slab {
-    position: relative;
-    padding: clamp(24px, 3vw, 36px);
-    border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line));
-    border-radius: var(--radius-lg);
-    background:
-      linear-gradient(color-mix(in srgb, var(--c) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      color-mix(in srgb, var(--c) 8%, var(--bg-raised));
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 6%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--c) 45%, transparent);
-  }
-  .slab-name { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 600; }
-  .slab-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 1.75rem; }
-  .slab-groups .label { margin-bottom: 0.9rem; color: var(--c); }
-  .slab-groups ul { display: grid; gap: 0.5rem; }
-  .slab-groups a { color: var(--ink); font-size: 0.975rem; }
-  .roots { display: flex; justify-content: space-around; height: 44px; margin: 0 8%; }
-  .roots span { position: relative; width: 1px; border-left: 1px dashed var(--line-strong); }
-  .roots span::after {
-    content: "";
-    position: absolute;
-    left: -3px;
-    bottom: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--c);
-    box-shadow: 0 0 10px var(--c);
-    opacity: 0;
-    animation: climb 2.4s linear infinite;
-    animation-delay: calc(var(--i) * -0.4s);
-  }
-  @keyframes climb {
-    0% { transform: translateY(0); opacity: 0; }
-    20%, 80% { opacity: 1; }
-    100% { transform: translateY(-40px); opacity: 0; }
-  }
-  .feed { display: grid; justify-items: center; gap: 1rem; padding: 22px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); }
-  .feed ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 32px; }
-  .feed img { width: auto; height: var(--h); opacity: 0.85; }
+  /* As on the other application pages: the title on the left, the lead on the right. */
+  .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 72px); align-items: end; }
+  .intro h1 { margin-top: 1.25rem; }
+  .intro .ctas { margin-top: 1.75rem; }
+
+  /* The applications on top, each in its colour; the platform under them, one column per group.
+     The columns share their rows (subgrid), so figures, lines and module lists start level. */
+  .stand { margin-top: clamp(56px, 8vw, 88px); }
+  .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .apps a { display: grid; gap: 0.25rem; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--bg-raised); color: var(--ink); transition: background-color 0.15s; }
+  .apps a:hover { background: var(--surface); text-decoration: none; }
+  .apps strong { font-weight: 600; color: var(--c); }
+  .apps span { font-size: 0.85rem; color: var(--muted); }
+  .base { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 6%, var(--bg-raised)); box-shadow: 0 24px 80px -40px color-mix(in srgb, var(--c) 50%, transparent); }
+  .area { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0.75rem; padding: 24px 20px; }
+  .area + .area { border-left: 1px solid var(--line); }
+  .area .label { color: var(--c); }
+  .value { margin-top: 0.4rem; font-size: clamp(2.25rem, 3.6vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+  .area .muted { font-size: 0.925rem; line-height: 1.45; }
+  .area ol { display: grid; align-content: start; gap: 6px; margin-top: 0.5rem; }
+  .area a { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; padding: 9px 12px; border-radius: var(--radius); background: var(--bg-raised); font-size: 0.9rem; line-height: 1.35; color: var(--ink); transition: background-color 0.15s; }
+  .area a:hover { background: var(--surface); text-decoration: none; }
+  .n { font: 500 0.75rem/1 var(--font-mono); color: var(--c); }
 
   /* Integrations */
   .lede { display: grid; gap: 1rem; max-width: 760px; }
@@ -259,7 +252,7 @@ const languages = module('Four languages');
   .zone { display: grid; gap: 0.6rem; padding: 14px; border: 1px dashed var(--faint); border-radius: var(--radius-lg); }
   .zone ul { display: grid; gap: 0.4rem; }
   .zone li { padding: 0.3rem 0.6rem; border-radius: var(--radius); background: var(--surface); font-size: 0.85rem; }
-  .probe { padding: 0.45rem 0.6rem; border: 1px solid var(--c); border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; text-align: center; color: var(--c); }
+  .probe { padding: 0.45rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; text-align: center; color: var(--c); }
   .link { position: relative; height: 1px; margin-inline: 8px; background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 12px); background-size: 24px 1px; animation: march 0.8s linear infinite; }
   .link::after { content: ""; position: absolute; right: -2px; top: -4px; border: 4.5px solid transparent; border-left: 7px solid var(--c); border-right: 0; }
   .link span { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; color: var(--c); }
@@ -270,11 +263,14 @@ const languages = module('Four languages');
   /* AI */
   .split-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
   .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-  .badges li { padding: 0.4rem 0.8rem; border: 1px solid color-mix(in srgb, var(--c) 50%, var(--line)); border-radius: 99px; background: color-mix(in srgb, var(--c) 8%, transparent); font-size: 0.875rem; color: var(--ink); }
-  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
+  .badges li { padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 99px; background: color-mix(in srgb, var(--c) 8%, transparent); font-size: 0.875rem; color: var(--ink); }
+  .trio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
   .trio article { display: grid; align-content: start; gap: 0.75rem; }
   .crop { height: 240px; margin: 0 0 0.5rem; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
   .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+  /* The knowledge graph: a darker band with a violet light behind the graph. */
+  .kg-section { background: radial-gradient(ellipse 50% 60% at 65% 55%, color-mix(in srgb, #a78bfa 12%, transparent), transparent 70%), linear-gradient(180deg, #171a21, var(--bg)); }
 
   /* Openness */
   .api { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -284,7 +280,7 @@ const languages = module('Four languages');
   .agents li { padding: 0.55rem 0.9rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); font-weight: 500; }
   .pipe { position: relative; height: 1px; margin-inline: 10px; background: linear-gradient(90deg, var(--line-strong), var(--c)); }
   .pipe span { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 500 0.72rem/1.3 var(--font-mono); letter-spacing: 0.04em; text-align: center; color: var(--c); width: max-content; max-width: 140px; }
-  .dest { display: grid; gap: 0.9rem; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
+  .dest { display: grid; gap: 0.9rem; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
   .dest ul { display: grid; gap: 0.35rem; font-size: 0.875rem; color: var(--muted); }
   .dest li::before { content: "✓ "; color: var(--c); }
 
@@ -297,20 +293,22 @@ const languages = module('Four languages');
   .big { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--c); }
   .big.mono { display: flex; gap: 0.6em; font: 500 clamp(1.5rem, 2.6vw, 2rem)/1 var(--font-mono); letter-spacing: 0; }
   .tenants { display: flex; gap: 6px; height: 2.25rem; align-items: end; }
-  .tenants span { width: 22px; height: 100%; border: 1px solid var(--c); border-radius: 3px; background: color-mix(in srgb, var(--c) 12%, transparent); }
+  .tenants span { width: 22px; height: 100%; border-radius: 3px; background: color-mix(in srgb, var(--c) 35%, transparent); }
   .tenants span:nth-child(2n) { height: 70%; }
   .tenants span:nth-child(3n) { height: 85%; }
 
   @media (max-width: 960px) {
-    .slab-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .base { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .area:nth-child(3) { border-left: 0; }
+    .area:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .pair, .trio, .api, .content { grid-template-columns: minmax(0, 1fr); }
     .libraries { grid-row: auto; }
   }
   @media (max-width: 640px) {
-    .on { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
-    .on li:nth-child(-n + 2) a { border-bottom: 1px solid var(--line-strong); border-radius: var(--radius-lg); }
-    .on { row-gap: 8px; }
-    .slab-groups { grid-template-columns: minmax(0, 1fr); }
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .base { grid-template-columns: minmax(0, 1fr); }
+    .area + .area { border-left: 0; border-top: 1px solid var(--line); }
     .net { grid-template-columns: minmax(0, 1fr); justify-items: start; }
     .link { width: 1px; height: 40px; margin: 8px 24px; background: repeating-linear-gradient(180deg, var(--c) 0 6px, transparent 6px 12px); animation: none; }
     .link::after { right: -4px; top: auto; bottom: -2px; border: 4.5px solid transparent; border-top: 7px solid var(--c); border-bottom: 0; }
@@ -320,7 +318,9 @@ const languages = module('Four languages');
     .pipe span { left: 16px; bottom: 50%; transform: translateY(50%); text-align: left; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .roots span::after { display: none; }
     .link { animation: none; }
   }
+  .circuit { left: calc(50% - 720px); top: 0; width: 1440px; height: 700px; fill: none; stroke: var(--line-strong); stroke-width: 1.5; mask-image: linear-gradient(to right, transparent, #000 6% 94%, transparent); }
+  .circuit circle { fill: var(--line-strong); stroke: none; }
+  .circuit .lit { fill: var(--c); opacity: 0.75; }
 </style>

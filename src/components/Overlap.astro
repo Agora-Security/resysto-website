@@ -1,0 +1,29 @@
+---
+// How much of a framework another one already answers, as a pointer to /frameworks/#overlap where every framework sits side by side.
+import { ui } from '../i18n';
+import { overlap, type FrameworkId } from '../lib/libraries';
+
+// `from` picks the framework to name; by default, the one that answers the most.
+interface Props { id: FrameworkId; from?: string }
+const { id, from } = Astro.props;
+const f = ui.en.frameworks;
+const { of, with: others } = overlap[id];
+const entries = Object.entries(others) as [string, number][];
+const [key, n] = entries.find(([k]) => k === from) ?? entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+const name = f.pages.find((p) => p.id === key)!.name;
+---
+
+<section class="section">
+  <div class="wrap row">
+    <div>
+      <h2>{f.overlap.cta.title(name)}</h2>
+      <p class="lead">{f.overlap.cta.text(name, n, of)}</p>
+    </div>
+    <a class="btn ghost" href="/frameworks/#overlap">{f.overlap.cta.link}</a>
+  </div>
+</section>
+
+<style>
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; }
+  .row > div { display: grid; gap: 1rem; max-width: 760px; }
+</style>

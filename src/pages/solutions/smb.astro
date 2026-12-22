@@ -26,10 +26,20 @@ const no = (i: number) => String(i + 1).padStart(2, '0');
 
 // The tools a company without a security team is likeliest to run already.
 const tools = ['microsoft365', 'googleworkspace', 'sharepoint', 'onedrive', 'googledrive', 'ninjaone', 'huntress', 'bitdefender', 'sophos', 'wazuh', 'knowbe4', 'glpi'].map(connector);
+// The hero's background: footsteps leaving the button that says how to start, one step at a time.
+const walk = (i: number) => [i * 56, 80 - 25 * (i / 13) ** 1.5];
+const footsteps = Array.from({ length: 14 }, (_, i) => {
+  const [[x0, y0], [x1, y1], [x, y]] = [walk(Math.max(0, i - 1)), walk(Math.min(13, i + 1)), walk(i)];
+  const [a, side] = [Math.atan2(y1 - y0, x1 - x0), i % 2 ? 13 : -13];
+  return `translate(${(x - side * Math.sin(a)).toFixed(1)} ${(y + side * Math.cos(a)).toFixed(1)}) rotate(${((a * 180) / Math.PI + 90).toFixed(1)})`;
+});
 ---
 
 <Base lang={lang} title={s.meta.title} description={s.meta.description}>
   <section class="hero">
+    <svg class="bg footsteps" viewBox="-30 0 790 120" aria-hidden="true">
+      {footsteps.map((f) => <g transform={f}><path d="M0 -21 C9 -21 10 -8 6.5 2 C4.5 8 -4.5 8 -6.5 2 C-10 -8 -9 -21 0 -21 Z" /><ellipse cy="15" rx="5" ry="5.5" /></g>)}
+    </svg>
     <div class="wrap intro">
       <div>
         <p class="kicker">{s.kicker}</p>
@@ -149,4 +159,5 @@ const tools = ['microsoft365', 'googleworkspace', 'sharepoint', 'onedrive', 'goo
   @media (max-width: 900px) {
     .intro, .steps, .duties > li { grid-template-columns: minmax(0, 1fr); }
   }
+  .footsteps { left: calc(50% - 260px); top: 584px; width: 790px; height: 120px; fill: var(--line-strong); mask-image: linear-gradient(to right, transparent, #000 25%); }
 </style>

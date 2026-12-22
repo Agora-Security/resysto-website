@@ -15,8 +15,10 @@ heroAlt: 'The board dashboard: open gaps, incidents in progress and overdue corr
 modules:
 - group: The state of security
   name: Dashboard
-  text: Posture, open gaps, remediation progress and incidents for the organizations you choose, on one page and
-    in plain terms.
+  text: 'Open gaps and incidents by severity, overdue corrective actions, how far the remediation roadmap and the
+    adequacy plans have come and how many of them the management bodies approved, posture by framework, the top
+    risks against the acceptance threshold and the open deadlines. On one page and in plain terms, for the organizations
+    you choose, computed on the registers as they stand rather than copied into last quarter''s slides.'
   image: ./dashboard.webp
   alt: Top risks and open deadlines on the board dashboard
 - group: The state of security

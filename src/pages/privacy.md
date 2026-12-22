@@ -1,10 +1,8 @@
-+++
-title = "Privacy Policy"
-description = "Personal data processing notice pursuant to art. 13 of EU Regulation 2016/679 (GDPR) for the resysto.io website."
-template = "page.html"
-weight = 100
-+++
-
+---
+layout: ../layouts/Legal.astro
+title: "Privacy Policy"
+description: "Personal data processing notice pursuant to art. 13 of EU Regulation 2016/679 (GDPR) for the resysto.io website."
+---
 Notice pursuant to article 13 of Regulation (EU) 2016/679 (GDPR).
 Last updated: 24 June 2026.
 

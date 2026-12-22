@@ -16,8 +16,10 @@ modules:
 - group: Security operations
   name: Vulnerabilities
   text: 'One register for every known weakness: findings pulled by the scanners and endpoint tools, findings from
-    security tests, findings entered by hand. Targets are picked from the inventory, and an open finding can be
-    promoted to a risk scenario in CyberGov in one step.'
+    security tests, findings entered by hand, with the same CVE reported by two sources kept as one row. Each finding
+    carries a business impact level next to its severity and a status of open, ignored, accepted risk or fixed, so
+    the list records decisions rather than raw scanner output. Targets are picked from the inventory, and an open
+    finding can be promoted to a risk scenario in CyberGov in one step.'
   image: ./vulnerabilities.webp
   alt: Vulnerability findings with severity, target and source
 - group: Security operations
@@ -38,7 +40,8 @@ modules:
   name: Posture checks
   text: The latest verdict of every check your security tools run on themselves (Microsoft Secure Score, Defender
     for Cloud, Wazuh CIS benchmarks, Active Directory checks from a collector) linked to the controls it bears on.
-    A failing check is a finding, a passing one is evidence.
+    A failing check is a finding, a passing one is evidence, so the posture shows whether a control works in practice,
+    not only whether a policy requires it.
   image: ./posture-checks.webp
   alt: Posture check verdicts from Active Directory and Wazuh, with status and severity
 - group: Security operations
@@ -54,8 +57,9 @@ modules:
 - group: Incident management
   name: Incident tracker
   text: Incidents opened, classified and followed to closure, with timeline, affected assets and forensic evidence.
-    The NIS 2 significance test comes prefilled with a reasoned decision and the resulting deadlines, and a short
-    update for the board appears in CyberBoard.
+    The NIS 2 significance test comes prefilled with a reasoned decision and the resulting deadlines, case by case
+    for each regime (IS-1 to IS-4 for NIS 2 in Italy), and the incident is classified under the taxonomies the
+    authorities use, ACN and ENISA among them. A short update for the board appears in CyberBoard.
   image: ./incident-tracker.webp
   alt: 'An incident overview: participants, objectives, impacts and the notification timeline'
 - group: Incident management

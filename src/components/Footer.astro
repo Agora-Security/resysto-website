@@ -1,21 +1,20 @@
 ---
 import Logo from './Logo.astro';
-import { ui } from '../i18n';
+import { languages, type ui } from '../i18n';
 
 interface Props { t: (typeof ui)['en'] }
 const { t } = Astro.props;
 const { footer: f } = t;
-// Only languages that exist are listed, each in its own name.
-const languages = Object.keys(ui).map((code) => ({
-  code,
-  name: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
-  href: code === 'en' ? '/' : `/${code}/`,
-}));
+// Every footer link must also be reachable from the header, except in the columns marked `footerOnly`
+// (company and legal): a link added here alone fails the build.
+const inNav = new Set([t.nav.cta.href, ...t.nav.items.flatMap((g) => ('items' in g ? g.items.map((i) => i.href) : [g.href]))]);
+const missing = f.columns.filter((c) => !c.footerOnly).flatMap((c) => c.links).filter((l) => !inNav.has(l.href));
+if (missing.length) throw new Error(`Footer links missing from the header: ${missing.map((l) => l.href).join(', ')}`);
 ---
 
 <footer class="foot">
   <div class="wrap">
-    <div class="grid">
+    <div class="grid" style={`--cols: ${f.columns.length}`}>
       <div class="brand">
         <Logo wordmark />
         <p>{f.tagline}</p>
@@ -38,7 +37,9 @@ const languages = Object.keys(ui).map((code) => ({
 
 <style>
   .foot { border-top: 1px solid var(--line); background: var(--bg-raised); padding-block: 64px 32px; font-size: 0.925rem; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(6, minmax(0, 1fr)); gap: 40px 24px; }
+  /* One column per link column; the brand takes a row of its own, so they have room. */
+  .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 40px 24px; }
+  .brand { grid-column: 1 / -1; }
   .brand p { margin-top: 1rem; color: var(--muted); max-width: 30ch; line-height: 1.5; }
   h2 { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--ink); margin-bottom: 0.9rem; }
   ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
@@ -58,7 +59,6 @@ const languages = Object.keys(ui).map((code) => ({
   .base ul { display: flex; gap: 1rem; }
   @media (max-width: 1000px) {
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .brand { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

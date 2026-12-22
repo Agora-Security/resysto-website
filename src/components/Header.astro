@@ -1,10 +1,11 @@
 ---
 import Logo from './Logo.astro';
-import type { ui } from '../i18n';
+import { languages, type ui } from '../i18n';
 
 interface Props { t: (typeof ui)['en'] }
 const { t } = Astro.props;
 const { announcement: a, nav } = t;
+const current = languages.find((l) => l.href === nav.home.href)!;
 ---
 
 <p class="announce">
@@ -13,45 +14,74 @@ const { announcement: a, nav } = t;
 
 <header class="top">
   <div class="wrap bar">
-    <a href="/" class="home" aria-label="resysto home"><Logo wordmark /></a>
+    <a href={nav.home.href} class="home" aria-label={nav.home.label}><Logo wordmark /></a>
 
     <nav aria-label={nav.label} class="desk">
       <ul class="menu">
-        {nav.groups.map((g) => (
-          <li class="group">
-            <button type="button" aria-haspopup="true">{g.label}</button>
-            <div class="panel">
-              <ul>
-                {g.items.map((i) => (
-                  <li>
-                    <a href={i.href}><strong>{i.name}</strong><span>{i.desc}</span></a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-        {nav.links.map((l) => <li><a class="item" href={l.href}>{l.name}</a></li>)}
+        {nav.items.map((g) =>
+          'items' in g ? (
+            <li class="group">
+              <button type="button" aria-haspopup="true">{g.label}</button>
+              <div class="panel">
+                <div class="box">
+                  <ul>
+                    {g.items.map((i) => (
+                      <li>
+                        <a href={i.href}><strong>{i.name}</strong><span>{i.desc}</span></a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li><a class="item" href={g.href}>{g.name}</a></li>
+          ),
+        )}
       </ul>
     </nav>
 
     <div class="actions">
-      <a class="login" href={nav.login.href}>{nav.login.name}</a>
+      <div class="group lang">
+        <button type="button" aria-haspopup="true" aria-label={`${t.footer.languages}: ${current.name}`}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" /><path d="M1.5 8h13M8 1.5c-3.5 4-3.5 9 0 13M8 1.5c3.5 4 3.5 9 0 13" /></svg>
+          {current.code.toUpperCase()}
+        </button>
+        <div class="panel">
+          <div class="box">
+            <ul>
+              {languages.map((l) => (
+                <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l === current ? 'true' : undefined}>{l.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
       <a class="btn sm" href={nav.cta.href}>{nav.cta.name}</a>
     </div>
 
     <details class="mobile">
       <summary>{nav.menu}</summary>
       <div class="sheet">
-        {nav.groups.map((g) => (
-          <div>
-            <p class="label">{g.label}</p>
-            <ul>{g.items.map((i) => <li><a href={i.href}>{i.name}</a></li>)}</ul>
-          </div>
-        ))}
-        <ul>{nav.links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+        {nav.items.map((g) =>
+          'items' in g ? (
+            <div>
+              <p class="label">{g.label}</p>
+              <ul>{g.items.map((i) => <li><a href={i.href}>{i.name}</a></li>)}</ul>
+            </div>
+          ) : (
+            <a href={g.href}>{g.name}</a>
+          ),
+        )}
         <a class="btn" href={nav.cta.href}>{nav.cta.name}</a>
-        <a class="btn ghost" href={nav.login.href}>{nav.login.name}</a>
+        <div>
+          <p class="label">{t.footer.languages}</p>
+          <ul class="langs">
+            {languages.map((l) => (
+              <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l === current ? 'true' : undefined}>{l.name}</a></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </details>
   </div>
@@ -117,23 +147,39 @@ const { announcement: a, nav } = t;
     transition: opacity 0.12s, transform 0.12s, visibility 0.12s;
   }
   .group:hover .panel, .group:focus-within .panel { visibility: visible; opacity: 1; transform: none; }
-  .panel ul {
+  .box {
     width: 340px;
-    margin: 0;
     padding: 0.4rem;
-    list-style: none;
     background: var(--bg-raised);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-lg);
   }
+  /* A long menu opens in two columns. */
+  .box:has(li:nth-child(7)) { width: 620px; }
+  .box:has(li:nth-child(7)) ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .panel ul { margin: 0; padding: 0; list-style: none; }
   .panel a { display: grid; gap: 0.15rem; padding: 0.65rem 0.75rem; border-radius: var(--radius); color: var(--ink); }
   .panel a:hover { background: var(--surface); text-decoration: none; }
   .panel strong { font-weight: 500; font-size: 0.95rem; }
   .panel span { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
 
   .actions { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
-  .login { color: var(--muted); font-size: 0.95rem; }
-  .login:hover { color: var(--ink); text-decoration: none; }
+
+  .lang svg { fill: none; stroke: currentColor; stroke-width: 1.2; }
+  .lang .panel { left: auto; right: 0; }
+  .lang .box { width: 180px; }
+  .lang a { display: flex; align-items: center; padding: 0.55rem 0.75rem; }
+  /* The current language: a filled dot after its name. */
+  .lang a[aria-current]::after, .langs a[aria-current]::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 0.5rem;
+    border-radius: 50%;
+    background: var(--brand);
+    vertical-align: middle;
+  }
 
   .mobile { display: none; margin-left: auto; }
   .mobile summary {
@@ -164,6 +210,7 @@ const { announcement: a, nav } = t;
   .sheet ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.15rem; }
   .sheet a:not(.btn) { display: block; padding: 0.5rem 0; color: var(--ink); }
   .label { font-size: 0.8rem; color: var(--faint); margin-bottom: 0.25rem; }
+  .sheet .langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
   @media (max-width: 1000px) {
     .desk, .actions { display: none; }

@@ -1,0 +1,58 @@
+---
+// An application's mark: CyberGov's maturity gauge, CyberOps's monitoring trace, CyberBoard's
+// presentation board, CyberDev's git branch and the platform's circuit. Drawn in currentColor,
+// so the parent sets the tint.
+interface Props { id: string; height?: number }
+const { id, height = 36 } = Astro.props;
+
+// A point on the gauge, centred at (32, 32), for a value from 0 to 5.
+const gauge = (v: number, r: number) => [Math.cos, Math.sin].map((fn) => (32 + r * fn(Math.PI * (1 + v / 5))).toFixed(1)).join(' ');
+---
+
+<svg class="glyph" viewBox="0 0 64 36" height={height} width={(height * 64) / 36} aria-hidden="true">
+  {id === 'cybergov' && (
+    <g>
+      <path d="M8 32 A24 24 0 0 1 56 32" />
+      {[0, 1, 2, 3, 4, 5].map((v) => <path d={`M${gauge(v, 24)} L${gauge(v, 19.5)}`} />)}
+      <path d={`M32 32 L${gauge(3.4, 17)}`} />
+      <circle class="dot" cx="32" cy="32" r="2.4" />
+    </g>
+  )}
+  {id === 'cyberops' && (
+    <g>
+      <path d="M2 22 H18 L22 18 L26 29 L30 5 L34 27 L38 20 L42 22 H62" />
+      <circle class="dot" cx="30" cy="5" r="2.6" />
+    </g>
+  )}
+  {id === 'cyberboard' && (
+    <g transform="translate(-8 0)">
+      <rect x="14" y="2" width="36" height="24" rx="2" />
+      <path d="M26 34 L29 26 M38 34 L35 26 M32 26 V30" />
+      <rect class="dot" x="21" y="15" width="5" height="7" rx="1" />
+      <rect class="dot" x="29.5" y="11" width="5" height="11" rx="1" />
+      <rect class="dot" x="38" y="7" width="5" height="15" rx="1" />
+    </g>
+  )}
+  {id === 'cyberdev' && (
+    <g transform="translate(-16 0)">
+      <circle cx="25" cy="6" r="3.4" />
+      <circle cx="25" cy="30" r="3.4" />
+      <circle cx="41" cy="6" r="3.4" />
+      <path d="M25 9.4 V26.6 M41 9.4 V12 Q41 18 35 18 H31 Q25 18 25 24" />
+    </g>
+  )}
+  {id === 'platform-services' && (
+    <g>
+      <path d="M2 8 H18 L26 16 H38" />
+      <path d="M2 28 H18 L26 20 H38" />
+      <path d="M50 18 H62" />
+      <circle cx="44" cy="18" r="5" />
+      <circle class="dot" cx="44" cy="18" r="1.8" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .glyph { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .glyph .dot { fill: currentColor; stroke: none; }
+</style>

@@ -17,7 +17,7 @@ const platform = all.find((a) => a.id === 'platform-services')!;
 const byId = Object.fromEntries(all.map((a) => [a.id, a.data]));
 const href = (id: string) => `/features/${id}/`;
 
-// Each application keeps its colour (tint in its index.yaml): its wire, its stops in the story, its card.
+// Each application keeps its colour (tint in its index.yaml): its line out of the prism, its stops in the story, its card.
 const tint = Object.fromEntries(all.map((a) => [a.id, a.data.tint]));
 
 // A few wordmarks for the bottom layer; the homepage carries all 34.
@@ -31,9 +31,23 @@ const tools = [
   { id: 'knowbe4', name: 'KnowBe4', h: 17 },
   { id: 'sonarqube', name: 'SonarQube', h: 22 },
 ];
-// The wires between two layers, one per application column.
-const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
 
+// The prism in the hero: a ring of radius R at the centre of a W × H column. Each tool (a 48px row on the
+// left) sends a grey line into the left of the ring; one line in its colour leaves the right of the ring
+// for each application (a 96px row on the right).
+const [W, H, R] = [400, 384, 130];
+const [cx, cy] = [W / 2, H / 2];
+const onRing = (deg: number) => [cx + R * Math.cos((deg * Math.PI) / 180), cy + R * Math.sin((deg * Math.PI) / 180)].map((v) => +v.toFixed(1));
+const inbound = tools.map((_, i) => {
+  const y = 24 + i * 48;
+  const [x, py] = onRing(180 + (3.5 - i) * 10);
+  return `M 0 ${y} C 60 ${y} ${x - 50} ${py} ${x} ${py}`;
+});
+const outbound = apps.map((a, j) => {
+  const y = 48 + j * 96;
+  const [x, py] = onRing((j - 1.5) * 22);
+  return { id: a.id, c: tint[a.id], x, y, d: `M ${x} ${py} C ${x + 50} ${py} ${W - 60} ${y} ${W} ${y}` };
+});
 ---
 
 <Base lang={lang} title={f.meta.title} description={f.meta.description}>
@@ -46,41 +60,59 @@ const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
         <a class="btn ghost" href={f.secondaryHref}>{f.secondary}</a>
       </div>
 
-      <!-- The platform as blocks, top to bottom: who works where, the shared data, the services, the sources.
-           Dots climb the wires from the sources to the people, one level after the other. -->
-      <div class="stack" role="figure" aria-label={f.stack.label}>
-        <ul class="layer apps">
+      <!-- The platform as a prism: the tools come in grey on the left, the data they feed turns in a ring at
+           the centre, and one coloured line goes out to each application. The same data, four views. -->
+      <figure class="prism" aria-label={f.stack.label}>
+        <p class="label tl">{f.stack.tools}</p>
+        <ul class="tools">
+          {tools.map((tool) => <li><Image src={logo(tool.id)} alt={tool.name} height={60} style={`--h: ${tool.h}px`} /></li>)}
+        </ul>
+        <p class="more">{f.stack.more(34 - tools.length)}</p>
+        <svg class="core" viewBox={`0 0 ${W} ${H}`}>
+          <defs>
+            <path id="ring" d={`M ${cx - 114} ${cy} a 114 114 0 1 1 228 0 a 114 114 0 1 1 -228 0`} />
+            {outbound.map((o) => (
+              <linearGradient id={`beam-${o.id}`} gradientUnits="userSpaceOnUse" x1={o.x} x2={W} y1="0" y2="0">
+                <stop offset="0" style="stop-color: var(--line-strong)" />
+                <stop offset="1" style={`stop-color: ${o.c}`} />
+              </linearGradient>
+            ))}
+          </defs>
+          <g class="wires" aria-hidden="true">
+            {inbound.map((d) => <path class="in" d={d} />)}
+            {outbound.map((o) => <path d={o.d} style={`stroke: url(#beam-${o.id})`} />)}
+            {inbound.map((d) => <circle class="end" cx="0" cy={d.split(' ')[2]} r="2.5" />)}
+            {outbound.map((o) => <circle cx={W} cy={o.y} r="3.5" style={`fill: ${o.c}`} />)}
+            <g class="pulses">
+              {inbound.map((d, i) => <circle class="end" r="2"><animateMotion dur="2.4s" begin={`-${(i * 0.29).toFixed(2)}s`} repeatCount="indefinite" path={d} /></circle>)}
+              {outbound.map((o, i) => <circle r="3" style={`fill: ${o.c}`}><animateMotion dur="2.4s" begin={`-${(i * 0.6).toFixed(2)}s`} repeatCount="indefinite" path={o.d} /></circle>)}
+            </g>
+          </g>
+          <circle class="rim" cx={cx} cy={cy} r={R} />
+          <circle class="inner" cx={cx} cy={cy} r="98" />
+          <g class="spin">
+            <text><textPath href="#ring" textLength={(2 * Math.PI * 114 - 6).toFixed(0)} lengthAdjust="spacing">{f.stack.entities.join(' · ')} ·</textPath></text>
+          </g>
+          <foreignObject x={cx - 22} y={cy - 46} width="44" height="44"><Logo size={44} /></foreignObject>
+          <text class="data" x={cx} y={cy + 28}>{f.stack.data}</text>
+        </svg>
+        <ul class="apps">
           {apps.map((a) => (
             <li style={`--c: ${tint[a.id]}`}>
               <a href={href(a.id)}>
                 <span class="who">{a.data.audience}</span>
-                <strong>{a.data.name}</strong>
+                <strong>{a.data.name}{a.data.tag && <span class="tag">{a.data.tag}</span>}</strong>
                 <span class="muted">{a.data.title}</span>
               </a>
             </li>
           ))}
         </ul>
-        <div class="wires" style="--l: 2" aria-hidden="true">{wires.map((w) => <span style={w} />)}</div>
-        <div class="layer data">
-          <p class="label">{f.stack.data}</p>
-          <ul>{f.stack.entities.map((e) => <li>{e}</li>)}</ul>
-        </div>
-        <div class="wires" style="--l: 1" aria-hidden="true">{wires.map((w) => <span style={w} />)}</div>
-        <a class="layer services" href={href(platform.id)}>
-          <p class="title"><Logo size={22} />{f.stack.services}</p>
-          <ul>{platform.data.modules.map((m) => <li>{m.name}</li>)}</ul>
+        <a class="services" href={href(platform.id)}>
+          <span class="label">{f.stack.services}</span>
+          <span class="mods">{platform.data.modules.map((m) => m.name).join(' · ')}</span>
+          <span aria-hidden="true">→</span>
         </a>
-        <div class="wires" style="--l: 0" aria-hidden="true">{wires.map((w) => <span style={w} />)}</div>
-        <div class="layer tools">
-          <p class="label">{f.stack.tools}</p>
-          <ul>
-            {tools.map((tool) => (
-              <li><Image src={logo(tool.id)} alt={tool.name} height={60} style={`--h: ${tool.h}px`} /></li>
-            ))}
-            <li class="more">{f.stack.more(34 - tools.length)}</li>
-          </ul>
-        </div>
-      </div>
+      </figure>
     </div>
   </section>
 
@@ -132,82 +164,49 @@ const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
   .hero h1 { max-width: 14ch; }
   .hero .lead { margin-top: 1.5rem; }
 
-  /* The stack: separate blocks joined by wires. */
-  .stack { margin-top: clamp(56px, 8vw, 96px); }
-  .stack ul { margin: 0; padding: 0; list-style: none; }
-  .label { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
-  .layer.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  .layer.apps a {
+  /* The prism: three columns on fixed rows, so the lines drawn in the middle column (W × H, in px) meet
+     the logos (48px rows) and the applications (96px rows) without measuring anything. */
+  .prism {
     display: grid;
-    align-content: start;
-    gap: 0.35rem;
-    height: 100%;
-    padding: 18px 20px 20px;
-    border: 1px solid var(--line-strong);
-    border-top: 2px solid var(--c);
-    border-radius: var(--radius-lg);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, var(--bg-raised)), var(--bg-raised) 70%);
-    color: var(--ink);
-    transition: transform 0.2s, box-shadow 0.2s;
+    grid-template-columns: minmax(0, 1fr) 400px minmax(0, 1.25fr);
+    grid-template-areas: "tl . ." "tools core apps" "more . ." "svc svc svc";
+    margin: clamp(56px, 8vw, 96px) 0 0;
   }
-  .layer.apps a:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -20px var(--c); text-decoration: none; }
-  .who { margin-bottom: 0.4rem; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
-  .layer.apps strong { font-size: 1.2rem; font-weight: 600; }
-  .layer.apps a:hover strong { color: var(--c); }
-  .layer.apps .muted { font-size: 0.925rem; line-height: 1.4; }
+  .prism ul { margin: 0; padding: 0; list-style: none; }
+  .tl { grid-area: tl; justify-self: end; padding-right: 28px; margin-bottom: 8px; }
+  .tools { grid-area: tools; display: grid; grid-auto-rows: 48px; align-items: center; justify-items: end; padding-right: 28px; }
+  .tools img { width: auto; height: var(--h); opacity: 0.9; }
+  .more { grid-area: more; justify-self: end; padding-right: 28px; margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
 
-  /* The wires: one per application column. A dot climbs each, the bottom level first (--l: 0), so it
-     reads as one signal going from the tools up to the people. */
-  .wires { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; height: 72px; }
-  .wires span { position: relative; }
-  .wires span::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px dashed var(--line-strong); }
-  .wires span::after {
-    content: "";
-    position: absolute;
-    left: calc(50% - 3px);
-    bottom: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--c);
-    box-shadow: 0 0 8px var(--c);
-    opacity: 0;
-    animation: climb 2.6s linear infinite;
-    animation-delay: calc(var(--i) * -0.65s + var(--l) * 0.9s);
+  .core { grid-area: core; width: 400px; height: 384px; overflow: visible; }
+  .wires path { fill: none; stroke: var(--line-strong); stroke-width: 1.2; }
+  .wires path:not(.in) { stroke-width: 1.8; }
+  .wires .end { fill: var(--faint); }
+  .rim { fill: var(--bg-raised); stroke: var(--line-strong); }
+  .inner { fill: none; stroke: var(--line); }
+  .core text { font: 500 9px var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--faint); }
+  .core .data { font-size: 10.5px; letter-spacing: 0.1em; text-anchor: middle; fill: var(--link); }
+  .core foreignObject :global(.logo) { display: block; }
+  .spin { transform-origin: 200px 192px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .spin { animation: spin 90s linear infinite; }
   }
-  @keyframes climb {
-    0% { transform: translateY(0); opacity: 0; }
-    20%, 80% { opacity: 1; }
-    100% { transform: translateY(-66px); opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .pulses { display: none; }
   }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  .layer.data, .layer.services, .layer.tools { display: grid; gap: 12px; padding: 18px 24px; border-radius: var(--radius-lg); }
-  .layer.data ul, .layer.services ul, .layer.tools ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .layer.data { border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line)); background: color-mix(in srgb, var(--brand) 9%, var(--bg-raised)); }
-  .layer.data .label { color: var(--link); }
-  .layer.data li { padding: 0.3rem 0.7rem; border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--line-strong)); border-radius: var(--radius); font-size: 0.875rem; }
-  /* The layer every application stands on: the one that glows, with the platform's grid. */
-  .layer.services {
-    --p: #7aa5ff;
-    gap: 16px;
-    padding: 22px 28px;
-    border: 1px solid color-mix(in srgb, var(--p) 60%, var(--line));
-    background:
-      linear-gradient(color-mix(in srgb, var(--p) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, color-mix(in srgb, var(--p) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-      color-mix(in srgb, var(--p) 9%, var(--bg-raised));
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--p) 7%, transparent), 0 40px 80px -40px color-mix(in srgb, var(--p) 55%, transparent);
-    color: var(--ink);
-    transition: box-shadow 0.2s;
-  }
-  .layer.services:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--p) 14%, transparent), 0 40px 80px -36px color-mix(in srgb, var(--p) 70%, transparent); text-decoration: none; }
-  .title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.3rem; font-weight: 600; }
-  .layer.services:hover .title { color: var(--p); }
-  .layer.services li { padding: 0.32rem 0.75rem; border-radius: var(--radius); background: color-mix(in srgb, var(--p) 14%, var(--surface)); font-size: 0.875rem; }
-  .layer.tools { border: 1px dashed var(--line-strong); }
-  .layer.tools ul { gap: 12px 30px; }
-  .layer.tools img { width: auto; height: var(--h); }
-  .layer.tools .more { font-size: 0.875rem; color: var(--muted); }
+  .apps { grid-area: apps; display: grid; grid-auto-rows: 96px; padding-left: 20px; }
+  .apps a { display: grid; align-content: center; gap: 0.2rem; height: 100%; padding: 0 18px; border-radius: var(--radius-lg); color: var(--ink); transition: background-color 0.15s; }
+  .apps a:hover { background: color-mix(in srgb, var(--c) 7%, transparent); text-decoration: none; }
+  .who { font: 500 0.7rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .apps strong { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; color: var(--c); }
+  .apps strong .tag { font-size: 0.7rem; letter-spacing: 0; }
+  .apps .muted { font-size: 0.95rem; }
+
+  .services { grid-area: svc; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); }
+  .services .mods { flex: 1; font-size: 0.95rem; }
+  .services:hover { color: var(--ink); text-decoration: none; }
 
   /* The story: five stops on one rail, the rail filling in as it scrolls into view. */
   .head { display: grid; gap: 1.25rem; max-width: 760px; }
@@ -223,7 +222,7 @@ const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
     width: 36px;
     height: 36px;
     margin-bottom: 0.9rem;
-    border: 1px solid var(--c);
+    border: 1px solid var(--line-strong);
     border-radius: 50%;
     background: var(--bg);
     box-shadow: 0 0 0 6px var(--bg);
@@ -266,7 +265,7 @@ const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
     color: var(--ink);
     transition: border-color 0.2s;
   }
-  .card:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); text-decoration: none; }
+  .card:hover { border-color: var(--line-strong); text-decoration: none; }
   .txt { display: grid; gap: 0.75rem; align-content: start; padding: 28px 28px 0; }
   .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--c); }
   .tag { font-size: 0.75rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 0.1rem 0.55rem; }
@@ -295,16 +294,24 @@ const wires = apps.map((a, i) => `--c: ${tint[a.id]}; --i: ${i}`);
     .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "gov gov" "ops board" "ops dev" "plat plat"; }
   }
   @media (max-width: 720px) {
-    .layer.apps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .wires { display: none; }
-    .stack { display: grid; gap: 12px; }
-    .layer.data, .layer.services, .layer.tools { padding: 18px; }
     .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gov" "ops" "board" "dev" "plat"; }
     .platform-services { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr); }
     .platform-services .txt { padding-bottom: 0; }
     .peek img { width: 640px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .wires span::after { display: none; }
+  /* Narrower, the prism stands up: the tools, the ring without its lines, the applications. */
+  @media (max-width: 1040px) {
+    .prism { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tl" "tools" "more" "core" "apps" "svc"; }
+    .tl, .more { justify-self: start; padding: 0; }
+    .tools { display: flex; flex-wrap: wrap; gap: 14px 28px; padding: 0; }
+    .core { justify-self: center; width: 100%; max-width: 340px; height: auto; margin: 32px 0 24px; overflow: hidden; }
+    .core .wires { display: none; }
+    .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; padding: 0; }
+    .apps a { padding: 14px 16px; }
+    .services { justify-content: space-between; }
+    .services .mods { flex-basis: 100%; order: 1; }
+  }
+  @media (max-width: 560px) {
+    .apps { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Final from '../../components/Final.astro';
+import Evidence from '../../components/Evidence.astro';
+import Overlap from '../../components/Overlap.astro';
+import { ui } from '../../i18n';
+import { library } from '../../lib/libraries';
+
+const lang = 'en';
+const t = ui[lang];
+const f = t.frameworks;
+const p = f.aiact;
+
+// Each tier is a slice of one triangle: rows of a fixed height, so the slices' edges line up.
+const [h, gap, apex] = [104, 8, 0.08];
+const total = p.tiers.length * (h + gap) - gap;
+const width = (y: number) => apex + (1 - apex) * (y / total);
+const slice = (i: number) => {
+  const [top, bottom] = [width(i * (h + gap)), width(i * (h + gap) + h)].map((w) => ((1 - w) / 2) * 100);
+  return `clip-path: polygon(${top}% 0, ${100 - top}% 0, ${100 - bottom}% 100%, ${bottom}% 100%)`;
+};
+
+// The hero's background: the contour lines of a landscape of risk; every fourth one is drawn stronger.
+const contours = Array.from({ length: 12 }, (_, k) => {
+  const r = 26 + k * 30;
+  const points = Array.from({ length: 96 }, (_, j) => {
+    const a = (j / 96) * 2 * Math.PI;
+    const d = r * (1 + 0.14 * Math.sin(3 * a + k * 0.5) + 0.07 * Math.sin(5 * a - k * 0.8));
+    return `${(k * 7 + d * Math.cos(a)).toFixed(1)} ${(-k * 4 + d * 0.8 * Math.sin(a)).toFixed(1)}`;
+  });
+  return { d: `M${points.join('L')}Z`, index: k % 4 === 3 };
+});
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg contours" viewBox="-480 -400 960 800" aria-hidden="true">
+      {contours.map((c) => <path d={c.d} class:list={{ index: c.index }} />)}
+    </svg>
+    <div class="wrap">
+      <p class="kicker">{p.kicker}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+
+      <figure class="risk">
+        <ol class="pyramid" aria-label={p.tiersLabel} style={`--h: ${h}px; --gap: ${gap}px`}>
+          {p.tiers.map((tier, i) => (
+            <li style={`--i: ${i}`}>
+              <i class="slice" style={slice(i)} />
+              <div>
+                <p class="name"><strong>{tier.name}</strong><code>{tier.ref}</code></p>
+                <p class="muted">{tier.text}</p>
+                <p class="n">{f.requirements(tier.n)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside class="gpai">
+          <code>{p.gpai.ref}</code>
+          <h2>{p.gpai.name}</h2>
+          <p class="muted">{p.gpai.text}</p>
+          <p class="n">{f.requirements(p.gpai.n)}</p>
+        </aside>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="narrow">{p.libraries.title}</h2>
+      <ul class="libraries">
+        {p.libraries.items.map((i) => {
+          const l = library(i.id);
+          return (
+            <li>
+              <strong>{l.name}</strong>
+              <span class="n">{f.requirements(l.n)}</span>
+              <p class="muted">{i.text}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <Evidence title={p.map.title} lead={p.map.lead} rows={p.map.rows} />
+  <Overlap id="aiact" />
+  <Final lang={lang} />
+</Base>
+
+<style>
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .hero h1 { max-width: 17ch; margin-top: 1.25rem; }
+  .hero .lead { margin-top: 1.5rem; }
+  .n { font: 500 0.8rem/1.6 var(--font-mono); color: var(--faint); }
+  code { font-size: 0.8rem; color: var(--link); }
+
+  .risk { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin: clamp(56px, 8vw, 88px) 0 0; }
+  .pyramid { display: grid; gap: var(--gap); }
+  .pyramid li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 3vw, 40px); align-items: center; height: var(--h); }
+  /* The sharper the risk, the stronger the fill. */
+  .slice { display: block; height: 100%; background: color-mix(in srgb, var(--brand) calc(85% - var(--i) * 22%), var(--bg)); }
+  .pyramid .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+  .pyramid strong { font-size: 1.05rem; font-weight: 600; }
+  .pyramid .muted { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.4; }
+
+  .gpai { display: grid; gap: 0.5rem; padding: 24px; border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .gpai h2 { font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .gpai .muted { font-size: 0.95rem; }
+
+  .narrow { max-width: 760px; }
+  .libraries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 64px); }
+  .libraries li { display: grid; gap: 0.4rem; align-content: start; padding: 22px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .libraries strong { font-weight: 600; }
+  .libraries .muted { margin-top: 0.4rem; font-size: 0.95rem; }
+
+  @media (max-width: 960px) {
+    .risk { grid-template-columns: minmax(0, 1fr); }
+    .libraries { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* On a narrow screen the slices become bars that widen tier by tier, with the text under each. */
+  @media (max-width: 640px) {
+    .pyramid { gap: 28px; }
+    .pyramid li { grid-template-columns: minmax(0, 1fr); gap: 12px; height: auto; }
+    .slice { height: 10px; width: calc(25% + var(--i) * 25%); clip-path: none !important; border-radius: 2px; }
+  }
+  .contours { top: -120px; right: calc(50% - 920px); width: 960px; height: 800px; fill: none; stroke: var(--line-strong); mask-image: radial-gradient(closest-side, #000 45%, transparent), linear-gradient(to right, transparent 12%, #000 40%); mask-composite: intersect; }
+  .contours .index { stroke: var(--faint); stroke-opacity: 0.4; }
+</style>

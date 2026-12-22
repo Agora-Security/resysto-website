@@ -19,6 +19,11 @@ const t = ui[lang];
 const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Only the home page exists in every language, so only it lists its translations.
+const homes = Object.values(ui).map((u) => u.nav.home.href);
+const alternates = homes.includes(Astro.url.pathname)
+  ? [...Object.entries(ui).map(([code, u]) => [code, u.nav.home.href]), ['x-default', '/']]
+  : [];
 ---
 
 <!doctype html>
@@ -29,6 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
+    {alternates.map(([code, href]) => <link rel="alternate" hreflang={code} href={new URL(href, Astro.site)} />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="resysto" />
@@ -45,7 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="sr-only" href="#main">Skip to content</a>
+    <a class="sr-only" href="#main">{t.skip}</a>
     <Header t={t} />
     <main id="main">
       <slot />

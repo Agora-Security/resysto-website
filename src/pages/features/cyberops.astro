@@ -1,4 +1,5 @@
 ---
+import { noise } from '../../lib/noise';
 import { Image } from 'astro:assets';
 import App from '../../layouts/App.astro';
 import { ui } from '../../i18n';
@@ -7,21 +8,30 @@ import { loadApp, anchor } from '../../lib/apps';
 const t = ui.en;
 const c = t.app.cyberops;
 const { app, groups } = await loadApp('cyberops');
-const { name, title, lead, hero, heroAlt } = app.data;
+const { name, title, lead } = app.data;
 const operations = groups.get('Security operations')!;
 const incidents = groups.get('Incident management')!;
+// The hero's background: a monitoring trace on either side of the text, an incident spiking on each.
+const peaks = [208, 1240];
+const pulse: Record<number, number> = { [-8]: 12, 0: -72, 8: 44 };
+const trace = Array.from({ length: 181 }, (_, i) => {
+  const x = i * 8;
+  const y = 100 + (noise(i + 1) - 0.5) * 10 + peaks.reduce((sum, at) => sum + (pulse[x - at] ?? 0), 0);
+  return `${x} ${y.toFixed(1)}`;
+}).join('L');
 ---
 
 <App app={app}>
   <section class="hero">
+    <svg class="bg trace" viewBox="0 0 1440 200" aria-hidden="true" style={`--c: ${app.data.tint}`}>
+      <path d={`M${trace}`} />
+      {peaks.map((x) => <circle cx={x} cy="28" r="5" />)}
+    </svg>
     <div class="wrap centred">
       <p class="kicker">{name}</p>
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
       <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
-      <figure class="shot tilt">
-        <Image src={hero} alt={heroAlt} widths={[800, 1200, 1600]} sizes="(min-width: 1240px) 1136px, 100vw" loading="eager" fetchpriority="high" />
-      </figure>
     </div>
   </section>
 
@@ -79,8 +89,6 @@ const incidents = groups.get('Incident management')!;
   .centred { display: grid; justify-items: center; text-align: center; }
   .centred h1 { max-width: 15ch; margin-top: 1.25rem; }
   .centred .lead { margin-top: 1.5rem; }
-  /* The tracker leaning back, as if on a desk. */
-  .tilt { margin-top: clamp(48px, 7vw, 80px); transform: perspective(2400px) rotateX(10deg); transform-origin: 50% 0; box-shadow: 0 60px 120px -60px color-mix(in srgb, var(--c) 70%, transparent); text-align: left; }
 
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
   .grid article { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-raised); }
@@ -91,13 +99,13 @@ const incidents = groups.get('Incident management')!;
   .body .muted { font-size: 0.95rem; }
 
   /* The clock: four ticks on one line, the first at zero. */
-  .clock { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: center; margin-top: clamp(40px, 5vw, 56px); padding: clamp(24px, 3vw, 36px); border: 1px solid color-mix(in srgb, var(--c) 45%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
+  .clock { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px; align-items: center; margin-top: clamp(40px, 5vw, 56px); padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--bg-raised)); }
   .clock-text { display: grid; gap: 0.65rem; }
   .ticks { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
   .ticks::before { content: ""; position: absolute; left: 6px; right: 0; top: 6px; height: 2px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 30%, var(--line-strong))); }
   .ticks li { position: relative; display: grid; gap: 0.4rem; padding-top: 28px; padding-right: 12px; }
-  .ticks li::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border: 2px solid var(--c); border-radius: 50%; background: var(--bg); }
-  .ticks li:first-child::before { background: var(--c); }
+  .ticks li::before { content: ""; position: absolute; top: 0; left: 0; width: 14px; height: 14px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--bg); }
+  .ticks li:first-child::before { border-color: var(--c); background: var(--c); }
   .at { font: 600 clamp(1.25rem, 2vw, 1.6rem)/1 var(--font-mono); color: var(--ink); }
   .what { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 
@@ -105,7 +113,7 @@ const incidents = groups.get('Incident management')!;
   .life { position: relative; display: grid; gap: clamp(48px, 6vw, 72px); margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; list-style: none; }
   .life::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 1px; background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 20%, var(--line))); }
   .life li { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px clamp(32px, 4vw, 56px); padding-left: 64px; align-items: start; }
-  .node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--c); border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 6px var(--bg); font: 500 0.875rem/1 var(--font-mono); color: var(--c); }
+  .node { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 6px var(--bg); font: 500 0.875rem/1 var(--font-mono); color: var(--c); }
   .step-text { display: grid; gap: 0.75rem; padding-top: 4px; }
   .life .shot { margin: 0; }
   .life .shot img { max-height: 460px; width: 100%; object-fit: cover; object-position: top left; }
@@ -119,6 +127,17 @@ const incidents = groups.get('Incident management')!;
     .ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
     .ticks::before { display: none; }
     .life li { padding-left: 52px; }
-    .tilt { transform: none; }
   }
+  .trace {
+    left: calc(50% - 720px);
+    top: 130px;
+    width: 1440px;
+    height: 200px;
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    mask-image: linear-gradient(to right, transparent, #000 6% 18%, transparent 24% 76%, #000 82% 94%, transparent);
+  }
+  .trace circle { fill: var(--c); stroke: none; opacity: 0.7; }
 </style>

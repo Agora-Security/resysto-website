@@ -15,6 +15,8 @@ const sources = [
   { app: gov, what: b.fromGov },
   { app: ops, what: b.fromOps },
 ];
+// The diagram drawn as a presentation to the board: a frame around it, a bar chart along its foot, on an easel.
+const bars = [12, 20, 16, 26, 23, 32, 29, 39, 48];
 ---
 
 <App app={app}>
@@ -43,6 +45,10 @@ const sources = [
             <p class="label">{b.writes}</p>
             <ul>{b.back.map((x) => <li>{x}</li>)}</ul>
           </div>
+          <svg class="easel" aria-hidden="true" style={`--c: ${app.data.tint}`}>
+            {bars.map((h, i) => <rect class:list={{ top: i === bars.length - 1 }} x={`${i * 11.875}%`} y={48 - h} width="5%" height={h} rx="3" />)}
+            <svg x="50%" overflow="visible"><path d="M-50 62 L-80 116 M50 62 L80 116 M0 62 V104" /></svg>
+          </svg>
         </div>
       </div>
       <figure class="shot wide">
@@ -76,8 +82,13 @@ const sources = [
   .split .lead { margin-top: 1.5rem; }
 
   /* The flow: two sources above, CyberBoard in the middle, the board below and what comes back. */
-  .flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
-  .src { display: grid; gap: 0.3rem; padding: 14px 16px; border: 1px solid var(--line-strong); border-top: 2px solid var(--c); border-radius: var(--radius-lg); background: var(--bg-raised); color: var(--ink); }
+  .flow { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  /* The board the diagram is presented on: a frame that follows the diagram, the chart and easel under it. */
+  .flow::before { content: ""; position: absolute; inset: -28px -24px -82px; z-index: -1; border: 1px solid var(--line-strong); border-radius: 14px; }
+  .easel { position: absolute; top: calc(100% + 20px); left: 0; width: 100%; height: 116px; z-index: -1; overflow: visible; fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-linecap: round; }
+  .easel rect { fill: var(--line-strong); stroke: none; }
+  .easel .top { fill: var(--c); opacity: 0.6; }
+  .src { display: grid; gap: 0.3rem; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-raised); color: var(--ink); }
   .src:hover { background: var(--surface); text-decoration: none; }
   .src strong { font-weight: 600; color: var(--c); }
   .src span { font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
@@ -86,7 +97,7 @@ const sources = [
   .reads::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 28px; border: 1px dashed var(--line-strong); border-top: 0; border-radius: 0 0 10px 10px; }
   .reads::after { content: ""; position: absolute; left: 50%; top: 28px; bottom: 0; border-left: 1px dashed var(--line-strong); }
   .reads span { position: absolute; left: calc(50% + 10px); top: 34px; }
-  .core { grid-column: 1 / -1; padding: 18px; border: 1px solid var(--c); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 14%, var(--bg-raised)); box-shadow: 0 0 60px -20px var(--c); font-size: 1.3rem; font-weight: 600; text-align: center; }
+  .core { grid-column: 1 / -1; padding: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 14%, var(--bg-raised)); box-shadow: 0 0 60px -20px var(--c); font-size: 1.3rem; font-weight: 600; text-align: center; }
   .down, .up { display: grid; justify-items: center; align-content: start; gap: 0.6rem; padding-top: 12px; text-align: center; }
   .arrow { width: 1px; height: 36px; background: var(--c); position: relative; }
   .arrow::after { content: ""; position: absolute; left: -4px; bottom: -2px; border: 4.5px solid transparent; border-top: 7px solid var(--c); border-bottom: 0; }
@@ -97,7 +108,7 @@ const sources = [
   .up .label { color: var(--c); }
   .up ul { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
 
-  .wide { margin-top: clamp(56px, 8vw, 96px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 25%, transparent), 0 50px 120px -50px var(--c); }
+  .wide { margin-top: clamp(56px, 8vw, 96px); box-shadow: 0 0 0 1px var(--line-strong), 0 50px 120px -50px var(--c); }
 
   /* The two groups side by side, each module a card. */
   .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 48px) 16px; }
@@ -110,5 +121,6 @@ const sources = [
 
   @media (max-width: 960px) {
     .split, .columns { grid-template-columns: minmax(0, 1fr); }
+    .flow::before, .easel { display: none; }
   }
 </style>

@@ -1,0 +1,75 @@
+---
+// A framework's articles or clauses, each with the modules its evidence comes from. A module is
+// written `app:Module` and links to it on its application page, in the application's colour.
+import { getCollection } from 'astro:content';
+import { ui } from '../i18n';
+import { anchor } from '../lib/apps';
+
+type Row = { ref: string; name: string; where: string[] };
+interface Props { title: string; lead: string; rows: Row[] }
+const { title, lead, rows } = Astro.props;
+const [requirement, evidence] = ui.en.frameworks.columns;
+const apps = Object.fromEntries((await getCollection('apps')).map((a) => [a.id, a.data]));
+const module = (s: string) => {
+  const [app, name] = s.split(':');
+  return { name, href: `/features/${app}/#${anchor(name)}`, tint: apps[app].tint, app: apps[app].name };
+};
+---
+
+<section class="section">
+  <div class="wrap">
+    <header class="head">
+      <h2>{title}</h2>
+      <p class="lead">{lead}</p>
+    </header>
+    <table>
+      <thead><tr><th scope="col" colspan="2">{requirement}</th><th scope="col">{evidence}</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row" class="ref">{r.ref}</th>
+            <td class="name">{r.name}</td>
+            <td>
+              <ul>
+                {r.where.map(module).map((m) => (
+                  <li style={`--c: ${m.tint}`}><a href={m.href} title={m.app}>{m.name}</a></li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; gap: 1.25rem; max-width: 760px; }
+  table { width: 100%; margin-top: clamp(40px, 5vw, 64px); border-collapse: collapse; }
+  th, td { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  thead th { padding-block: 0 0.75rem; font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); border-bottom-color: var(--line-strong); }
+  .ref { width: 7.5rem; font: 500 0.875rem/1.6 var(--font-mono); color: var(--link); white-space: nowrap; }
+  .name { width: 48%; }
+  ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  /* A neutral chip; the dot carries the application's colour. */
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.875rem;
+  }
+  li a::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+  li a:hover { background: var(--surface-2); text-decoration: none; }
+  @media (max-width: 720px) {
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    th, td { padding: 0; border: 0; }
+    .ref { width: auto; }
+    .name { width: auto; }
+    td:last-child { grid-column: 2; margin-top: 0.4rem; }
+  }
+</style>

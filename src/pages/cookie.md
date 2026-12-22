@@ -1,10 +1,8 @@
-+++
-title = "Cookie Policy"
-description = "Cookie usage statement for the resysto.io website. This site uses only strictly necessary technical cookies, in line with the Italian DPA guidelines of 10 June 2021."
-template = "page.html"
-weight = 101
-+++
-
+---
+layout: ../layouts/Legal.astro
+title: "Cookie Policy"
+description: "Cookie usage statement for the resysto.io website. This site uses only strictly necessary technical cookies, in line with the Italian DPA guidelines of 10 June 2021."
+---
 Last updated: 24 June 2026.
 
 ## Summary

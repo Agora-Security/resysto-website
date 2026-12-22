@@ -1,10 +1,8 @@
-+++
-title = "Subprocessors"
-description = "List of subprocessors engaged by Agorà Security S.r.l. to provide the Resysto platform (the Service), pursuant to Article 28 GDPR."
-template = "page.html"
-weight = 102
-+++
-
+---
+layout: ../layouts/Legal.astro
+title: "Subprocessors"
+description: "List of subprocessors engaged by Agorà Security S.r.l. to provide the Resysto platform (the Service), pursuant to Article 28 GDPR."
+---
 Last updated: 16 December 2026.
 
 This page lists the third-party subprocessors engaged by **Agorà Security S.r.l.** to provide the **Resysto platform** (the "Service"), the processing they perform on Customer Data, where that data is located and the safeguards applied. It is referenced by the Resysto **Terms of Service** and forms part of the Data Processing Agreement (DPA) concluded pursuant to Article 28 GDPR.

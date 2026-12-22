@@ -11,10 +11,25 @@ const { name, title, lead } = app.data;
 // Modules numbered in the order the page shows them, the same number on the map and on the section.
 const numbered = [...groups.values()].flat();
 const no = (m: (typeof numbered)[number]) => String(numbered.indexOf(m) + 1).padStart(2, '0');
+// The hero's background: a maturity gauge from 0 to 5, its needle where a posture might stand.
+const G = 200;
+const at = (v: number, r = G) => [Math.cos, Math.sin].map((fn) => (r * fn(Math.PI * (1 + v / 5))).toFixed(1));
+const ticks = Array.from({ length: 21 }, (_, i) => ({ v: i / 4, major: i % 4 === 0 }));
+const needle = at(3.4, G - 34);
 ---
 
 <App app={app}>
   <section class="hero">
+    <svg class="bg gauge" viewBox="-240 -240 480 250" aria-hidden="true" style={`--c: ${app.data.tint}`}>
+      <path d={`M${at(0).join(' ')} A${G} ${G} 0 0 1 ${at(5).join(' ')}`} />
+      {ticks.map((k) => {
+        const [[x1, y1], [x2, y2]] = [at(k.v, G - (k.major ? 16 : 8)), at(k.v)];
+        return <line x1={x1} y1={y1} x2={x2} y2={y2} />;
+      })}
+      {ticks.filter((k) => k.major).map((k) => <text x={at(k.v, G + 18)[0]} y={at(k.v, G + 18)[1]}>{k.v}</text>)}
+      <line class="needle" x1="0" y1="0" x2={needle[0]} y2={needle[1]} />
+      <circle class="hub" r="5" />
+    </svg>
     <div class="wrap">
       <div class="intro">
         <div>
@@ -73,11 +88,11 @@ const no = (m: (typeof numbered)[number]) => String(numbered.indexOf(m) + 1).pad
   .intro .ctas { margin-top: 1.75rem; }
 
   /* The map: six areas side by side, fourteen numbered stops. */
-  .map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: clamp(56px, 8vw, 88px); padding: 20px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 5%, var(--bg-raised)); }
+  .map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: clamp(56px, 8vw, 88px); padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 5%, var(--bg-raised)); }
   .area .label { margin: 4px 0 12px; color: var(--c); }
   .area ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .area a { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; padding: 10px 12px; border-left: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--bg-raised); font-size: 0.9rem; line-height: 1.35; color: var(--ink); transition: background-color 0.15s, border-color 0.15s; }
-  .area a:hover { border-color: var(--c); background: var(--surface); text-decoration: none; }
+  .area a { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; padding: 10px 12px; border-radius: var(--radius); background: var(--bg-raised); font-size: 0.9rem; line-height: 1.35; color: var(--ink); transition: background-color 0.15s; }
+  .area a:hover { background: var(--surface); text-decoration: none; }
   .no { font: 500 0.75rem/1 var(--font-mono); color: var(--c); }
 
   /* A group: its name held at the left while its modules scroll by on the right. */
@@ -102,4 +117,8 @@ const no = (m: (typeof numbered)[number]) => String(numbered.indexOf(m) + 1).pad
   @media (max-width: 560px) {
     .map { grid-template-columns: minmax(0, 1fr); padding: 14px; }
   }
+  .gauge { left: calc(50% - 240px); top: 0; width: 480px; height: 250px; transform: translateX(-50%); fill: none; stroke: var(--line-strong); }
+  .gauge text { fill: var(--faint); stroke: none; font: 500 12px var(--font-mono); text-anchor: middle; dominant-baseline: middle; opacity: 0.7; }
+  .gauge .needle { stroke: var(--c); stroke-width: 2; opacity: 0.6; }
+  .gauge .hub { fill: var(--c); stroke: none; opacity: 0.6; }
 </style>

@@ -1,9 +1,9 @@
 ---
-// A post in a list: its cover (or the mark on the grid when it has none), date, title,
+// A post in a list: its cover (or its generated picture when it has none), date, title,
 // summary and author. `featured` lays it out wide, cover beside the text.
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import Logo from './Logo.astro';
+import PostArt from './PostArt.astro';
 import { ui, type Lang } from '../i18n';
 import { authors, formatDate, minutesToRead, type AuthorId } from '../lib/blog';
 
@@ -20,7 +20,7 @@ const Heading = featured ? 'h2' : 'h3';
     {cover ? (
       <Image src={cover} alt={coverAlt} widths={featured ? [720, 1440] : [480, 960]} sizes={featured ? '(min-width: 900px) 640px, 100vw' : '(min-width: 900px) 380px, 100vw'} />
     ) : (
-      <Logo size={featured ? 88 : 56} />
+      <PostArt id={post.id} />
     )}
   </div>
   <div class="text">
@@ -44,17 +44,8 @@ const Heading = featured ? 'h2' : 'h3';
   }
   .cover img { width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 0.3s; }
   .card:hover .cover img { transform: scale(1.02); }
-  /* No cover: the mark on the same grid and glow as the homepage hero. */
-  .cover.blank {
-    display: grid;
-    place-items: center;
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 55%),
-      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
-      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px,
-      var(--bg-raised);
-  }
+  .cover.blank :global(.art) { transition: transform 0.3s; }
+  .card:hover .cover.blank :global(.art) { transform: scale(1.03); }
   .text { display: grid; gap: 10px; align-content: start; }
   .meta, .by { font-size: 0.875rem; color: var(--faint); }
   .by { color: var(--muted); }

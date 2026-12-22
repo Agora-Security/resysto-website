@@ -1,0 +1,210 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Final from '../components/Final.astro';
+import { ui } from '../i18n';
+import { connectors, logo } from '../lib/connectors';
+
+const lang = 'en';
+const p = ui[lang].partners;
+const tn = p.tenants;
+// The four applications in page order, with their name and colour from src/content/apps.
+const apps = (await getCollection('apps')).filter((a) => a.data.audience).sort((a, b) => a.data.order - b.data.order);
+
+// The hero's background: ripples spreading out from the tenant list, and on them tenants in the colour
+// of an application. The ripples keep the list's proportions, the first one just clear of its corners.
+const ripples = Array.from({ length: 8 }, (_, k) => ({ rx: 410 + k * 44, ry: 290 + k * 31 }));
+const tenants = Array.from({ length: 18 }, (_, i) => {
+  const [e, a] = [ripples[1 + (i % 7)], (i * 137.5 * Math.PI) / 180];
+  return { x: e.rx * Math.cos(a), y: e.ry * Math.sin(a), c: apps[i % apps.length].data.tint };
+}).filter((d) => d.x > -150); // none on the left, where they would fall on the caption
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg rings" viewBox="-760 -540 1520 1080" aria-hidden="true">
+      {ripples.map((e) => <ellipse rx={e.rx} ry={e.ry} />)}
+      {tenants.map((d) => <circle class="tenant" cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="4" style={`fill: ${d.c}`} />)}
+    </svg>
+    <div class="wrap intro">
+      <div>
+        <p class="kicker">{p.kicker}</p>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+        <div class="ctas">
+          <a class="btn" href={p.ctaHref}>{p.cta}</a>
+          <a class="btn ghost" href={p.secondaryHref}>{p.secondary}</a>
+        </div>
+      </div>
+
+      <!-- The hub's tenant list: a row per client, a switch per application. The rows fade out
+           towards the bottom, since the list goes on as the provider grows. -->
+      <figure class="fleet">
+        <table>
+          <caption class="sr-only">{tn.label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{tn.tenant}</th>
+              {apps.map((a) => <th scope="col" style={`--c: ${a.data.tint}`}>{a.data.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {tn.rows.map((r) => (
+              <tr>
+                <th scope="row">{r.name}</th>
+                {apps.map((a) => {
+                  const on = r.apps.includes(a.id);
+                  return <td><span class:list={['switch', { on }]} style={`--c: ${a.data.tint}`}><span class="sr-only">{on ? tn.on : tn.off}</span></span></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="add" aria-hidden="true">{tn.add}</p>
+        <figcaption>{tn.note}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="mssp">
+    <div class="wrap">
+      <header class="head">
+        <p class="label">{p.mssp.label}</p>
+        <h2>{p.mssp.title}</h2>
+        <p class="lead">{p.mssp.lead}</p>
+      </header>
+      <ul class="cells">
+        {p.mssp.items.map((i) => <li><h3>{i.name}</h3><p class="muted">{i.text}</p></li>)}
+      </ul>
+      <div class="cols">
+        {[p.mssp.who, p.mssp.program].map((c) => (
+          <div>
+            <h3>{c.title}</h3>
+            <ul class="checks">{c.items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="technology">
+    <div class="wrap">
+      <header class="head">
+        <p class="label">{p.tech.label}</p>
+        <h2>{p.tech.title}</h2>
+        <p class="lead">{p.tech.lead}</p>
+      </header>
+      <p class="count">{p.tech.connected}</p>
+      <ul class="logos">
+        {connectors.map((c) => (
+          <li>
+            <Image src={logo(c.id)} alt={c.label ? '' : c.name} height={80} style={c.h && `--h:${c.h}px`} />
+            {c.label && <span>{c.label}</span>}
+          </li>
+        ))}
+      </ul>
+      <div class="cols">
+        <div>
+          <h3>{p.tech.ways.title}</h3>
+          <dl class="ways">
+            {p.tech.ways.items.map((w) => <div><dt>{w.name}</dt><dd class="muted">{w.text}</dd></div>)}
+          </dl>
+        </div>
+        <div>
+          <h3>{p.tech.program.title}</h3>
+          <ul class="checks">{p.tech.program.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Final lang={lang} copy={p.final} />
+</Base>
+
+<style>
+  ul { margin: 0; padding: 0; list-style: none; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .hero h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 4.2vw, 3.5rem); }
+  .hero .lead { margin-top: 1.5rem; }
+
+  /* The tenant list: plain rows, a switch in each application's colour. */
+  .fleet { margin: 0; }
+  .fleet table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .fleet th, .fleet td { padding: 0.85rem 0.5rem; border-bottom: 1px solid var(--line); text-align: center; }
+  .fleet th[scope="row"], .fleet thead th:first-child { padding-left: 0; text-align: left; font-weight: 500; }
+  .fleet thead th { font: 500 0.72rem/1.2 var(--font-mono); letter-spacing: 0.04em; color: var(--c, var(--faint)); border-bottom-color: var(--line-strong); }
+  .fleet thead th:first-child { text-transform: uppercase; letter-spacing: 0.08em; }
+  .fleet tbody tr:nth-last-child(2) { opacity: 0.6; }
+  .fleet tbody tr:last-child { opacity: 0.3; }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    background: var(--surface);
+    vertical-align: middle;
+  }
+  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--faint); }
+  .switch.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 30%, var(--bg)); }
+  .switch.on::after { left: 14px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .add { margin-top: 14px; padding: 0.7rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); font-size: 0.9rem; text-align: center; }
+  .add::before { content: "+ "; }
+  .fleet figcaption { margin-top: 1rem; font-size: 0.875rem; color: var(--faint); }
+
+  .head { display: grid; gap: 1.25rem; max-width: 760px; }
+
+  /* What the hub does, in ruled cells. */
+  .cells {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .cells li { display: grid; gap: 0.6rem; align-content: start; padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cells h3 { font-size: 1.1rem; }
+  .cells p { font-size: 0.975rem; }
+
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 6vw, 96px); margin-top: clamp(48px, 6vw, 72px); }
+  .cols h3 { margin-bottom: 1.25rem; font-size: 0.95rem; font-weight: 500; color: var(--faint); }
+  .checks { display: grid; gap: 0.75rem; }
+  .checks li { display: flex; gap: 0.85rem; align-items: baseline; }
+  .checks li::before { content: ""; flex: none; width: 11px; height: 6px; border: solid var(--accent); border-width: 0 0 2px 2px; transform: translateY(-0.2em) rotate(-45deg); }
+
+  .count { margin-top: clamp(40px, 5vw, 64px); font-size: 0.9rem; color: var(--faint); }
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 20px; }
+  .logos li { display: flex; align-items: center; justify-content: center; gap: 0.6rem; height: 72px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-raised); }
+  .logos img { width: auto; height: var(--h, 24px); max-width: 140px; object-fit: contain; }
+  .logos span { font-weight: 600; white-space: nowrap; font-size: 0.95rem; }
+
+  .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 0; }
+  .ways dt { font-weight: 600; }
+  .ways dd { margin: 0.35rem 0 0; font-size: 0.95rem; }
+
+  @media (max-width: 900px) {
+    .intro, .cells, .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .ways { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .fleet table { font-size: 0.875rem; }
+    .fleet th, .fleet td { padding-inline: 0.25rem; }
+    .fleet thead th { font-size: 0.6rem; letter-spacing: 0; }
+  }
+  .rings {
+    left: calc(50% + 280px);
+    top: 335px;
+    width: 1520px;
+    height: 1080px;
+    transform: translate(-50%, -50%);
+    fill: none;
+    stroke: var(--line-strong);
+    mask-image: linear-gradient(to right, transparent 22%, #000 40%);
+  }
+  .rings .tenant { stroke: none; opacity: 0.7; }
+</style>

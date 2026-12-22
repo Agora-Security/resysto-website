@@ -24,8 +24,8 @@ modules:
   name: Documents
   text: Policies, procedures and evidence in one archive, uploaded or read in place from SharePoint, OneDrive, Google
     Drive, Dropbox, S3 and WebDAV. The AI reads every document and proposes the people, assets, suppliers and services
-    it mentions, for you to confirm. Approval is tied to the revision it was given on, so a changed file shows it
-    needs approving again.
+    it mentions, each with the sentence it comes from, to accept, merge into an existing record or discard. Approval
+    is tied to the revision it was given on, so a changed file shows it needs approving again.
   image: ./documents.webp
   alt: 'The ISMS folder: policies and procedures with their approval state'
 - group: Governance
@@ -38,9 +38,9 @@ modules:
 - group: Assets and identities
   name: Assets
   text: The inventory of data, endpoints, software, business services and the systems behind them, filled by the
-    connectors and by the documents rather than typed in. Each endpoint shows its protection state and maintenance
-    history, each asset its criticality and the source it came from, and a relation graph shows what depends on
-    what.
+    connectors and by the documents rather than typed in, and what a connector finds waits for someone to approve
+    it. Each endpoint shows its protection state and maintenance history, each asset its criticality and the source
+    it came from, and a relation graph shows what depends on what.
   image: ./assets.webp
   alt: The endpoint inventory with operating system, protection and source
 - group: Assets and identities
@@ -60,22 +60,35 @@ modules:
   name: Cybersecurity posture
   text: 'The posture measured requirement by requirement against the frameworks that apply: NIS 2 in every member
     state that has transposed it, ISO 27001, NIST CSF 2.0, CIS Controls, DORA, GDPR, the AI Act and the Cyber Resilience
-    Act among others. One click lets the AI fill in an assessment from documents and platform data, citing document
-    and page and explaining each maturity level. You can also compare it with an external assessment.'
+    Act among others. One click lets the AI fill in the whole assessment from documents and platform data, so the
+    analyst reviews instead of filling in: for each requirement it writes what the tools show, what the documents
+    say with the page cited, and why the level is not one higher or one lower. Every answer is marked AI, Human or
+    Derived, and a new analysis never overwrites a person''s answer: it flags the ones the evidence no longer supports.
+    One maturity scale, CMMI 0-5 unless you choose another, keeps the companies of a group comparable. An answer also
+    carries over to the equivalent requirements of the other frameworks, so a NIS 2 assessment opened next to an
+    ISO 27001 one starts with the matching requirements already answered. You can also compare an assessment with
+    an external one.'
   image: ./cybersecurity-posture.webp
   alt: A requirement of the assessment open beside the list, with the AI analysis and maturity
 - group: Posture and compliance
   name: Gaps and remediation roadmap
-  text: One gap per deficiency, shared across frameworks and assessments, that closes when its requirements are
-    met and reopens if they fail again. Remediations are grouped into projects with owners and target dates. resysto
-    proposes merging duplicates, and a dependency graph shows the chain of work that decides when the plan ends.
+  text: 'The gaps come out of the assessment: one click opens one on every requirement answered below the maturity
+    threshold. There is one gap per deficiency, shared across frameworks, and resysto proposes merging the ones that
+    record the same shortfall twice. Severity follows the verdict and goes up a level when the requirement touches
+    a critical asset or business service, such as one the business impact analysis rated high. One remediation can
+    close gaps under several frameworks; remediations are grouped into projects by security domain, each a board
+    from backlog to done, with owners who can be people, a supplier, a consulting firm or the service provider. A
+    gap closes on its own when its last remediation is done, and a dependency graph shows the chain of work that
+    decides when the plan ends.'
   image: ./gaps-and-remediation-roadmap.webp
   alt: 'The remediation roadmap: projects by topic with their progress'
 - group: Posture and compliance
   name: Compliance
-  text: 'The regulatory workbench for NIS 2 as Italy''s ACN applies it: entity categorization, relevant suppliers,
-    the significance of systems and services, and the regulatory exports. Workbenches for other national regimes
-    can be requested and prioritized on demand.'
+  text: 'The regulatory workbench for NIS 2 as Italy''s ACN applies it, fed by the registers rather than a separate
+    spreadsheet: relevant suppliers drawn from the third-party register, with the ICT and non-substitutable criteria
+    and the CPV codes ready for the annual filing; business services mapped to the ACN categories, or imported from
+    Excel; the significance of systems and services; and the regulatory exports. Workbenches for other national
+    regimes can be requested and prioritized on demand.'
   image: ./compliance.webp
   alt: NIS 2 relevant suppliers with their criteria and country
 - group: Risk and resilience
@@ -95,8 +108,12 @@ modules:
   alt: Restore tests and exercises with measured recovery times
 - group: Third parties
   name: Third-party risk
-  text: Suppliers and customers with the assets they touch, risk scored on five criteria, periodic verification
-    campaigns and a library of contractual security clauses suggested by the supplier's risk.
+  text: 'One register of suppliers and customers, the same one the NIS 2 workbench reads. Each supply is rated on
+    five criteria and the overall risk is the worst of them, so one bad answer is not averaged away. A graph follows
+    the chain from a supplier to the assets it provides, the services running on them and the customers of those
+    services, so you see what a supplier actually affects, not only what kind of supply it is. Periodic verification
+    campaigns record each outcome and the next check, and the security clauses a contract should carry follow the
+    supplier''s risk, with the missing ones listed for the next negotiation.'
   image: ./third-party-risk.webp
   alt: Suppliers with their risk, services and verification state
 - group: Privacy

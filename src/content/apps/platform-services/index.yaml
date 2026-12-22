@@ -3,21 +3,22 @@ title: What every application stands on
 order: 5
 tint: '#7aa5ff'
 summary: 34 connectors and on-premises collectors, the AI engine, API and MCP for AI agents, regulatory libraries,
-  the multi-tenant hub and four languages.
+  the hub for service providers and your own language.
 description: 'The services that power every resysto application: 34 connectors and on-premises collectors, an AI
-  engine that cites its evidence, API and MCP access for AI agents, more than 80 regulatory libraries and a multi-tenant
-  hub for service providers.'
+  engine that cites its evidence, API and MCP access for AI agents, more than 80 regulatory libraries and a hub
+  for service providers.'
 lead: The integrations that bring real data in, an AI that proposes and cites while a person decides, open access
-  for scripts and AI agents, and the libraries and multi-tenant hub that let a provider serve many organizations
+  for scripts and AI agents, and the libraries and the hub that let a provider serve many organizations
   the same way.
 hero: ./hero.webp
-heroAlt: Connections to GitHub, DefectDojo, Snyk, SonarQube and other tools, with their last import
+heroAlt: Connections to DefectDojo, GitHub, Snyk, Palo Alto Networks and other tools, with their last import
 modules:
 - group: Integrations
   name: Connectors
   text: 34 connectors to the tools organizations already run, from endpoint protection and vulnerability scanners
     to identity, ITSM and code, plus backup immutability on S3 object storage. Each connection belongs to one organization,
-    reads its source page by page to the end and shows its progress live.
+    reads its source page by page to the end and shows its progress live. Connections run on a schedule, so the
+    figures behind security KPIs arrive without anyone exporting them from each console.
 - group: Integrations
   name: On-premises collectors
   text: 'A small probe installed inside the customer''s network for the sources that answer only there, such as
@@ -52,7 +53,8 @@ modules:
   name: API and MCP for AI agents
   text: Every account can create API tokens that let scripts and AI agents work in resysto with its own permissions.
     Assistants that support MCP, such as Claude, Codex or Cursor, connect with a token and use the platform's functions
-    directly, with paged results, usage limits and a log of every call.
+    directly, with paged results, usage limits and a log of every call. Registers and assessments also export to
+    CSV and spreadsheets, for the KPI dashboards and BI tools already in use.
 - group: Content
   name: Regulatory libraries
   text: 'More than 80 libraries ready to assess against: NIS 2 for the member states that have transposed it, ISO
@@ -62,11 +64,12 @@ modules:
   image: ./regulatory-libraries.webp
   alt: 'A regulatory library: its requirements mapped to the common catalogue'
 - group: Content
-  name: Multi-tenant hub
-  text: 'The console for service providers and groups: one tenant per client, shared document templates, libraries
+  name: Hub for service providers
+  text: 'The console for service providers and groups: every client kept apart, shared document templates, libraries
     and scoring scales, the marketplace of services, and accounts that can be restricted to some organizations.
-    Each client''s data stays in its own tenant.'
+    Each client''s data stays apart from every other client''s.'
 - group: Content
-  name: Four languages
-  text: Interface, handbook, emails and library content in English, Italian, Spanish and French. The AI writes an
-    assessment in the language you choose, and dates, times and amounts follow the reader's language and time zone.
+  name: Your language
+  text: Interface, handbook, emails and library content follow each reader's language, and adding a language is a
+    matter of translation. Documents are read in the language they are written in, the AI writes an assessment in
+    the language you choose, and dates, times and amounts follow the reader's conventions and time zone.

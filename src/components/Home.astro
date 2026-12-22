@@ -1,7 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Final from './Final.astro';
+import AppGlyph from './AppGlyph.astro';
+import PostCard from './PostCard.astro';
+import { noise } from '../lib/noise';
+import { byDate } from '../lib/blog';
 import { connectors, logo } from '../lib/connectors';
 import { ui, type Lang } from '../i18n';
 import europe from '../assets/europe.json';
@@ -22,10 +27,38 @@ const inLibrary = new Set(['AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
 const regions = new Intl.DisplayNames([lang], { type: 'region' });
 
 const rows = [connectors.slice(0, 18), connectors.slice(18)];
+
+// The hero's background: the 34 sources resysto reads, each tied to its three nearest, a few lit where
+// they have become evidence. A jittered 7 × 5 lattice keeps them spread out.
+const nodes = Array.from({ length: 34 }, (_, i) => ({
+  x: Math.round(((i % 7) + 0.15 + noise(i + 1) * 0.7) * 80),
+  y: Math.round((Math.floor(i / 7) + 0.15 + noise(i + 51) * 0.7) * 76),
+  lit: i % 6 === 2,
+}));
+const nearest = (i: number) =>
+  nodes.map((b, j) => ({ j, d: Math.hypot(nodes[i].x - b.x, nodes[i].y - b.y) })).filter((e) => e.j !== i).sort((a, b) => a.d - b.d).slice(0, 3);
+const edges = [...new Set(nodes.flatMap((_, i) => nearest(i).map(({ j }) => `${Math.min(i, j)} ${Math.max(i, j)}`)))].map((k) => k.split(' ').map((n) => nodes[+n]));
+
+// Each application's colour and motif, as on its own page.
+const tint = Object.fromEntries((await getCollection('apps')).map((a) => [a.id, a.data.tint]));
+const appId = (href: string) => href.split('/')[2];
+
+// The framework pages, by position in each column of home.frameworks (the same in every language).
+const frameworkPages = [
+  ['/frameworks/nis2/', '/frameworks/dora/', '/frameworks/cra/', '/frameworks/ai-act/', '/frameworks/gdpr/'],
+  ['/frameworks/iso-27001/', , , , '/frameworks/cis-controls/'],
+  ['/frameworks/nis2/italy/', , , '/frameworks/nis2/'],
+];
+
+const posts = (await getCollection('blog')).sort(byDate).slice(0, 3);
 ---
 
 <Base lang={lang}>
   <section class="hero">
+    <svg class="bg graph" viewBox="0 0 560 380" aria-hidden="true">
+      {edges.map(([a, b]) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />)}
+      {nodes.map((n) => <circle class:list={{ lit: n.lit }} cx={n.x} cy={n.y} r={n.lit ? 4 : 2.5} />)}
+    </svg>
     <div class="wrap">
       <h1>{h.hero.title}</h1>
       <p class="lead">{h.hero.lead}</p>
@@ -80,7 +113,8 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
       </header>
       <div class="apps">
         {h.platform.apps.map((app) => (
-          <article class="app">
+          <article class="app" style={`--c: ${tint[appId(app.href)]}`}>
+            <AppGlyph id={appId(app.href)} />
             <p class="name">{app.name}{app.tag && <span class="tag">{app.tag}</span>}</p>
             <h3>{app.title}</h3>
             <p class="muted">{app.text}</p>
@@ -118,10 +152,10 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
           <p class="lead">{h.frameworks.lead}</p>
         </header>
         <div class="cols">
-          {h.frameworks.columns.map((c) => (
+          {h.frameworks.columns.map((c, i) => (
             <div>
               <h3>{c.title}</h3>
-              <ul>{c.items.map((x) => <li>{x}</li>)}</ul>
+              <ul>{c.items.map((x, j) => <li>{frameworkPages[i][j] ? <a href={frameworkPages[i][j]}>{x}</a> : x}</li>)}</ul>
             </div>
           ))}
         </div>
@@ -157,11 +191,35 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
     </div>
   </section>
 
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <header class="row">
+          <h2>{h.latest.title}</h2>
+          <a class="arrow" href="/blog/">{h.latest.all}</a>
+        </header>
+        <div class="posts">
+          {posts.map((post) => <PostCard post={post} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
   <Final lang={lang} />
 </Base>
 
 <style>
   .hero h1 { max-width: 16ch; }
+  .graph {
+    top: 0;
+    left: calc(50% + 230px);
+    width: 600px;
+    height: 407px;
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  }
+  .graph line { stroke: var(--line-strong); }
+  .graph circle { fill: var(--faint); }
+  .graph .lit { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
   .hero .lead { margin-top: 1.5rem; }
   .note { margin-top: 0.9rem; font-size: 0.9rem; color: var(--faint); }
   /* The assessment being filled in, with the AI notes on the requirement laid over its corner. */
@@ -234,10 +292,11 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
   .narrow { max-width: 18ch; }
 
   .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 80px); }
-  .app { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 4px 28px 0; border-left: 1px solid var(--line-strong); }
+  .app { display: grid; gap: 0.9rem; grid-template-rows: auto auto 1fr auto; justify-items: start; padding: 4px 28px 0; border-left: 1px solid var(--line-strong); }
   .app:first-child { padding-left: 0; border-left: 0; }
   .app .muted { font-size: 0.975rem; }
-  .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--link); }
+  .app :global(.glyph) { margin-bottom: 0.4rem; color: var(--c); }
+  .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--c, var(--link)); }
   .tag { font-size: 0.75rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 0.1rem 0.55rem; }
 
   .ai { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -258,6 +317,11 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
   .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 48px 0 32px; }
   .cols h3 { font-size: 0.95rem; font-weight: 500; color: var(--faint); margin-bottom: 0.9rem; }
   .cols ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.975rem; }
+  .cols a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; }
+  .cols a:hover { color: var(--link); text-decoration-color: currentColor; }
+
+  .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; margin-top: clamp(40px, 5vw, 56px); }
 
   .map { margin: 0; }
   /* The fade hides where the neighbours are cut at the frame. */
@@ -277,7 +341,7 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
   .map figcaption i { flex: none; width: 14px; height: 14px; background: color-mix(in srgb, var(--brand) 62%, var(--bg)); border-radius: 2px; }
 
   .audiences { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 56px 0 0; padding: 0; list-style: none; }
-  .audiences li { display: grid; gap: 0.9rem; align-content: start; justify-items: start; padding: 0 32px; border-left: 1px solid var(--line-strong); }
+  .audiences li { display: grid; gap: 0.9rem; grid-template-rows: auto 1fr auto; justify-items: start; padding: 0 32px; border-left: 1px solid var(--line-strong); }
   .audiences li:first-child { padding-left: 0; border-left: 0; }
 
 
@@ -289,12 +353,13 @@ const rows = [connectors.slice(0, 18), connectors.slice(18)];
     .audiences { gap: 40px; }
     .audiences li { padding: 0; border-left: 0; }
     .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
     .facts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
     .apps { grid-template-columns: minmax(0, 1fr); }
     .app { padding-left: 0; border-left: 0; }
     .proof { padding-top: 56px; }
-    .cols { grid-template-columns: minmax(0, 1fr); }
+    .cols, .posts { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

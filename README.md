@@ -17,6 +17,7 @@ src/
   i18n/index.ts         the languages that exist
   layouts/Base.astro    <head>, SEO and social tags, fonts, header, footer
   layouts/App.astro     the frame of an application page: its colour and the closing band
+  layouts/Legal.astro   the legal pages (privacy, cookie, subprocessors), markdown in pages/
   components/           Header, Footer, Logo, PostCard, Final (the closing band), and one component per page (Home)
   pages/                routes; a page is a few lines that render its component
   pages/blog/           the post list, the post page and the Atom feed (/blog/atom.xml)
@@ -61,12 +62,14 @@ is loaded for the wordmark only. Fonts are self-hosted by Astro's font API.
 
 ## Adding a language
 
-1. Copy `src/i18n/en.ts` to `it.ts`, translate it, and type it
-   `satisfies typeof en`.
-2. Add it to `ui` in `src/i18n/index.ts`.
-3. Add `src/pages/it/index.astro` rendering `<Home lang="it" />`.
+1. Add `src/i18n/xx.ts`: it spreads `en` and overrides the sections it
+   translates (see `it.ts`), typed `satisfies typeof en`. `nav.home.href`
+   is `/xx/`.
+2. Add it to `ui` in `src/i18n/index.ts` and to `locales` in `astro.config.mjs`.
 
-The footer lists only the languages in `ui`.
+`pages/[lang]/index.astro` builds `/xx/` for every language in `ui`, the footer
+lists them, and the home pages carry hreflang alternates. Only the home page and
+the layout are translated so far: the other pages exist in English only.
 
 ## Migrating from Zola
 
@@ -78,10 +81,9 @@ application page shows one screenshot per module, picked from the ones the old
 page cycled through. The
 Zola templates, config and `static/` are gone; anything still needed from them
 (author photos, screenshots) is in the history of `develop`. The old site's
-redirects for the renamed applications are in `astro.config.mjs`; hreflang and
-the browser-language redirect still have to be carried over.
+redirects for the renamed applications are in `astro.config.mjs`; the
+browser-language redirect still has to be carried over.
 
 ## Still to come
 
-- The other pages: solutions, frameworks, partners, roadmap, about, access, legal.
-- Links in the menus already point to the planned URLs; most do not exist yet.
+- The other languages beyond the home page: the it, es and fr texts of the old site are in `content/`.

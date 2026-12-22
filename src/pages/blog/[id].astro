@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Logo from '../../components/Logo.astro';
 import PostCard from '../../components/PostCard.astro';
+import PostArt from '../../components/PostArt.astro';
 import { ui } from '../../i18n';
 import { authors, byDate, formatDate, minutesToRead, type AuthorId } from '../../lib/blog';
 
@@ -46,23 +47,27 @@ const ld = {
     <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
   </Fragment>
 
+  <div class="progress" aria-hidden="true"></div>
   <article>
-    <header class="wrap top">
-      <a class="back" href="/blog/">← {t.blog.back}</a>
-      {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
-      <h1>{title}</h1>
-      <p class="lead">{description}</p>
-      <div class="byline">
-        {author ? <Image class="avatar" src={author.avatar} alt="" width={44} height={44} /> : <span class="avatar"><Logo size={26} /></span>}
-        <div>
-          <p class="name">{author?.name ?? t.blog.team}</p>
-          <p class="meta">
-            {author && <>{author.role} · </>}
-            <time datetime={date.toISOString()}>{formatDate(date, lang)}</time> · {t.blog.minutes(minutesToRead(post.body))}
-          </p>
+    <div class="head">
+      <PostArt id={post.id} class="bg" />
+      <header class="wrap top">
+        <a class="back" href="/blog/">← {t.blog.back}</a>
+        {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <div class="byline">
+          {author ? <Image class="avatar" src={author.avatar} alt="" width={44} height={44} /> : <span class="avatar"><Logo size={26} /></span>}
+          <div>
+            <p class="name">{author?.name ?? t.blog.team}</p>
+            <p class="meta">
+              {author && <>{author.role} · </>}
+              <time datetime={date.toISOString()}>{formatDate(date, lang)}</time> · {t.blog.minutes(minutesToRead(post.body))}
+            </p>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
 
     {cover && (
       <figure class="wrap cover">
@@ -115,6 +120,20 @@ const ld = {
 </Base>
 
 <style>
+  /* The post's picture (its card's, when it has no cover) fills the right of the header. */
+  .head { position: relative; isolation: isolate; overflow: clip; }
+  .head :global(.bg) { position: absolute; z-index: -1; top: 0; right: calc(50% - 720px); width: 560px; height: 100%; opacity: 0.7; mask-image: linear-gradient(to right, transparent, #000 55%); pointer-events: none; }
+  @media (max-width: 760px) { .head :global(.bg) { display: none; } }
+
+  /* How far through the post: a line under the top edge that fills as the page scrolls. */
+  .progress { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .progress { display: block; position: fixed; z-index: 30; inset: 0 0 auto; height: 2px; background: var(--brand); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
+    }
+  }
+  @keyframes read { from { transform: scaleX(0); } }
+
   .top { display: grid; gap: 1.25rem; justify-items: start; max-width: 920px; padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px); }
   .back { font-size: 0.925rem; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }

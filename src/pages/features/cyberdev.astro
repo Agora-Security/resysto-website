@@ -10,10 +10,20 @@ const d = t.app.cyberdev;
 const { app } = await loadApp('cyberdev');
 const { name, title, tag, lead, modules } = app.data;
 const sources = ['github', 'sonarqube', 'snyk', 'defectdojo'].map(connector);
+// The hero's background: git branches under the card, each leaving the main line and ending in its head commit.
+const commits = Array.from({ length: 16 }, (_, i) => i * 40 + 20);
+const branches = [[100, 260], [380, 540]];
+const onBranch = branches.flatMap(([a, b]) => Array.from({ length: (b - a - 40) / 40 }, (_, i) => a + 40 + i * 40));
 ---
 
 <App app={app}>
   <section class="hero">
+    <svg class="bg commits" viewBox="0 0 660 96" aria-hidden="true" style={`--c: ${app.data.tint}`}>
+      <line x1="0" y1="70" x2="660" y2="70" />
+      {branches.map(([a, b]) => <path d={`M${a} 70 V40 Q${a} 24 ${a + 16} 24 H${b}`} />)}
+      {[...commits, ...onBranch].map((x, i) => <circle cx={x} cy={i < commits.length ? 70 : 24} r="5" />)}
+      {branches.map(([, b]) => <circle class="head" cx={b} cy="24" r="6" />)}
+    </svg>
     <div class="wrap split">
       <div>
         <p class="kicker">{name}{tag && <span class="pill">{tag}</span>}</p>
@@ -51,14 +61,6 @@ const sources = ['github', 'sonarqube', 'snyk', 'defectdojo'].map(connector);
           {m.image && <figure class="shot"><Image src={m.image} alt={m.alt} widths={[800, 1200]} sizes="(min-width: 1240px) 680px, 100vw" /></figure>}
         </article>
       ))}
-
-      <aside class="next">
-        <div>
-          <h2>{d.next.title}</h2>
-          <p class="muted">{d.next.text}</p>
-        </div>
-        <a class="btn ghost" href={d.next.href}>{d.next.link}</a>
-      </aside>
     </div>
   </section>
 </App>
@@ -81,7 +83,7 @@ const sources = ['github', 'sonarqube', 'snyk', 'defectdojo'].map(connector);
   .sarif code { color: var(--c); }
   .steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: step; }
   .steps li { position: relative; padding: 0 0 1.1rem 2.1rem; font: 400 0.875rem/1.5 var(--font-mono); color: var(--ink); counter-increment: step; }
-  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border: 1px solid var(--c); border-radius: 4px; font-size: 0.7rem; color: var(--c); }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 4px; background: color-mix(in srgb, var(--c) 16%, transparent); font-size: 0.7rem; color: var(--c); }
   .steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(0.675rem - 0.5px); top: 1.5rem; bottom: 0.2rem; border-left: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); }
   .steps li:last-child { padding-bottom: 0; color: var(--c); }
 
@@ -95,12 +97,11 @@ const sources = ['github', 'sonarqube', 'snyk', 'defectdojo'].map(connector);
   .row .shot { margin: 0; }
   .row .shot img { width: 100%; max-height: 480px; object-fit: cover; object-position: top left; }
 
-  .next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; margin-top: clamp(72px, 9vw, 120px); padding: clamp(24px, 3vw, 36px); border: 1px dashed color-mix(in srgb, var(--c) 55%, var(--line)); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 6%, transparent); }
-  .next div { display: grid; gap: 0.6rem; max-width: 640px; }
-  .next h2 { font-size: clamp(1.5rem, 2.2vw, 1.85rem); }
-
   @media (max-width: 960px) {
     .split, .row { grid-template-columns: minmax(0, 1fr); }
     .row.flip .row-text { order: 0; }
   }
+  .commits { bottom: 28px; left: calc(50% + 40px); width: 660px; height: 96px; fill: none; stroke: var(--line-strong); stroke-width: 1.5; mask-image: linear-gradient(to right, transparent, #000 15% 85%, transparent); }
+  .commits circle { fill: var(--bg); }
+  .commits .head { fill: var(--c); stroke: none; opacity: 0.75; }
 </style>

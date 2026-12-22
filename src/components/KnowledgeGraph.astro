@@ -1,0 +1,314 @@
+---
+// The knowledge graph on /features/platform-services/: an example organization laid out by a force
+// simulation at build time. Questions light up the relations they follow, one step at a time; hovering
+// a node lights its neighbours. The script only toggles classes: everything moves in CSS.
+import { ui } from '../i18n';
+
+interface Props { name: string; text: string }
+const { name, text } = Astro.props;
+const g = ui.en.app.platform.graph;
+
+type Type = keyof typeof g.types;
+type Id = keyof typeof g.nodes;
+const color: Record<Type, string> = {
+  supplier: '#f5b14c',
+  asset: '#00d3bb',
+  service: '#7aa5ff',
+  person: '#cbd5e1',
+  control: '#a78bfa',
+  requirement: '#f0abfc',
+  document: '#94a3b8',
+  incident: '#f87171',
+  vulnerability: '#fb923c',
+  gap: '#fde047',
+};
+
+const nodes: [Id, Type][] = [
+  ['cloudhost', 'supplier'], ['payrollsaas', 'supplier'], ['soc', 'supplier'],
+  ['web', 'asset'], ['db', 'asset'], ['vault', 'asset'], ['ad', 'asset'], ['mail', 'asset'], ['laptops', 'asset'],
+  ['shop', 'service'], ['payroll', 'service'], ['email', 'service'],
+  ['itm', 'person'], ['cfo', 'person'],
+  ['supplierc', 'control'], ['backupc', 'control'], ['mfa', 'control'],
+  ['r21d', 'requirement'], ['r21c', 'requirement'], ['a813', 'requirement'], ['a85', 'requirement'],
+  ['contract', 'document'], ['policy', 'document'],
+  ['phishing', 'incident'], ['cve', 'vulnerability'], ['gap', 'gap'],
+];
+const edges: [Id, Id][] = [
+  ['cloudhost', 'web'], ['cloudhost', 'db'], ['cloudhost', 'vault'], ['contract', 'cloudhost'],
+  ['supplierc', 'contract'], ['supplierc', 'r21d'], ['supplierc', 'payrollsaas'],
+  ['web', 'shop'], ['db', 'shop'], ['cve', 'web'], ['shop', 'itm'],
+  ['vault', 'backupc'], ['db', 'backupc'], ['backupc', 'r21c'], ['backupc', 'a813'], ['policy', 'backupc'],
+  ['gap', 'a813'], ['gap', 'backupc'], ['itm', 'backupc'],
+  ['payrollsaas', 'payroll'], ['payroll', 'cfo'],
+  ['ad', 'mail'], ['ad', 'itm'], ['laptops', 'ad'], ['mail', 'email'], ['email', 'itm'],
+  ['mfa', 'ad'], ['mfa', 'mail'], ['mfa', 'a85'], ['mfa', 'laptops'],
+  ['phishing', 'mail'], ['phishing', 'cfo'], ['soc', 'phishing'],
+];
+// What each question in g.queries walks through, step by step from where it starts.
+const walks: Id[][][] = [
+  [['cloudhost'], ['web', 'db', 'vault'], ['shop', 'backupc'], ['r21c']],
+  [['a813'], ['backupc', 'gap'], ['policy', 'vault', 'itm']],
+  [['phishing'], ['soc', 'mail', 'cfo'], ['email', 'ad', 'mfa'], ['a85']],
+];
+
+// Fruchterman–Reingold with a seeded start, so every build draws the same graph.
+// ponytail: O(n²) per iteration, fine for a few dozen nodes; a quadtree if the example ever grows.
+const W = 900, H = 600, PAD = 56;
+const at = new Map(nodes.map(([id], i) => [id, i]));
+let seed = 13; // picked among 120 seeds for the widest gaps between labels
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const p = nodes.map(() => ({ x: rnd() * W, y: rnd() * H }));
+const k = 1.2 * Math.sqrt((W * H) / nodes.length);
+for (let it = 0, t = W / 8; it < 500; it++, t *= 0.988) {
+  const d = p.map(() => ({ x: 0, y: 0 }));
+  for (let i = 0; i < p.length; i++)
+    for (let j = i + 1; j < p.length; j++) {
+      const dx = p[i].x - p[j].x, dy = p[i].y - p[j].y, dist = Math.hypot(dx, dy) || 0.01, f = (k * k) / dist / dist;
+      d[i].x += dx * f; d[i].y += dy * f; d[j].x -= dx * f; d[j].y -= dy * f;
+    }
+  for (const [a, b] of edges) {
+    const i = at.get(a)!, j = at.get(b)!;
+    const dx = p[i].x - p[j].x, dy = p[i].y - p[j].y, f = Math.hypot(dx, dy) / k;
+    d[i].x -= dx * f; d[i].y -= dy * f; d[j].x += dx * f; d[j].y += dy * f;
+  }
+  p.forEach((q, i) => {
+    d[i].x -= (q.x - W / 2) * 0.08;
+    d[i].y -= (q.y - H / 2) * 0.12;
+    const len = Math.hypot(d[i].x, d[i].y) || 0.01;
+    q.x += (d[i].x / len) * Math.min(len, t);
+    q.y += (d[i].y / len) * Math.min(len, t);
+  });
+}
+const span = (v: number[]) => [Math.min(...v), Math.max(...v)];
+const [x0, x1] = span(p.map((q) => q.x)), [y0, y1] = span(p.map((q) => q.y));
+const pos = p.map((q) => ({
+  x: PAD + ((q.x - x0) / (x1 - x0)) * (W - 2 * PAD),
+  y: PAD * 0.6 + ((q.y - y0) / (y1 - y0)) * (H - 1.6 * PAD),
+}));
+
+const degree = nodes.map(([id]) => edges.filter((e) => e.includes(id)).length);
+const radius = (i: number) => Math.min(5 + degree[i] * 1.3, 12);
+// A slight bend on every edge, always to the same side, so the drawing reads as one hand.
+const curve = ([a, b]: [Id, Id]) => {
+  const A = pos[at.get(a)!], B = pos[at.get(b)!];
+  const mx = (A.x + B.x) / 2 - (B.y - A.y) * 0.12, my = (A.y + B.y) / 2 + (B.x - A.x) * 0.12;
+  return `M${A.x.toFixed(1)} ${A.y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`;
+};
+
+// For the script: each walk's nodes by step, its edges with the step they light at, and every node's neighbours.
+const data = {
+  walks: walks.map((steps) => {
+    const step = new Map(steps.flatMap((ids, s) => ids.map((id) => [id, s] as const)));
+    return {
+      steps,
+      edges: edges.flatMap(([a, b], e) => {
+        const sa = step.get(a), sb = step.get(b);
+        return sa !== undefined && sb !== undefined && Math.abs(sa - sb) === 1 ? [[e, Math.max(sa, sb)]] : [];
+      }),
+    };
+  }),
+  near: Object.fromEntries(nodes.map(([id]) => [id, edges.filter((e) => e.includes(id)).flat().filter((x) => x !== id)])),
+};
+// Light runs along a few edges all the time, so the graph is never still.
+const runners = [0, 3, 8, 12, 17, 21, 26, 31];
+---
+
+<div class="kg" data-kg={JSON.stringify(data)}>
+  <header class="kg-head">
+    <p class="label">Artificial intelligence</p>
+    <h2>{name}</h2>
+    <p class="lead">{text}</p>
+  </header>
+
+  <div class="stage">
+    <div class="ask">
+      <div class="card">
+        <p class="label">{g.ask}</p>
+        <p class="q"><span>{g.queries[0].q}</span></p>
+        <ol class="answers">
+          {g.queries.map((q, i) => q.a.map((x) => <li data-q={i}>{x}</li>))}
+        </ol>
+      </div>
+      <div class="queries">
+        {g.queries.map((q, i) => <button type="button" data-q={i} data-text={q.q}>{q.q}</button>)}
+      </div>
+      <p class="hint">{g.hint}</p>
+    </div>
+
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={g.label}>
+      <defs>
+        <radialGradient id="kg-glow">
+          <stop offset="0" stop-color="#7aa5ff" stop-opacity="0.18" />
+          <stop offset="1" stop-color="#7aa5ff" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx={W / 2} cy={H / 2} rx={W * 0.55} ry={H * 0.55} fill="url(#kg-glow)" />
+      <g class="edges">
+        {edges.map((e, i) => <path id={`kg-e${i}`} class="edge" data-e={i} d={curve(e)} />)}
+      </g>
+      <g class="traces">
+        {edges.map((e, i) => <path class="trace" data-e={i} d={curve(e)} pathLength="1" />)}
+      </g>
+      <g class="runners" aria-hidden="true">
+        {runners.map((e, i) => (
+          <circle r="2.2">
+            <animateMotion dur={`${3 + (i % 3)}s`} begin={`${-i * 0.7}s`} repeatCount="indefinite" keyPoints={i % 2 ? '1;0' : '0;1'} keyTimes="0;1" calcMode="linear">
+              <mpath href={`#kg-e${e}`} />
+            </animateMotion>
+          </circle>
+        ))}
+      </g>
+      <g class="nodes">
+        {nodes.map(([id, type], i) => (
+          <g class="node" data-id={id} style={`--c: ${color[type]}; --i: ${i}`} transform={`translate(${pos[i].x.toFixed(1)} ${pos[i].y.toFixed(1)})`}>
+            <circle class="dot" r={radius(i)} />
+            <text y={radius(i) + 15}>{g.nodes[id]}</text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  </div>
+
+  <ul class="legend">
+    {Object.entries(g.types).map(([type, label]) => <li style={`--c: ${color[type as Type]}`}>{label}</li>)}
+  </ul>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-kg]');
+  if (root) {
+    const { walks, near } = JSON.parse(root.dataset.kg!) as {
+      walks: { steps: string[][]; edges: [number, number][] }[];
+      near: Record<string, string[]>;
+    };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const q = root.querySelector('.q span')!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.queries button')];
+    const node = (id: string) => root.querySelector(`.node[data-id="${id}"]`)!;
+    const trace = (e: number) => root.querySelector(`.trace[data-e="${e}"]`)!;
+    let timers: number[] = [];
+    let auto = !still;
+    let current = 0;
+    const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, still ? 0 : ms));
+
+    function play(i: number) {
+      timers.forEach(clearTimeout);
+      timers = [];
+      current = i;
+      root!.querySelectorAll('.lit, .shown').forEach((el) => el.classList.remove('lit', 'shown'));
+      root!.classList.add('asking');
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      const text = buttons[i].dataset.text!;
+      const typing = still ? 0 : text.length * 28;
+      q.textContent = still ? text : '';
+      if (!still) [...text].forEach((_, n) => later(n * 28, () => (q.textContent = text.slice(0, n + 1))));
+      const { steps, edges } = walks[i];
+      steps.forEach((ids, s) =>
+        later(typing + 200 + s * 750, () => {
+          ids.forEach((id) => node(id).classList.add('lit'));
+          edges.filter(([, at]) => at === s).forEach(([e]) => trace(e).classList.add('lit'));
+        }),
+      );
+      const done = typing + 200 + steps.length * 750;
+      root!.querySelectorAll(`.answers li[data-q="${i}"]`).forEach((li, n) => later(done + n * 220, () => li.classList.add('shown')));
+      if (auto) later(done + 3200, () => play((i + 1) % walks.length));
+    }
+
+    buttons.forEach((b, i) => b.addEventListener('click', () => { auto = false; play(i); }));
+    root.querySelectorAll<SVGGElement>('.node').forEach((n) => {
+      const id = n.dataset.id!;
+      n.addEventListener('pointerenter', () => {
+        root.classList.add('focus');
+        [id, ...near[id]].forEach((x) => node(x).classList.add('near'));
+      });
+      n.addEventListener('pointerleave', () => {
+        root.classList.remove('focus');
+        root.querySelectorAll('.near').forEach((x) => x.classList.remove('near'));
+      });
+    });
+
+    root.classList.add('armed');
+    // Starts when the graph comes into view, so the first question is seen from its first word.
+    new IntersectionObserver((entries, io) => {
+      if (!entries[0].isIntersecting) return;
+      root.classList.add('on');
+      later(1400, () => play(current));
+      io.disconnect();
+    }, { threshold: 0.35 }).observe(root);
+  }
+</script>
+
+<style>
+  .kg-head { display: grid; gap: 1rem; max-width: 760px; }
+  .kg-head .label { color: var(--c, var(--link)); }
+
+  .stage { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(32px, 4vw, 48px); }
+
+  /* The question being asked, typed out, and what the walk found. */
+  .ask { display: grid; gap: 16px; align-content: center; }
+  .card { display: grid; gap: 0.9rem; padding: 20px 22px 22px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--bg-raised) 85%, transparent); backdrop-filter: blur(6px); min-height: 230px; align-content: start; }
+  .q { min-height: 3.2em; font-size: 1.2rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+  .q span::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--link); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+  .answers { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .answers li { display: none; align-items: center; gap: 0.6rem; font-size: 0.925rem; color: var(--ink); }
+  .answers li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--link); box-shadow: 0 0 8px var(--link); }
+  .answers li.shown { display: flex; animation: rise 0.35s ease-out both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .queries { display: grid; gap: 6px; }
+  .queries button { padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: none; color: var(--muted); font: 400 0.875rem/1.35 var(--font-sans); text-align: left; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+  .queries button:hover { border-color: var(--line-strong); color: var(--ink); }
+  .queries button[aria-pressed='true'] { border-color: color-mix(in srgb, var(--link) 60%, var(--line)); color: var(--ink); background: color-mix(in srgb, var(--link) 8%, transparent); }
+  .hint { font-size: 0.8rem; color: var(--faint); }
+
+  /* The graph. A trace is an edge drawn again on top, hidden until its step lights it. */
+  svg { width: 100%; height: auto; overflow: visible; }
+  .edge { fill: none; stroke: var(--line-strong); stroke-width: 1; transition: opacity 0.4s, stroke 0.3s; }
+  .trace { fill: none; stroke: #b9cdff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.7s ease-out, opacity 0.2s; filter: drop-shadow(0 0 4px #7aa5ff); }
+  .trace.lit { stroke-dashoffset: 0; opacity: 1; }
+  .runners circle { fill: #7aa5ff; opacity: 0.7; transition: opacity 0.4s; }
+  .node { cursor: default; transition: opacity 0.4s; }
+  .dot { fill: color-mix(in srgb, var(--c) 22%, var(--bg)); stroke: var(--c); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: fill 0.3s, filter 0.3s; }
+  .node text { fill: var(--muted); font: 500 12.5px/1 var(--font-sans); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; transition: fill 0.3s; }
+
+  .asking .node:not(.lit) { opacity: 0.28; }
+  .asking .edge { opacity: 0.35; }
+  .asking .runners circle { opacity: 0.15; }
+  .node.lit .dot { fill: var(--c); filter: drop-shadow(0 0 10px var(--c)); }
+  .node.lit text { fill: var(--ink); }
+  .node.lit .dot { animation: beat 0.6s ease-out; }
+  @keyframes beat { 40% { transform: scale(1.6); } }
+
+  /* Hovering wins over the question being played. */
+  .focus .node { opacity: 0.18; }
+  .focus .node.near { opacity: 1; }
+  .focus .node.near .dot { fill: var(--c); }
+  .focus .node.near text { fill: var(--ink); }
+  .focus .trace { opacity: 0.15; }
+
+  /* The graph assembles itself the first time it is seen. */
+  /* Hidden only once the script runs, so without it the graph is simply there. */
+  .armed:not(.on) .node, .armed:not(.on) .edge { opacity: 0; }
+  .on:not(.asking) .node .dot { animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; animation-delay: calc(var(--i) * 35ms); }
+  .on .node text { animation: fade 0.5s backwards; animation-delay: calc(300ms + var(--i) * 35ms); }
+  .on .edge { animation: fade 0.8s backwards 0.4s; }
+  @keyframes pop { from { transform: scale(0); } }
+  @keyframes fade { from { opacity: 0; } }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); }
+  .legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .legend li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); }
+
+  @media (max-width: 960px) {
+    .stage { grid-template-columns: minmax(0, 1fr); }
+    .stage svg { order: -1; }
+    .card { min-height: 0; }
+    .hint { display: none; }
+    .node text { font-size: 22px; stroke-width: 6px; }
+    .node:not(.lit) text { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .runners, .q span::after { display: none; }
+    .armed:not(.on) .node, .armed:not(.on) .edge { opacity: 1; }
+  }
+</style>

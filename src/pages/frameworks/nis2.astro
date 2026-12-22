@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Final from '../../components/Final.astro';
+import Evidence from '../../components/Evidence.astro';
+import Overlap from '../../components/Overlap.astro';
+import { ui } from '../../i18n';
+import { byCountry } from '../../lib/libraries';
+import compliance from '../../content/apps/cybergov/compliance.webp';
+
+const lang = 'en';
+const t = ui[lang];
+const p = t.frameworks.nis2;
+const regions = new Intl.DisplayNames([lang], { type: 'region' });
+// One tile per member state: its NIS 2 transposition (listed first), how many texts come with it,
+// and its own page when it has one.
+const states = [...byCountry]
+  .map(([cc, libs]) => ({ cc, name: regions.of(cc)!, law: libs[0].name, more: libs.length - 1, href: p.countries[cc] }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+
+// The hero's background: a ring with a dot for each member state with a national text.
+const ring = states.map((_, i) => (i / states.length) * 2 * Math.PI);
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg ring" viewBox="-300 -300 600 600" aria-hidden="true">
+      {ring.map((a) => <circle cx={(250 * Math.cos(a)).toFixed(1)} cy={(250 * Math.sin(a)).toFixed(1)} r="5" />)}
+    </svg>
+    <div class="wrap">
+      <p class="kicker">{p.kicker}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+
+      <ul class="states" aria-label={p.states}>
+        {states.map((s) => (
+          <li>
+            <span class="cc">{s.cc}</span>
+            <strong>{s.href ? <a class="arrow" href={s.href}>{s.name}</a> : s.name}</strong>
+            <span class="law">{s.law}</span>
+            {s.more > 0 && <span class="more">{p.more(s.more)}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="eu">
+        {p.eu.map((e) => <li><h2>{e.name}</h2><p class="muted">{e.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Evidence title={p.map.title} lead={p.map.lead} rows={p.map.rows} />
+
+  <!-- Italy has a page of its own: here only the way in. -->
+  <section class="section" id="italy">
+    <div class="wrap italy">
+      <div class="head">
+        <p class="kicker">IT</p>
+        <h2>{p.italy.title}</h2>
+        <p class="muted">{p.italy.text}</p>
+        <a class="arrow" href={p.italy.href}>{p.italy.link}</a>
+      </div>
+      <figure class="shot">
+        <Image src={compliance} alt={p.italy.alt} widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 640px" />
+      </figure>
+    </div>
+  </section>
+
+  <Overlap id="nis2" />
+  <Final lang={lang} />
+</Base>
+
+<style>
+  ul { margin: 0; padding: 0; list-style: none; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .hero h1 { max-width: 16ch; margin-top: 1.25rem; }
+  .hero .lead { margin-top: 1.5rem; }
+
+  /* The member states as a register: code, name, the transposing law. */
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: clamp(56px, 8vw, 88px); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .states li { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: 0.2rem 0.75rem; padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background-color 0.15s; }
+  .states li:hover { background: var(--bg-raised); }
+  .cc { grid-row: span 3; font: 500 0.8rem/1.7 var(--font-mono); color: var(--link); }
+  .states strong { font-weight: 500; }
+  .law { font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+  .more { font-size: 0.8rem; color: var(--faint); }
+
+  .eu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .eu li { display: grid; gap: 0.9rem; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+  .eu h2 { font-size: 1.35rem; letter-spacing: -0.01em; line-height: 1.25; }
+
+  .italy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .italy .head { display: grid; gap: 1.1rem; justify-items: start; }
+  .italy .kicker { font-family: var(--font-mono); }
+
+  @media (max-width: 900px) {
+    .eu, .italy { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .states li { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+    .cc { grid-row: auto; }
+  }
+  .ring { top: 24px; right: calc(50% - 700px); width: 600px; height: 600px; fill: var(--line-strong); }
+</style>
