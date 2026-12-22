@@ -1,0 +1,27 @@
+name: CyberDev
+title: "Développement sécurisé"
+tag: "En cours"
+order: 4
+tint: '#f2b94b'
+audience: "Développeurs"
+summary: "Développement sécurisé : dépôts de code avec leur SBOM, une seule file pour les constats d’analyse du code et des politiques de sécurité qui valent preuve de conformité."
+description: "CyberDev est l’application resysto dédiée à la sécurité du développement logiciel : dépôts de code avec leur SBOM, tri des constats d’analyse du code et politiques de sécurité qui valent preuve de conformité."
+lead: "Le développement sécurisé, gouverné plutôt qu’exécuté. CyberDev s’appuie sur les dépôts, les pipelines et les scanners qu’une équipe de développement utilise déjà, et offre à la fonction sécurité un seul endroit pour voir ce qui est développé, ce que trouvent les outils et si les règles convenues sont respectées. C’est la base des travaux sur le Cyber Resilience Act prévus dans la feuille de route."
+hero: ./hero.webp
+heroAlt: "Dépôts de code avec leur hébergement, leur service métier, leur exposition et leurs moteurs d’analyse"
+modules:
+- group: "Développement sécurisé"
+  name: "Dépôts de code"
+  text: "Le registre de ce que l’organisation développe : chaque dépôt, son hébergement, le service métier qu’il sert, son exposition à Internet, les moteurs qui l’analysent et son SBOM. Les dépôts arrivent de GitHub et des inventaires propres aux scanners."
+  image: ./code-repositories.webp
+  alt: "Le SBOM d’un dépôt : composants, versions, package URL et licences"
+- group: "Développement sécurisé"
+  name: "Constats sur le code"
+  text: "Une seule file pour ce que remontent l’analyse statique, la détection de secrets et l’analyse de l’infrastructure as code, importés depuis GitHub, SonarQube, Snyk, DefectDojo ou tout fichier SARIF. La décision prise sur chaque constat survit à l’analyse suivante."
+  image: ./code-findings.webp
+  alt: "Constats sur le code issus de l’analyse statique, de la détection de secrets et de l’analyse IaC"
+- group: "Développement sécurisé"
+  name: "Politiques de sécurité"
+  text: "Les règles auxquelles chaque dépôt doit se conformer, évaluées par organisation à partir de ce que CyberDev sait déjà. Chaque verdict est enregistré comme contrôle de posture : il vaut donc preuve pour les mesures de sécurité qu’il concerne."
+  image: ./security-policies.webp
+  alt: "Politiques de sécurité avec le verdict pour chaque dépôt"

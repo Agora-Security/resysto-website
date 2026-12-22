@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resysto.ai/sitemap-index.xml

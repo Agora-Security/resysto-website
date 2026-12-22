@@ -1,12 +1,14 @@
 ---
-// The legal pages (privacy, cookies, subprocessors): markdown in src/pages, set as text and nothing else.
+// The legal pages (privacy, cookies, subprocessors): markdown in src/content/legal, set as text and nothing else.
 import Base from './Base.astro';
+import { splitPath } from '../i18n';
 
-interface Props { frontmatter: { title: string; description: string } }
-const { title, description } = Astro.props.frontmatter;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const { lang } = splitPath(Astro.url.pathname);
 ---
 
-<Base title={`${title} · resysto`} description={description}>
+<Base lang={lang} title={`${title} · resysto`} description={description}>
   <article class="wrap legal">
     <h1>{title}</h1>
     <div class="prose"><slot /></div>

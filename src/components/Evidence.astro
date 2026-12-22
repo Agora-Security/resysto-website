@@ -1,18 +1,18 @@
 ---
 // A framework's articles or clauses, each with the modules its evidence comes from. A module is
 // written `app:Module` and links to it on its application page, in the application's colour.
-import { getCollection } from 'astro:content';
-import { ui } from '../i18n';
-import { anchor } from '../lib/apps';
+import { ui, splitPath } from '../i18n';
+import { getApps, moduleLink } from '../lib/apps';
 
 type Row = { ref: string; name: string; where: string[] };
 interface Props { title: string; lead: string; rows: Row[] }
 const { title, lead, rows } = Astro.props;
-const [requirement, evidence] = ui.en.frameworks.columns;
-const apps = Object.fromEntries((await getCollection('apps')).map((a) => [a.id, a.data]));
+const { lang } = splitPath(Astro.url.pathname);
+const [requirement, evidence] = ui[lang].frameworks.columns;
+const apps = await getApps(lang);
 const module = (s: string) => {
   const [app, name] = s.split(':');
-  return { name, href: `/features/${app}/#${anchor(name)}`, tint: apps[app].tint, app: apps[app].name };
+  return moduleLink(apps, app, name, lang);
 };
 ---
 

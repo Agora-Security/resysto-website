@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Final from '../../../components/Final.astro';
+import Overlap from '../../../components/Overlap.astro';
+import { ui, langOf, langPaths } from '../../../i18n';
+import { connector, logo } from '../../../lib/connectors';
+import posture from '../../../assets/screens/posture-requirement.webp';
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const p = t.frameworks.cis;
+const ig = ['ig1', 'ig2', 'ig3'];
+
+// The hero's background: the three implementation groups, each one inside the next.
+const nest = p.groups.map((g, i) => ({ ...g, s: 110 + i * 95, c: ig[i] })).reverse();
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg nest" viewBox="0 0 302 302" aria-hidden="true">
+      {nest.map((g) => (
+        <g class={g.c}>
+          <rect x="1" y={301 - g.s} width={g.s} height={g.s} rx="8" />
+          <text x="14" y={301 - g.s + 22}>{g.code} · {g.total}</text>
+        </g>
+      ))}
+    </svg>
+    <div class="wrap">
+      <p class="kicker">{p.kicker}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+
+      <!-- One square per safeguard, coloured by the implementation group that adds it. -->
+      <figure class="chart">
+        <figcaption class="sr-only">{p.chart}</figcaption>
+        <ol>
+          {p.controls.map((c) => (
+            <li>
+              <code>{c.n}</code>
+              <span class="name">{c.name}</span>
+              <span class="cells">{c.ig.flatMap((k, i) => Array.from({ length: k }, () => <i class={ig[i]} />))}</span>
+              <span class="sr-only">{c.ig.map((k, i) => `${p.groups[i].code}: ${k}`).join(', ')}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+      <ul class="groups">
+        {p.groups.map((g, i) => (
+          <li class={ig[i]}>
+            <p><strong>{g.code}</strong> <span class="n">{g.total}</span></p>
+            <p class="muted">{g.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="head">
+        <h2>{p.tools.title}</h2>
+        <p class="lead">{p.tools.lead}</p>
+      </header>
+      <ul class="tools">
+        {p.tools.rows.map((r) => (
+          <li>
+            <code>{r.n}</code>
+            <span>{r.name}</span>
+            <span class="logos">
+              {r.logos.map(connector).map((c) => (
+                <span class="logo">
+                  <Image src={logo(c.id)} alt={c.label ? '' : c.name} height={60} style={`--h: ${Math.round((c.h ?? 24) * 0.8)}px`} />
+                  {c.label && <span>{c.label}</span>}
+                </span>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <figure class="shot">
+        <Image src={posture} alt={p.shotAlt} widths={[720, 1184]} sizes="(max-width: 1200px) 100vw, 1136px" />
+      </figure>
+    </div>
+  </section>
+
+  <Overlap id="cis" />
+  <Final lang={lang} />
+</Base>
+
+<style>
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .hero h1 { max-width: 16ch; margin-top: 1.25rem; }
+  .hero .lead { margin-top: 1.5rem; }
+  .ig1 { --c: var(--accent); }
+  .ig2 { --c: var(--brand); }
+  .ig3 { --c: #a78bfa; }
+
+  .chart { margin: clamp(56px, 8vw, 88px) 0 0; }
+  .chart ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .chart li { display: grid; grid-template-columns: 2rem 12rem 1fr; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .chart code { font-size: 0.8rem; color: var(--faint); }
+  .chart .name { font-size: 0.925rem; }
+  .cells { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cells i { width: 14px; height: 14px; border-radius: 3px; background: color-mix(in srgb, var(--c) 75%, transparent); }
+
+  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+  .groups li { display: grid; gap: 0.5rem; align-content: start; padding-top: 16px; border-top: 1px solid var(--line-strong); }
+  .groups strong { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--c); font-weight: 600; }
+  .groups strong::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--c) 75%, transparent); }
+  .n { font: 500 0.8rem/1.6 var(--font-mono); color: var(--faint); }
+  .groups .muted { font-size: 0.95rem; }
+
+  .head { display: grid; gap: 1.25rem; max-width: 760px; }
+  .tools { display: grid; margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); }
+  .tools li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tools code { font-size: 0.85rem; color: var(--link); }
+  .logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 28px; }
+  .logo { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+  .logos img { width: auto; height: var(--h); }
+  .shot { margin-top: clamp(48px, 6vw, 72px); }
+
+  @media (max-width: 960px) {
+    .chart ol { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .chart li { grid-template-columns: 1.75rem 1fr; }
+    .cells { grid-column: 2; }
+    .groups { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .tools li { grid-template-columns: 3rem minmax(0, 1fr); }
+    .logos { grid-column: 2; justify-content: flex-start; }
+  }
+  .nest { top: 32px; right: calc(50% - 568px); width: 302px; height: 302px; stroke: var(--line-strong); }
+  .nest rect { fill: color-mix(in srgb, var(--c) 5%, transparent); }
+  .nest text { fill: var(--faint); stroke: none; font: 500 12px var(--font-mono); letter-spacing: 0.08em; opacity: 0.8; }
+</style>

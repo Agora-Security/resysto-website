@@ -1,0 +1,48 @@
+name: "Services de la plateforme"
+title: "Ce sur quoi repose chaque application"
+order: 5
+tint: '#7aa5ff'
+summary: "34 connecteurs et collecteurs sur site, le moteur d’IA, API et MCP pour les agents IA, les bibliothèques réglementaires, le hub pour les prestataires de services et votre propre langue."
+description: "Les services qui animent chaque application resysto : 34 connecteurs et collecteurs sur site, un moteur d’IA qui cite ses preuves, un accès API et MCP pour les agents IA, plus de 80 bibliothèques réglementaires et un hub pour les prestataires de services."
+lead: "Les intégrations qui font entrer des données réelles, une IA qui propose et cite pendant qu’une personne décide, un accès ouvert aux scripts et aux agents IA, et les bibliothèques et le hub qui permettent à un prestataire de servir de nombreuses organisations de la même manière."
+hero: ./hero.webp
+heroAlt: "Connexions à DefectDojo, GitHub, Snyk, Palo Alto Networks et d’autres outils, avec leur dernier import"
+modules:
+- group: "Intégrations"
+  name: "Connecteurs"
+  text: "34 connecteurs vers les outils que les organisations utilisent déjà, de la protection des postes et des scanners de vulnérabilités à l’identité, à l’ITSM et au code, plus l’immuabilité des sauvegardes sur stockage objet S3. Chaque connexion appartient à une seule organisation, lit sa source page par page jusqu’au bout et affiche sa progression en direct. Les connexions s’exécutent selon un calendrier : les chiffres derrière les KPI de sécurité arrivent sans que personne ait à les exporter de chaque console."
+- group: "Intégrations"
+  name: "Collecteurs sur site"
+  text: "Une petite sonde installée dans le réseau du client pour les sources qui ne répondent que de l’intérieur, comme Active Directory ou un équipement interne. Elle exécute les mêmes connecteurs et envoie ce qu’elle lit par une connexion uniquement sortante : rien n’est ouvert vers le réseau du client et aucun VPN n’est nécessaire."
+- group: "Intégrations"
+  name: "Sources documentaires"
+  text: "Les documents sur SharePoint, OneDrive, Google Drive, Dropbox, S3 et WebDAV sont indexés et consultés là où ils se trouvent, sans être copiés dans resysto. Lorsqu’un document change à la source, les constats qui le citent sont signalés pour être réexaminés."
+- group: "Intelligence artificielle"
+  name: "Moteur d’IA"
+  text: "L’IA renseigne les évaluations, extrait des enregistrements des documents et des tableurs, propose des écarts et des remédiations sans les dupliquer et justifie chaque niveau de maturité, en citant à chaque fois le document et la page. Elle fonctionne sur des modèles ouverts, sur nos propres serveurs en Italie, et elle ne fait que proposer : une personne confirme ou corrige."
+  image: ./ai-engine.webp
+  alt: "Notes de l’IA sur une exigence : ce que disent les données de la plateforme et les documents"
+- group: "Intelligence artificielle"
+  name: "Graphe de connaissances"
+  text: "Tout ce que la plateforme suit, et pas seulement les documents, est relié dans un graphe qui reflète la façon dont l’organisation est réellement constituée. Les réponses tiennent compte des relations entre actifs, services, personnes, fournisseurs et mesures de sécurité, et pas seulement des mots."
+  image: ./knowledge-graph.webp
+  alt: "Un graphe des relations entre fournisseurs, services et actifs"
+- group: "Intelligence artificielle"
+  name: "Qualité de l’IA"
+  text: "La fréquence à laquelle les utilisateurs ont confirmé ou corrigé les propositions de l’IA au cours des douze derniers mois, pour les verdicts d’évaluation et pour les enregistrements extraits des documents. La proposition initiale de l’IA reste visible à côté de la décision humaine."
+  image: ./ai-quality.webp
+  alt: "La fréquence à laquelle les utilisateurs ont confirmé ou corrigé les verdicts de l’IA, mois par mois"
+- group: "Ouverture"
+  name: "API et MCP pour les agents IA"
+  text: "Chaque compte peut créer des jetons d’API qui permettent à des scripts et à des agents IA de travailler dans resysto avec ses propres droits. Les assistants compatibles MCP, comme Claude, Codex ou Cursor, se connectent avec un jeton et utilisent directement les fonctions de la plateforme, avec des résultats paginés, des limites d’utilisation et un journal de chaque appel. Registres et évaluations s’exportent aussi en CSV et en tableur, pour les tableaux de bord de KPI et les outils de BI déjà en place."
+- group: "Contenus"
+  name: "Bibliothèques réglementaires"
+  text: "Plus de 80 bibliothèques prêtes pour l’évaluation : NIS 2 pour les États membres qui l’ont transposée, ISO 27001, 22301 et 42001, NIST CSF 2.0, CIS Controls, IEC 62443, DORA, le RGPD, l’AI Act, le Cyber Resilience Act, le Data Act et des dispositifs nationaux comme l’ENS espagnol et les mesures minimales de l’AgID italienne. Chacune est rattachée à un catalogue commun d’exigences et de mesures de sécurité : une preuve recueillie une fois sert à tous les référentiels."
+  image: ./regulatory-libraries.webp
+  alt: "Une bibliothèque réglementaire : ses exigences rattachées au catalogue commun"
+- group: "Contenus"
+  name: "Hub pour les prestataires de services"
+  text: "La console des prestataires de services et des groupes : chaque client à part, des modèles de documents, des bibliothèques et des échelles de notation partagés, la marketplace de services et des comptes pouvant être limités à certaines organisations. Les données de chaque client restent séparées de celles de tous les autres."
+- group: "Contenus"
+  name: "Votre langue"
+  text: "Interface, manuel, e-mails et contenu des bibliothèques suivent la langue de chaque lecteur, et ajouter une langue n’est qu’une affaire de traduction. Les documents sont lus dans la langue où ils sont écrits, l’IA rédige une évaluation dans la langue de votre choix, et les dates, heures et montants suivent les conventions et le fuseau horaire du lecteur."

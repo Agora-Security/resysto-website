@@ -4,9 +4,10 @@
 import type { CollectionEntry } from 'astro:content';
 import Base from './Base.astro';
 import Final from '../components/Final.astro';
+import { splitPath } from '../i18n';
 
 interface Props { app: CollectionEntry<'apps'> }
-const lang = 'en';
+const { lang } = splitPath(Astro.url.pathname);
 const { name, title, description, tint } = Astro.props.app.data;
 ---
 

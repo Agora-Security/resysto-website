@@ -1,0 +1,135 @@
+name: CyberGov
+title: Governance su evidenze reali
+order: 1
+tint: '#00d3bb'
+audience: Ufficio sicurezza
+summary: 'Governance, rischio e compliance: asset e identità, documenti, postura di cybersicurezza rispetto a oltre
+  80 framework, gap e roadmap, gestione del rischio, continuità, terze parti e privacy.'
+description: 'CyberGov è l’applicazione di governance, rischio e compliance di resysto: asset, identità, documenti,
+  postura di cybersicurezza, gap e roadmap, gestione del rischio, terze parti e privacy, in un unico posto.'
+lead: 'Governance, rischio e compliance su dati reali. CyberGov tiene traccia di ciò che l’organizzazione possiede,
+  di chi può accedervi, dei documenti che la governano e dei framework a cui deve rispondere, poi misura la postura
+  requisito per requisito e trasforma ogni carenza in lavoro pianificato. Fino a ottobre 2026 si chiamava vCISO.'
+hero: ./hero.webp
+heroAlt: Assessment CIS Controls v8.1 di due organizzazioni, con completamento e maturità
+modules:
+- group: Governance
+  name: Persone e formazione
+  text: 'L’organigramma con persone, team e ruoli organizzativi come CISO e DPO, la matrice RACI e le competenze.
+    Il registro della formazione tiene traccia di corsi, completamenti e date di rinnovo, con le presenze importabili
+    da KnowBe4.'
+  image: ./people-and-training.webp
+  alt: Le persone con i loro team, le mansioni e i ruoli organizzativi
+- group: Governance
+  name: Documenti
+  text: 'Policy, procedure ed evidenze in un unico archivio, caricate oppure lette dove si trovano, su SharePoint,
+    OneDrive, Google Drive, Dropbox, S3 e WebDAV. L’AI legge ogni documento e propone le persone, gli asset, i fornitori
+    e i servizi che cita, ciascuno con la frase da cui proviene, da accettare, unire a una scheda esistente o scartare.
+    L’approvazione è legata alla revisione su cui è stata data, così un file modificato segnala che va approvato
+    di nuovo.'
+  image: ./documents.webp
+  alt: 'La cartella dell’SGSI: policy e procedure con il loro stato di approvazione'
+- group: Governance
+  name: Scadenzario
+  text: 'Tutte le scadenze dell’organizzazione su un’unica linea del tempo: revisioni periodiche, date obiettivo
+    delle remediation, rinnovi della formazione e scadenze dei registri, con in cima ciò che è in ritardo. Ogni
+    responsabile ha una pagina con i gap e le remediation assegnati a lui.'
+  image: ./compliance-calendar.webp
+  alt: Un mese dello scadenzario con revisioni, scadenze ed elementi in ritardo
+- group: Asset e identità
+  name: Asset
+  text: 'L’inventario di dati, endpoint, software, servizi di business e dei sistemi che li sostengono, alimentato
+    dai connettori e dai documenti invece che compilato a mano; ciò che un connettore trova attende che qualcuno
+    lo approvi. Ogni endpoint mostra lo stato di protezione e lo storico della manutenzione, ogni asset la sua criticità
+    e la fonte da cui proviene, e un grafo delle relazioni mostra cosa dipende da cosa.'
+  image: ./assets.webp
+  alt: L’inventario degli endpoint con sistema operativo, protezione e fonte
+- group: Asset e identità
+  name: Identità e accessi remoti
+  text: 'Account, percorsi di accesso remoto e ricertificazioni degli accessi, importati da Microsoft 365, Google
+    Workspace e Active Directory. Il rischio identità confronta l’autenticazione di cui ogni identità ha bisogno
+    con quella che ha davvero; ogni percorso di accesso remoto è ordinato per il rischio che comporta, senza punteggi
+    assegnati a mano.'
+  image: ./identities-and-remote-access.webp
+  alt: 'Rischio identità: l’autenticazione richiesta da ogni identità accanto a quella che ha'
+- group: Asset e identità
+  name: Strumenti di sicurezza
+  text: 'L’inventario degli strumenti di sicurezza in uso (SIEM, EDR, firewall e gli altri), collegati al software
+    che li implementa e ai connettori che ne leggono i dati.'
+  image: ./security-tools.webp
+  alt: Gli strumenti di sicurezza in uso, con categoria, vendor e versione
+- group: Postura e compliance
+  name: Postura di cybersicurezza
+  text: 'La postura misurata requisito per requisito rispetto ai framework applicabili: tra gli altri la NIS 2 in
+    ogni stato membro che l’ha recepita, ISO 27001, NIST CSF 2.0, CIS Controls, DORA, GDPR, AI Act e Cyber Resilience
+    Act. Con un clic l’AI compila l’intero assessment a partire dai documenti e dai dati di piattaforma, così l’analista
+    rivede invece di compilare: per ogni requisito scrive cosa mostrano i tool, cosa dicono i documenti, con la pagina
+    citata, e perché il livello non è uno sopra o uno sotto. Ogni risposta è marcata come AI, Umana o Derivata, e
+    una nuova analisi non sovrascrive mai la risposta di una persona: segnala quelle che le evidenze non sostengono
+    più. Un’unica scala di maturità, CMMI 0-5 se non ne scegliete un’altra, rende confrontabili le società di un
+    gruppo. Una risposta si riporta anche sui requisiti equivalenti degli altri framework, così un assessment NIS
+    2 aperto accanto a uno ISO 27001 parte con i requisiti corrispondenti già compilati. Potete anche confrontare
+    un assessment con uno esterno.'
+  image: ./cybersecurity-posture.webp
+  alt: Un requisito dell’assessment aperto accanto all’elenco, con l’analisi AI e la maturità
+- group: Postura e compliance
+  name: Gap e roadmap di remediation
+  text: 'I gap nascono dall’assessment: con un clic se ne apre uno per ogni requisito valutato sotto la soglia di
+    maturità. C’è un solo gap per ogni carenza, condiviso tra i framework, e resysto propone di unire quelli che
+    registrano due volte la stessa carenza. La gravità segue la valutazione e sale di un livello quando il requisito
+    riguarda un asset o un servizio di business critico, ad esempio uno classificato alto dalla business impact analysis.
+    Una remediation può chiudere gap di più framework; le remediation sono raggruppate in progetti per dominio di
+    sicurezza, ciascuno una board dal backlog al completamento, con responsabili che possono essere persone, un fornitore,
+    una società di consulenza o il fornitore di servizi. Un gap si chiude da solo quando è completata la sua ultima
+    remediation, e un grafo delle dipendenze mostra la catena di attività da cui dipende la fine del piano.'
+  image: ./gaps-and-remediation-roadmap.webp
+  alt: 'La roadmap di remediation: i progetti per tema con il loro avanzamento'
+- group: Postura e compliance
+  name: Compliance
+  text: 'Il banco di lavoro normativo per la NIS 2 come la applica l’ACN, alimentato dai registri invece che da un
+    foglio di calcolo a parte: i fornitori rilevanti tratti dal registro delle terze parti, con i criteri ICT e di
+    non fungibilità e i codici CPV pronti per la comunicazione annuale; i servizi di business ricondotti alle categorie
+    ACN, oppure importati da Excel; la rilevanza di sistemi e servizi; e gli export normativi. Banchi di lavoro per
+    altri regimi nazionali si possono richiedere e prioritizzare su domanda.'
+  image: ./compliance.webp
+  alt: I fornitori rilevanti NIS 2 con i loro criteri e il paese
+- group: Rischio e resilienza
+  name: Gestione del rischio
+  text: 'Un solo percorso dall’impatto al trattamento: tabelle di riferimento degli impatti, una business impact
+    analysis che ricava gli obiettivi di ripristino dalla curva d’impatto, il registro delle minacce e un registro
+    dei rischi cyber sempre aggiornato. Gli scenari di rischio sono circoscritti sull’inventario e collegati a vulnerabilità,
+    identità e accessi remoti, e ogni finding di vulnerabilità aperto può diventare uno scenario.'
+  image: ./risk-management.webp
+  alt: Scenari di rischio con rischio inerente, attuale e residuo e il loro trattamento
+- group: Rischio e resilienza
+  name: Continuità e assurance
+  text: 'Ciò che è stato davvero provato: ripristini da backup, failover, esercitazioni e simulazioni table-top, con
+    i tempi di ripristino misurati rispetto agli obiettivi. I programmi di assurance registrano chi ha verificato
+    le misure e che fine hanno fatto i rilievi, e il registro delle eccezioni conserva ogni deroga con le sue misure
+    compensative e la sua scadenza.'
+  image: ./continuity-and-assurance.webp
+  alt: Prove di ripristino ed esercitazioni con i tempi di ripristino misurati
+- group: Terze parti
+  name: Rischio terze parti
+  text: 'Un unico registro di fornitori e clienti, lo stesso che legge il banco di lavoro NIS 2. Ogni fornitura è
+    valutata su cinque criteri e il rischio complessivo è il peggiore tra questi, così una risposta negativa non
+    sparisce nella media. Un grafo segue la catena da un fornitore agli asset che fornisce, ai servizi che vi girano
+    sopra e ai clienti di quei servizi, così vedete cosa tocca davvero un fornitore e non solo il tipo di fornitura.
+    Le campagne di verifica periodiche registrano ogni esito e il controllo successivo, e le clausole di sicurezza
+    che un contratto dovrebbe contenere seguono il rischio del fornitore, con quelle mancanti elencate per la prossima
+    negoziazione.'
+  image: ./third-party-risk.webp
+  alt: I fornitori con il loro rischio, i servizi e lo stato delle verifiche
+- group: Privacy
+  name: Privacy
+  text: 'Il registro dei trattamenti e la valutazione d’impatto sui diritti, condotta sui trattamenti segnalati da
+    uno screening: necessità, proporzionalità, motivazioni e soggetti consultati, registrati come li leggerebbe un’autorità
+    di controllo.'
+  image: ./privacy.webp
+  alt: Il registro dei trattamenti con ruolo ed esito dello screening
+- group: Terze parti
+  name: Marketplace
+  text: 'Il catalogo degli strumenti e dei servizi gestiti offerti dal vostro fornitore, con le richieste di preventivo
+    inviate direttamente dalla piattaforma.'
+  image: ./marketplace.webp
+  alt: Il catalogo degli strumenti e dei servizi offerti dal fornitore

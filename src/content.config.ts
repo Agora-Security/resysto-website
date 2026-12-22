@@ -3,9 +3,22 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { authors } from './lib/blog';
 
+// Every entry is a folder holding one file per language: index.<ext> in English, index.it.<ext>,
+// index.es.<ext>, index.fr.<ext> beside it, sharing the folder's images. An entry's id is
+// `<lang>/<folder>`: the helpers in src/lib look entries up by language and give back the folder name.
+const byLanguage = (base: string, ext: string) =>
+  glob({
+    base,
+    pattern: `*/index{,.it,.es,.fr}.${ext}`,
+    generateId: ({ entry }) => {
+      const [, folder, lang = 'en'] = entry.match(/^([^/]+)\/index(?:\.(\w\w))?\.\w+$/)!;
+      return `${lang}/${folder}`;
+    },
+  });
+
 // A post is a folder in src/content/blog: index.md and the images it uses.
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '*/index.md' }),
+  loader: byLanguage('./src/content/blog', 'md'),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -21,7 +34,7 @@ const blog = defineCollection({
 
 // An application page (/features/<folder>/): index.yaml and its screenshots, one per module at most.
 const apps = defineCollection({
-  loader: glob({ base: './src/content/apps', pattern: '*/index.yaml' }),
+  loader: byLanguage('./src/content/apps', 'yaml'),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -47,4 +60,10 @@ const apps = defineCollection({
     }),
 });
 
-export const collections = { blog, apps };
+// The legal pages (/privacy/, /cookie/, /subprocessors/): markdown set as text and nothing else.
+const legal = defineCollection({
+  loader: byLanguage('./src/content/legal', 'md'),
+  schema: z.object({ title: z.string(), description: z.string() }),
+});
+
+export const collections = { blog, apps, legal };

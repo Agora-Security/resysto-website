@@ -1,0 +1,87 @@
+name: CyberOps
+title: Del primer aviso a la autoridad
+order: 2
+tint: '#2f6dff'
+audience: Equipo de operaciones
+summary: 'Operaciones de seguridad: vulnerabilidades, avisos de seguridad, líneas base de configuración, comprobaciones
+  de postura, flujos de red y gestión de incidentes desde el primer aviso hasta la notificación de NIS 2.'
+description: 'CyberOps es la aplicación de operaciones de seguridad de resysto: vulnerabilidades, avisos de seguridad,
+  líneas base de configuración, comprobaciones de postura, flujos de red y el ciclo completo de gestión de incidentes,
+  incluidas las notificaciones de NIS 2.'
+lead: 'Las operaciones de seguridad del día a día, alimentadas por las herramientas que ya están en uso. CyberOps
+  reúne las debilidades, los avisos, las configuraciones y los flujos de red que traen los conectores, y lleva los
+  incidentes desde el primer aviso hasta la notificación a la autoridad y las lecciones aprendidas. Incluye la antigua
+  aplicación Incident Management.'
+hero: ./hero.webp
+heroAlt: 'El seguimiento de incidentes: incidentes por gravedad y estado, con su significatividad según NIS 2'
+modules:
+- group: Operaciones de seguridad
+  name: Vulnerabilidades
+  text: 'Un único registro para cada debilidad conocida: hallazgos obtenidos por los escáneres y las herramientas de
+    endpoint, hallazgos de pruebas de seguridad y hallazgos introducidos a mano, con la misma CVE notificada por dos
+    fuentes mantenida en una sola fila. Cada hallazgo lleva un nivel de impacto en el negocio junto a su gravedad
+    y un estado (abierto, ignorado, riesgo aceptado o corregido), de modo que la lista registra decisiones y no la
+    salida en bruto de un escáner. Los objetivos se eligen del inventario, y un hallazgo abierto puede convertirse
+    en un escenario de riesgo en CyberGov en un solo paso.'
+  image: ./vulnerabilities.webp
+  alt: Hallazgos de vulnerabilidades con gravedad, objetivo y fuente
+- group: Operaciones de seguridad
+  name: Avisos de seguridad
+  text: 'Los canales de CSIRT, CERT y fabricantes que sigue, con cada aviso cotejado con el inventario de software
+    y el registro de vulnerabilidades. Se conserva la decisión motivada sobre cada aviso, que es la evidencia de que
+    los canales se vigilan.'
+  image: ./security-advisories.webp
+  alt: Un aviso de un CSIRT cotejado con las entradas de PostgreSQL del inventario de software
+- group: Operaciones de seguridad
+  name: Líneas base de configuración
+  text: 'La referencia de bastionado que debe cumplir cada tipo de sistema, un CIS Benchmark o una propia, y los endpoints
+    que se desvían de ella o que nunca se han evaluado. Una línea base también puede medirse por los parches de seguridad
+    que faltan, con un umbral en días.'
+  image: ./configuration-baselines.webp
+  alt: Líneas base de configuración con el benchmark, el umbral y los endpoints a los que se aplican
+- group: Operaciones de seguridad
+  name: Comprobaciones de postura
+  text: 'El último veredicto de cada comprobación que sus herramientas de seguridad realizan sobre sí mismas (Microsoft
+    Secure Score, Defender for Cloud, los CIS Benchmarks de Wazuh, las comprobaciones de Active Directory desde un
+    colector), vinculado a los controles a los que afecta. Una comprobación que falla es un hallazgo y una que se
+    supera es una evidencia, de modo que la postura muestra si un control funciona en la práctica, y no solo si una
+    política lo exige.'
+  image: ./posture-checks.webp
+  alt: Veredictos de comprobaciones de postura de Active Directory y Wazuh, con estado y gravedad
+- group: Operaciones de seguridad
+  name: Flujos de red
+  text: 'El inventario de qué sistema se comunica con cuál, por qué protocolo y puerto, con aprobación, una matriz de
+    flujos y un grafo. Los flujos se pueden importar desde Wazuh.'
+  image: ./network-flows.webp
+  alt: Flujos de red entre sistemas, con protocolo, puerto y aprobación
+- group: Operaciones de seguridad
+  name: Alertas
+  text: 'Las alertas de seguridad que generan las fuentes conectadas, como inicios de sesión sospechosos, contraseñas
+    filtradas, phishing y dispositivos comprometidos, a la espera de que alguien decida qué son.'
+- group: Gestión de incidentes
+  name: Seguimiento de incidentes
+  text: 'Incidentes abiertos, clasificados y seguidos hasta su cierre, con cronología, activos afectados y evidencias
+    forenses. La prueba de significatividad de NIS 2 llega precumplimentada con una decisión motivada y los plazos
+    que se derivan, supuesto por supuesto para cada régimen (de IS-1 a IS-4 para NIS 2 en Italia), y el incidente
+    se clasifica según las taxonomías que usan las autoridades, entre ellas las de la ACN y ENISA. Una breve actualización
+    para el consejo aparece en CyberBoard.'
+  image: ./incident-tracker.webp
+  alt: 'La vista general de un incidente: participantes, objetivos, impactos y la cronología de notificaciones'
+- group: Gestión de incidentes
+  name: Playbooks
+  text: 'Procedimientos operativos estándar redactados una vez y reutilizados en cada incidente del mismo tipo, para
+    que todos se gestionen con los mismos pasos.'
+  image: ./playbooks.webp
+  alt: Playbooks para dispositivos perdidos, ransomware y phishing
+- group: Gestión de incidentes
+  name: Notificaciones a las autoridades
+  text: 'El estado de cada notificación obligatoria en todos los incidentes, con las autoridades de los países en los
+    que operan sus organizaciones ya propuestas en cada incidente.'
+  image: ./notifications-to-the-authorities.webp
+  alt: Notificaciones regulatorias de todos los incidentes con autoridad, plazo y estado
+- group: Gestión de incidentes
+  name: Ejercicios y lecciones aprendidas
+  text: 'Ejercicios de mesa que ensayan la gestión de incidentes sobre un escenario, con sesión de análisis e informe,
+    y las lecciones de los incidentes reales y de los ejercicios seguidas en un único lugar hasta que se aplican.'
+  image: ./exercises-and-lessons-learned.webp
+  alt: Un ejercicio de mesa sobre un escenario de ransomware, con participantes e inyecciones

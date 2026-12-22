@@ -2,7 +2,7 @@
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { ui, type Lang } from '../i18n';
+import { ui, languages, localize, splitPath, defaultLang, type Lang } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -19,11 +19,9 @@ const t = ui[lang];
 const pageTitle = title ?? t.meta.title;
 const pageDescription = description ?? t.meta.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Only the home page exists in every language, so only it lists its translations.
-const homes = Object.values(ui).map((u) => u.nav.home.href);
-const alternates = homes.includes(Astro.url.pathname)
-  ? [...Object.entries(ui).map(([code, u]) => [code, u.nav.home.href]), ['x-default', '/']]
-  : [];
+// Every page exists in every language: each lists its translations, English as the default.
+const { path } = splitPath(Astro.url.pathname);
+const alternates = [...languages.map(({ code }) => [code, localize(path, code)]), ['x-default', path]];
 ---
 
 <!doctype html>
@@ -35,20 +33,36 @@ const alternates = homes.includes(Astro.url.pathname)
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     {alternates.map(([code, href]) => <link rel="alternate" hreflang={code} href={new URL(href, Astro.site)} />)}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="resysto" />
+    <meta property="og:locale" content={t.meta.locale} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="alternate" type="application/atom+xml" title="resysto blog" href="/blog/atom.xml" />
+    <link rel="alternate" type="application/atom+xml" title={t.blog.feedTitle} href={localize('/blog/atom.xml', lang)} />
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" />
     <Font cssVariable="--font-brand" preload />
     <slot name="head" />
+    {lang === defaultLang && (
+      // A first visit to an English page from a browser set to another language of the site goes to
+      // that version of the page. Choosing a language in the menu (or the footer) is remembered and
+      // turns this off; search engines read the hreflang alternates instead.
+      <script is:inline define:vars={{ others: languages.map((l) => l.code).filter((c) => c !== defaultLang), path }}>
+        try {
+          const chosen = localStorage.getItem('lang');
+          const wanted = (navigator.language || '').slice(0, 2).toLowerCase();
+          if (!chosen && others.includes(wanted)) location.replace(`/${wanted}${path}${location.search}${location.hash}`);
+        } catch {}
+      </script>
+    )}
   </head>
   <body>
     <a class="sr-only" href="#main">{t.skip}</a>
@@ -57,5 +71,13 @@ const alternates = homes.includes(Astro.url.pathname)
       <slot />
     </main>
     <Footer t={t} />
+    <script>
+      // Remember a language chosen by hand, so the first-visit redirect never overrides it.
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[hreflang]')) {
+        a.addEventListener('click', () => {
+          try { localStorage.setItem('lang', a.hreflang); } catch {}
+        });
+      }
+    </script>
   </body>
 </html>

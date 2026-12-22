@@ -1,0 +1,86 @@
+name: CyberOps
+title: Dalla prima segnalazione all’autorità
+order: 2
+tint: '#2f6dff'
+audience: Team operativo
+summary: 'Operazioni di sicurezza: vulnerabilità, bollettini, baseline di configurazione, controlli di postura, flussi
+  di rete e gestione degli incidenti dalla prima segnalazione alla notifica NIS 2.'
+description: 'CyberOps è l’applicazione di resysto per le operazioni di sicurezza: vulnerabilità, bollettini, baseline
+  di configurazione, controlli di postura, flussi di rete e l’intero ciclo di gestione degli incidenti, notifiche
+  NIS 2 comprese.'
+lead: 'Le operazioni di sicurezza di ogni giorno, alimentate dai tool già in uso. CyberOps raccoglie le debolezze,
+  i bollettini, le configurazioni e i flussi di rete che portano i connettori, e accompagna gli incidenti dalla prima
+  segnalazione alla notifica all’autorità e alle lezioni apprese. Comprende quella che era l’applicazione Incident
+  Management.'
+hero: ./hero.webp
+heroAlt: 'Il registro degli incidenti: incidenti per gravità e stato, con la loro significatività NIS 2'
+modules:
+- group: Operazioni di sicurezza
+  name: Vulnerabilità
+  text: 'Un unico registro per ogni debolezza nota: i finding raccolti dagli scanner e dai tool sugli endpoint, quelli
+    dei test di sicurezza e quelli inseriti a mano, con la stessa CVE segnalata da due fonti tenuta in un’unica riga.
+    Ogni finding ha un livello di impatto sul business accanto alla gravità e uno stato tra aperto, ignorato, rischio
+    accettato e risolto, così l’elenco registra decisioni e non il semplice output degli scanner. I target si scelgono
+    dall’inventario, e un finding aperto diventa uno scenario di rischio in CyberGov in un solo passaggio.'
+  image: ./vulnerabilities.webp
+  alt: Finding di vulnerabilità con gravità, target e fonte
+- group: Operazioni di sicurezza
+  name: Bollettini di sicurezza
+  text: 'I feed di CSIRT, CERT e vendor che seguite, con ogni bollettino confrontato con l’inventario software e
+    con il registro delle vulnerabilità. La decisione motivata su ogni bollettino viene conservata, ed è l’evidenza
+    che i canali sono monitorati.'
+  image: ./security-advisories.webp
+  alt: Un bollettino CSIRT confrontato con le voci PostgreSQL dell’inventario software
+- group: Operazioni di sicurezza
+  name: Baseline di configurazione
+  text: 'Il riferimento di hardening a cui è tenuto ogni tipo di sistema, un benchmark CIS o uno vostro, e gli endpoint
+    che se ne discostano o che non sono mai stati valutati. Una baseline si può misurare anche sulle patch di sicurezza
+    mancanti, con una soglia in giorni.'
+  image: ./configuration-baselines.webp
+  alt: Baseline di configurazione con il benchmark, la soglia e gli endpoint a cui si applicano
+- group: Operazioni di sicurezza
+  name: Controlli di postura
+  text: 'L’ultimo esito di ogni controllo che i vostri tool di sicurezza eseguono su sé stessi (Microsoft Secure Score,
+    Defender for Cloud, benchmark CIS di Wazuh, controlli di Active Directory da un collector), collegato ai controlli
+    su cui incide. Un controllo fallito è un finding, uno superato è un’evidenza, così la postura mostra se un controllo
+    funziona nella pratica e non solo se una policy lo prevede.'
+  image: ./posture-checks.webp
+  alt: Esiti dei controlli di postura da Active Directory e Wazuh, con stato e gravità
+- group: Operazioni di sicurezza
+  name: Flussi di rete
+  text: 'L’inventario di quale sistema comunica con quale, con che protocollo e su che porta, con approvazione, matrice
+    dei flussi e grafo. I flussi si possono importare da Wazuh.'
+  image: ./network-flows.webp
+  alt: Flussi di rete tra sistemi, con protocollo, porta e approvazione
+- group: Operazioni di sicurezza
+  name: Alert
+  text: 'Gli alert di sicurezza sollevati dalle fonti collegate, come accessi sospetti, password trapelate, phishing
+    e dispositivi compromessi, in attesa che qualcuno decida di cosa si tratta.'
+- group: Gestione degli incidenti
+  name: Registro degli incidenti
+  text: 'Incidenti aperti, classificati e seguiti fino alla chiusura, con cronologia, asset coinvolti ed evidenze
+    forensi. Il test di significatività NIS 2 arriva precompilato con una decisione motivata e le scadenze che ne
+    derivano, caso per caso per ogni regime (da IS-1 a IS-4 per la NIS 2 in Italia), e l’incidente è classificato
+    secondo le tassonomie usate dalle autorità, tra cui quelle di ACN ed ENISA. Un breve aggiornamento per il CdA
+    compare in CyberBoard.'
+  image: ./incident-tracker.webp
+  alt: 'La panoramica di un incidente: partecipanti, obiettivi, impatti e la cronologia delle notifiche'
+- group: Gestione degli incidenti
+  name: Playbook
+  text: 'Procedure operative standard scritte una volta e riusate su ogni incidente dello stesso tipo, così ogni incidente
+    viene gestito con gli stessi passi.'
+  image: ./playbooks.webp
+  alt: Playbook per dispositivi smarriti, ransomware e phishing
+- group: Gestione degli incidenti
+  name: Notifiche alle autorità
+  text: 'Lo stato di ogni notifica obbligatoria su tutti gli incidenti, con le autorità dei paesi in cui operano
+    le vostre organizzazioni già proposte su ciascun incidente.'
+  image: ./notifications-to-the-authorities.webp
+  alt: Notifiche obbligatorie su tutti gli incidenti, con autorità, scadenza e stato
+- group: Gestione degli incidenti
+  name: Esercitazioni e lezioni apprese
+  text: 'Esercitazioni table-top che provano la gestione degli incidenti su uno scenario, con debriefing e report,
+    e le lezioni apprese da incidenti reali ed esercitazioni seguite in un unico posto finché non vengono messe in
+    pratica.'
+  image: ./exercises-and-lessons-learned.webp
+  alt: Un’esercitazione table-top su uno scenario ransomware, con partecipanti e inject

@@ -1,0 +1,39 @@
+name: CyberDev
+title: Desarrollo seguro
+tag: En desarrollo
+order: 4
+tint: '#f2b94b'
+audience: Desarrolladores
+summary: 'Desarrollo seguro: repositorios de código con sus SBOM, una única cola para los hallazgos del análisis de
+  código y políticas de seguridad que cuentan como evidencia de cumplimiento.'
+description: 'CyberDev es la aplicación de resysto para la seguridad del desarrollo de software: repositorios de código
+  con sus SBOM, triaje de los hallazgos del análisis de código y políticas de seguridad que cuentan como evidencia
+  de cumplimiento.'
+lead: 'Desarrollo seguro, gobernado más que operado. CyberDev se sitúa por encima de los repositorios, los pipelines
+  y los escáneres que ya usa un equipo de desarrollo, y da a la función de seguridad un único lugar para ver qué
+  se construye, qué encuentran las herramientas y si se cumplen las reglas acordadas. Es la base del trabajo sobre
+  el Cyber Resilience Act previsto en la hoja de ruta.'
+hero: ./hero.webp
+heroAlt: Repositorios de código con su alojamiento, servicio de negocio, exposición y motores de análisis
+modules:
+- group: Desarrollo seguro
+  name: Repositorios de código
+  text: 'El registro de lo que construye la organización: cada repositorio, dónde está alojado, el servicio de negocio
+    al que sirve, si está expuesto a internet, qué motores lo analizan y su SBOM. Los repositorios llegan desde GitHub
+    y desde los inventarios de los propios escáneres.'
+  image: ./code-repositories.webp
+  alt: 'La SBOM de un repositorio: componentes, versiones, package URL y licencias'
+- group: Desarrollo seguro
+  name: Hallazgos de código
+  text: 'Una única cola con lo que detectan el análisis estático, la detección de secretos y el análisis de infraestructura
+    como código, importado desde GitHub, SonarQube, Snyk, DefectDojo o cualquier archivo SARIF. La decisión tomada
+    sobre cada hallazgo se mantiene en el siguiente análisis.'
+  image: ./code-findings.webp
+  alt: Hallazgos de código del análisis estático, la detección de secretos y el análisis de IaC
+- group: Desarrollo seguro
+  name: Políticas de seguridad
+  text: 'Las reglas que debe cumplir cada repositorio, evaluadas por organización a partir de lo que CyberDev ya sabe.
+    Cada veredicto se registra como una comprobación de postura, de modo que cuenta como evidencia para los controles
+    a los que afecta.'
+  image: ./security-policies.webp
+  alt: Políticas de seguridad con el veredicto de cada repositorio

@@ -2,6 +2,9 @@
 // number of requirements each one assesses (`assessable` nodes). Every one of those requirements
 // maps to the common catalogue (aio: library/requirements-core.yaml), so an answer is reused
 // across frameworks. National: `cc` is the member state, its NIS 2 transposition listed first.
+import type { Lang } from '../i18n';
+import { libraryNames } from './libraries.i18n';
+
 export type Library = { id: string; name: string; n: number; group: 'eu' | 'int' | 'national'; cc?: string };
 
 export const libraries: Library[] = [
@@ -115,5 +118,7 @@ export const overlap = {
 export type FrameworkId = keyof typeof overlap;
 
 export const library = (id: string) => libraries.find((l) => l.id === id)!;
+/** A library's name in a language (src/lib/libraries.i18n.ts), English when it has none. */
+export const libraryName = (l: Library, lang: Lang) => (lang === 'en' ? l.name : (libraryNames[lang][l.id] ?? l.name));
 /** National libraries by member state, in the order above. */
 export const byCountry = Map.groupBy(libraries.filter((l) => l.cc), (l) => l.cc!);

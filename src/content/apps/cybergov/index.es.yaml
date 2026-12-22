@@ -1,0 +1,135 @@
+name: CyberGov
+title: Gobierno sobre evidencias reales
+order: 1
+tint: '#00d3bb'
+audience: Oficina de seguridad
+summary: 'Gobierno, riesgo y cumplimiento: activos e identidades, documentos, postura de ciberseguridad frente a más
+  de 80 marcos, brechas y hoja de ruta, gestión de riesgos, continuidad, terceros y privacidad.'
+description: 'CyberGov es la aplicación de gobierno, riesgo y cumplimiento de resysto: activos, identidades, documentos,
+  postura de ciberseguridad, brechas y hoja de ruta, gestión de riesgos, terceros y privacidad, en un solo lugar.'
+lead: 'Gobierno, riesgo y cumplimiento sobre datos reales. CyberGov reúne lo que la organización posee, quién puede
+  acceder a ello, los documentos que la rigen y los marcos a los que debe responder; después mide la postura requisito
+  por requisito y convierte cada carencia en trabajo planificado. Hasta octubre de 2026 se llamaba vCISO.'
+hero: ./hero.webp
+heroAlt: Evaluaciones de CIS Controls v8.1 de dos organizaciones, con su grado de avance y su madurez
+modules:
+- group: Gobierno
+  name: Personas y formación
+  text: 'El organigrama con personas, equipos y roles organizativos como CISO y DPO, la matriz RACI y las competencias.
+    El registro de formación sigue cursos, finalizaciones y fechas de renovación, y la asistencia se puede importar
+    desde KnowBe4.'
+  image: ./people-and-training.webp
+  alt: Personas con sus equipos, puestos y roles organizativos
+- group: Gobierno
+  name: Documentos
+  text: 'Políticas, procedimientos y evidencias en un único archivo, subidos o leídos en origen desde SharePoint, OneDrive,
+    Google Drive, Dropbox, S3 y WebDAV. La IA lee cada documento y propone las personas, activos, proveedores y servicios
+    que menciona, cada uno con la frase de la que procede, para aceptarlos, unirlos a un registro existente o descartarlos.
+    La aprobación queda vinculada a la revisión sobre la que se dio, así que un archivo modificado indica que debe
+    aprobarse de nuevo.'
+  image: ./documents.webp
+  alt: 'La carpeta del SGSI: políticas y procedimientos con su estado de aprobación'
+- group: Gobierno
+  name: Calendario de cumplimiento
+  text: 'Todos los plazos de la organización en un único eje temporal: revisiones periódicas, fechas objetivo de remediación,
+    renovaciones de formación y vencimientos de registros, con lo que va con retraso en primer lugar. Cada responsable
+    tiene una página con las brechas y remediaciones que tiene asignadas.'
+  image: ./compliance-calendar.webp
+  alt: Un mes del calendario de cumplimiento con revisiones, plazos y elementos vencidos
+- group: Activos e identidades
+  name: Activos
+  text: 'El inventario de datos, endpoints, software, servicios de negocio y los sistemas que los sostienen, completado
+    por los conectores y los documentos en lugar de introducido a mano, y lo que encuentra un conector espera a que
+    alguien lo apruebe. Cada endpoint muestra su estado de protección y su historial de mantenimiento, cada activo
+    su criticidad y la fuente de la que procede, y un grafo de relaciones muestra qué depende de qué.'
+  image: ./assets.webp
+  alt: El inventario de endpoints con sistema operativo, protección y fuente
+- group: Activos e identidades
+  name: Identidades y acceso remoto
+  text: 'Cuentas, vías de acceso remoto y recertificaciones de accesos, importadas de Microsoft 365, Google Workspace
+    y Active Directory. El riesgo de identidad compara la autenticación que necesita cada identidad con la que tiene
+    realmente; cada vía de acceso remoto se clasifica según el riesgo que conlleva, sin puntuaciones manuales.'
+  image: ./identities-and-remote-access.webp
+  alt: 'Riesgo de identidad: la autenticación que necesita cada identidad junto a la que tiene'
+- group: Activos e identidades
+  name: Herramientas de seguridad
+  text: 'El inventario de las herramientas de seguridad en uso (SIEM, EDR, cortafuegos y demás), vinculadas al software
+    que las implementa y a los conectores que leen de ellas.'
+  image: ./security-tools.webp
+  alt: Las herramientas de seguridad en uso, con categoría, fabricante y versión
+- group: Postura y cumplimiento
+  name: Postura de ciberseguridad
+  text: 'La postura medida requisito por requisito frente a los marcos aplicables: NIS 2 en cada Estado miembro que
+    la ha transpuesto, ISO 27001, NIST CSF 2.0, CIS Controls, DORA, el RGPD, el Reglamento de IA y el Cyber Resilience
+    Act, entre otros. Con un clic, la IA cumplimenta toda la evaluación a partir de los documentos y los datos de
+    la plataforma, de modo que el analista revisa en lugar de rellenar: para cada requisito escribe lo que muestran
+    las herramientas, lo que dicen los documentos con la página citada y por qué el nivel no es uno más alto ni uno
+    más bajo. Cada respuesta se marca como IA, Humana o Derivada, y un nuevo análisis nunca sobrescribe la respuesta
+    de una persona: señala las que las evidencias ya no respaldan. Una única escala de madurez, CMMI 0-5 salvo que
+    elija otra, mantiene comparables las sociedades de un grupo. Una respuesta también se traslada a los requisitos
+    equivalentes de los demás marcos, así que una evaluación de NIS 2 abierta junto a una de ISO 27001 empieza con
+    los requisitos correspondientes ya respondidos. También puede comparar una evaluación con una externa.'
+  image: ./cybersecurity-posture.webp
+  alt: Un requisito de la evaluación abierto junto a la lista, con el análisis de la IA y la madurez
+- group: Postura y cumplimiento
+  name: Brechas y hoja de ruta de remediación
+  text: 'Las brechas salen de la evaluación: un clic abre una en cada requisito respondido por debajo del umbral de
+    madurez. Hay una brecha por carencia, compartida entre marcos, y resysto propone unir las que registran dos veces
+    la misma carencia. La gravedad sigue al veredicto y sube un nivel cuando el requisito afecta a un activo o servicio
+    de negocio crítico, como uno que el análisis de impacto en el negocio valoró como alto. Una misma remediación
+    puede cerrar brechas de varios marcos; las remediaciones se agrupan en proyectos por dominio de seguridad, cada
+    uno con un tablero que va de pendiente a terminado, y con responsables que pueden ser personas, un proveedor,
+    una consultora o el proveedor de servicios. Una brecha se cierra sola cuando se completa su última remediación,
+    y un grafo de dependencias muestra la cadena de trabajo que determina cuándo termina el plan.'
+  image: ./gaps-and-remediation-roadmap.webp
+  alt: 'La hoja de ruta de remediación: proyectos por tema con su avance'
+- group: Postura y cumplimiento
+  name: Cumplimiento
+  text: 'El espacio de trabajo normativo para NIS 2 tal como la aplica la ACN italiana, alimentado por los registros
+    y no por una hoja de cálculo aparte: los proveedores relevantes extraídos del registro de terceros, con los criterios
+    TIC y de no sustituibilidad y los códigos CPV listos para la comunicación anual; los servicios de negocio asignados
+    a las categorías de la ACN, o importados desde Excel; la significatividad de sistemas y servicios; y las exportaciones
+    normativas. Se pueden solicitar espacios de trabajo para otros regímenes nacionales, que se priorizan según la
+    demanda.'
+  image: ./compliance.webp
+  alt: Proveedores relevantes a efectos de NIS 2, con sus criterios y su país
+- group: Riesgo y resiliencia
+  name: Gestión de riesgos
+  text: 'Un único recorrido del impacto al tratamiento: tablas de referencia de impacto, un análisis de impacto en
+    el negocio que deriva los objetivos de recuperación de la curva de impacto, el registro de amenazas y un registro
+    continuo de riesgos cibernéticos. Los escenarios de riesgo se acotan sobre el inventario y se vinculan a vulnerabilidades,
+    identidades y accesos remotos, y cualquier hallazgo de vulnerabilidad abierto puede convertirse en un escenario.'
+  image: ./risk-management.webp
+  alt: Escenarios de riesgo con riesgo inherente, actual y residual, y su tratamiento
+- group: Riesgo y resiliencia
+  name: Continuidad y aseguramiento
+  text: 'Lo que se ha probado de verdad: restauraciones de copias de seguridad, conmutaciones por error, simulacros
+    y ejercicios de mesa, con los tiempos de recuperación medidos frente a los objetivos. Los programas de aseguramiento
+    registran quién verificó las medidas y qué ocurrió con los hallazgos, y el registro de excepciones conserva cada
+    excepción con sus medidas compensatorias y su caducidad.'
+  image: ./continuity-and-assurance.webp
+  alt: Pruebas de restauración y ejercicios con los tiempos de recuperación medidos
+- group: Terceros
+  name: Riesgo de terceros
+  text: 'Un único registro de proveedores y clientes, el mismo que lee el espacio de trabajo de NIS 2. Cada suministro
+    se valora con cinco criterios y el riesgo global es el peor de ellos, para que una mala respuesta no quede diluida
+    en una media. Un grafo sigue la cadena desde un proveedor hasta los activos que suministra, los servicios que
+    funcionan sobre ellos y los clientes de esos servicios, para ver a qué afecta realmente un proveedor y no solo
+    qué tipo de suministro es. Las campañas periódicas de verificación registran cada resultado y la siguiente comprobación,
+    y las cláusulas de seguridad que debería incluir un contrato dependen del riesgo del proveedor, con las que faltan
+    listadas para la próxima negociación.'
+  image: ./third-party-risk.webp
+  alt: Proveedores con su riesgo, sus servicios y su estado de verificación
+- group: Privacidad
+  name: Privacidad
+  text: 'El registro de actividades de tratamiento y la evaluación de impacto sobre los derechos que se realiza en
+    las actividades señaladas por un análisis previo: necesidad, proporcionalidad, justificaciones y partes consultadas,
+    registradas tal como las leería una autoridad de control.'
+  image: ./privacy.webp
+  alt: El registro de actividades de tratamiento con el rol y el resultado del análisis previo
+- group: Terceros
+  name: Marketplace
+  text: El catálogo de herramientas y servicios gestionados que ofrece su proveedor, con solicitudes de presupuesto
+    enviadas directamente desde la plataforma.
+  image: ./marketplace.webp
+  alt: El catálogo de herramientas y servicios que ofrece el proveedor

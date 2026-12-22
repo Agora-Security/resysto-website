@@ -1,11 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import { languages, type ui } from '../i18n';
+import { languages, localize, splitPath, type Dictionary } from '../i18n';
 
-interface Props { t: (typeof ui)['en'] }
+interface Props { t: Dictionary }
 const { t } = Astro.props;
 const { announcement: a, nav } = t;
-const current = languages.find((l) => l.href === nav.home.href)!;
+// The language menu leads to this same page in each language.
+const { lang, path } = splitPath(Astro.url.pathname);
+const current = languages.find((l) => l.code === lang)!;
+const links = languages.map((l) => ({ ...l, href: localize(path, l.code) }));
 ---
 
 <p class="announce">
@@ -50,8 +53,8 @@ const current = languages.find((l) => l.href === nav.home.href)!;
         <div class="panel">
           <div class="box">
             <ul>
-              {languages.map((l) => (
-                <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l === current ? 'true' : undefined}>{l.name}</a></li>
+              {links.map((l) => (
+                <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === current.code ? 'true' : undefined}>{l.name}</a></li>
               ))}
             </ul>
           </div>
@@ -77,8 +80,8 @@ const current = languages.find((l) => l.href === nav.home.href)!;
         <div>
           <p class="label">{t.footer.languages}</p>
           <ul class="langs">
-            {languages.map((l) => (
-              <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l === current ? 'true' : undefined}>{l.name}</a></li>
+            {links.map((l) => (
+              <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === current.code ? 'true' : undefined}>{l.name}</a></li>
             ))}
           </ul>
         </div>

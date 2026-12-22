@@ -1,0 +1,31 @@
+name: CyberBoard
+title: "Ce que le conseil doit savoir"
+order: 3
+tint: '#a78bfa'
+audience: "Le conseil"
+summary: "Pour la direction générale et le conseil : l’état de la sécurité en un coup d’œil, la formation des organes de direction, des points sur les incidents en cours et un rapport périodique prêt à remettre."
+description: "CyberBoard est l’application resysto pour la direction générale et le conseil : l’état de la sécurité en un coup d’œil, la formation des organes de direction, les incidents en cours et le rapport périodique."
+lead: "Pour celles et ceux qui répondent de la cybersécurité sans la piloter au quotidien. CyberBoard ne conserve aucune donnée propre : elle lit ce que l’équipe sécurité tient à jour dans CyberGov et CyberOps, et ce qu’un membre du conseil y fait est réinscrit là où l’équipe le voit déjà."
+hero: ./hero.webp
+heroAlt: "Le tableau de bord du conseil : écarts ouverts, incidents en cours et actions correctives en retard"
+modules:
+- group: "L’état de la sécurité"
+  name: "Tableau de bord"
+  text: "Écarts ouverts et incidents par gravité, actions correctives en retard, avancement de la feuille de route de remédiation et des plans de mise en conformité et part de ceux qu’ont approuvés les organes de direction, posture par référentiel, principaux risques au regard du seuil d’acceptation et échéances ouvertes. Sur une seule page et en termes simples, pour les organisations de votre choix, calculé sur les registres tels qu’ils sont plutôt que recopié dans les slides du trimestre dernier."
+  image: ./dashboard.webp
+  alt: "Principaux risques et échéances ouvertes sur le tableau de bord du conseil"
+- group: "L’état de la sécurité"
+  name: "Rapport périodique"
+  text: "Un PDF à remettre tel quel aux organes de direction : l’état de la sécurité, le résultat des évaluations d’efficacité et ce qui s’est passé sur la période. Chaque rapport généré est enregistré avec son auteur et la période couverte, comme preuve que le conseil a été informé."
+  image: ./periodic-report.webp
+  alt: "Rapports aux organes de direction avec période, auteur et langue"
+- group: "Responsabilité"
+  name: "Incidents en cours"
+  text: "Les incidents en cours tels que le conseil a besoin de les voir, avec le point rédigé à son intention par l’équipe en charge de l’incident. Un membre du conseil prend connaissance du point, et l’équipe le voit sur l’incident."
+  image: ./ongoing-incidents.webp
+  alt: "Les incidents en cours tels que les voit le conseil, avec les points à prendre en compte"
+- group: "Responsabilité"
+  name: "Formation du conseil"
+  text: "La formation que les organes de direction doivent suivre au titre de NIS 2 et de règles similaires : les membres du conseil suivent les cours et enregistrent leur réalisation, qui est versée au registre des formations comme preuve."
+  image: ./board-training.webp
+  alt: "Formation du conseil : les cours dus par les organes de direction et leur réalisation"

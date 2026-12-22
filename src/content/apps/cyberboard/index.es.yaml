@@ -1,0 +1,43 @@
+name: CyberBoard
+title: Lo que el consejo necesita saber
+order: 3
+tint: '#a78bfa'
+audience: El consejo
+summary: 'Para la alta dirección y el consejo: el estado de la seguridad de un vistazo, formación para los órganos
+  de dirección, actualizaciones sobre los incidentes en curso y un informe periódico listo para entregar.'
+description: 'CyberBoard es la aplicación de resysto para la alta dirección y el consejo: el estado de la seguridad
+  de un vistazo, la formación de los órganos de dirección, los incidentes en curso y el informe periódico.'
+lead: 'Para quienes responden de la ciberseguridad sin gestionarla en el día a día. CyberBoard no guarda datos propios:
+  lee lo que el equipo de seguridad mantiene en CyberGov y CyberOps, y lo que un consejero hace en él se escribe
+  donde el equipo ya lo ve.'
+hero: ./hero.webp
+heroAlt: 'El cuadro de mando del consejo: brechas abiertas, incidentes en curso y acciones correctivas vencidas'
+modules:
+- group: El estado de la seguridad
+  name: Cuadro de mando
+  text: 'Las brechas y los incidentes abiertos por gravedad, las acciones correctivas vencidas, el avance de la hoja
+    de ruta de remediación y de los planes de adecuación y cuántos de ellos han aprobado los órganos de dirección,
+    la postura por marco, los principales riesgos frente al umbral de aceptación y los plazos abiertos. En una sola
+    página y en lenguaje claro, para las organizaciones que elija, calculado sobre los registros tal como están y
+    no copiado en las diapositivas del trimestre pasado.'
+  image: ./dashboard.webp
+  alt: Principales riesgos y plazos abiertos en el cuadro de mando del consejo
+- group: El estado de la seguridad
+  name: Informe periódico
+  text: 'Un PDF para entregar tal cual a los órganos de dirección: el estado de la seguridad, el resultado de las evaluaciones
+    de eficacia y lo ocurrido en el periodo. Cada informe generado se registra con quién lo generó y para qué periodo,
+    como evidencia de que el consejo fue informado.'
+  image: ./periodic-report.webp
+  alt: Informes a los órganos de dirección con periodo, autor e idioma
+- group: Rendición de cuentas
+  name: Incidentes en curso
+  text: 'Los incidentes en curso tal como el consejo necesita verlos, con la actualización que el equipo de incidentes
+    ha redactado para él. Un consejero confirma la lectura de la actualización y el equipo lo ve en el incidente.'
+  image: ./ongoing-incidents.webp
+  alt: Los incidentes en curso tal como los ve el consejo, con las actualizaciones pendientes de confirmar
+- group: Rendición de cuentas
+  name: Formación del consejo
+  text: 'La formación que deben seguir los órganos de dirección según NIS 2 y normas similares: los consejeros realizan
+    los cursos y registran su finalización, que queda en el registro de formación como prueba.'
+  image: ./board-training.webp
+  alt: 'Formación del consejo: los cursos que deben realizar los órganos de dirección y su finalización'

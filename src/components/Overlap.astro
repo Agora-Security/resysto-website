@@ -1,12 +1,13 @@
 ---
 // How much of a framework another one already answers, as a pointer to /frameworks/#overlap where every framework sits side by side.
-import { ui } from '../i18n';
+import { ui, localize, splitPath } from '../i18n';
 import { overlap, type FrameworkId } from '../lib/libraries';
 
 // `from` picks the framework to name; by default, the one that answers the most.
 interface Props { id: FrameworkId; from?: string }
 const { id, from } = Astro.props;
-const f = ui.en.frameworks;
+const { lang } = splitPath(Astro.url.pathname);
+const f = ui[lang].frameworks;
 const { of, with: others } = overlap[id];
 const entries = Object.entries(others) as [string, number][];
 const [key, n] = entries.find(([k]) => k === from) ?? entries.reduce((a, b) => (b[1] > a[1] ? b : a));
@@ -19,7 +20,7 @@ const name = f.pages.find((p) => p.id === key)!.name;
       <h2>{f.overlap.cta.title(name)}</h2>
       <p class="lead">{f.overlap.cta.text(name, n, of)}</p>
     </div>
-    <a class="btn ghost" href="/frameworks/#overlap">{f.overlap.cta.link}</a>
+    <a class="btn ghost" href={localize('/frameworks/#overlap', lang)}>{f.overlap.cta.link}</a>
   </div>
 </section>
 

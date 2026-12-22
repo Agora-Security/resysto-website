@@ -1,0 +1,105 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Final from '../../../components/Final.astro';
+import Evidence from '../../../components/Evidence.astro';
+import Overlap from '../../../components/Overlap.astro';
+import { ui, langOf, langPaths } from '../../../i18n';
+import { noise } from '../../../lib/noise';
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const p = t.frameworks.gdpr;
+const r = p.record;
+
+// The hero's background: a page about people, some of it redacted. Every sixth line is blank.
+const page = Array.from({ length: 11 }, (_, i) => i).filter((i) => i % 6 !== 5).flatMap((i) => {
+  const [y, end] = [i * 26 + 6, i % 6 === 4 ? 130 + noise(i) * 120 : 330 + noise(i) * 70];
+  if (noise(i + 40) < 0.55) return [{ x: 0, y, w: end, black: false }];
+  const [at, w] = [30 + noise(i + 80) * (end - 140), 40 + noise(i + 120) * 50];
+  return [{ x: 0, y, w: at - 8, black: false }, { x: at, y, w, black: true }, { x: at + w + 8, y, w: end - at - w - 8, black: false }];
+});
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg redacted" viewBox="0 0 400 290" aria-hidden="true">
+      {page.map((s) => <rect class:list={{ black: s.black }} x={s.x.toFixed(1)} y={s.black ? s.y - 5 : s.y} width={s.w.toFixed(1)} height={s.black ? 16 : 6} rx={s.black ? 2 : 3} />)}
+    </svg>
+    <div class="wrap">
+      <p class="kicker">{p.kicker}</p>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="ctas"><a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a></div>
+
+      <figure class="record" aria-label={r.label}>
+        <div class="card">
+          <p class="label">{r.register}</p>
+          <h2>{r.name}</h2>
+          <dl>{r.fields.map((x) => <div><dt>{x.k}</dt><dd>{x.v}</dd></div>)}</dl>
+        </div>
+        <div>
+          <p class="label">{r.stepsLabel}</p>
+          <ol class="steps">{r.steps.map((s) => <li>{s}</li>)}</ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap scope">
+      <div class="head">
+        <h2>{p.scope.title}</h2>
+        <p class="lead">{p.scope.text}</p>
+      </div>
+      <dl>
+        {p.scope.items.map((i) => <div><dt>{i.value}</dt><dd>{i.label}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <Evidence title={p.map.title} lead={p.map.lead} rows={p.map.rows} />
+  <Overlap id="gdpr" />
+  <Final lang={lang} />
+</Base>
+
+<style>
+  ol { margin: 0; padding: 0; list-style: none; }
+  dl { margin: 0; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .hero h1 { max-width: 17ch; margin-top: 1.25rem; }
+  .hero .lead { margin-top: 1.5rem; }
+
+  .record { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin: clamp(56px, 8vw, 88px) 0 0; }
+  .card { padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .card h2 { margin-top: 0.5rem; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .card dl { margin-top: 1.25rem; }
+  .card dl div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+  .card dt { color: var(--faint); font-size: 0.9rem; }
+  .card dd { margin: 0; }
+
+  /* The activity waits in each step and goes active at the last. */
+  .steps { margin-top: 1.25rem; }
+  .steps li { position: relative; padding: 0 0 2rem 2rem; }
+  .steps li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 11px; height: 11px; border-radius: 50%; background: var(--muted); }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: calc(0.35em + 15px); bottom: 4px; border-left: 1px solid var(--line-strong); }
+  .steps li:last-child { padding-bottom: 0; font-weight: 600; }
+  .steps li:last-child::before { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+  .scope { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .head { display: grid; gap: 1.25rem; }
+  .scope dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .scope dl div { padding-left: 1.5rem; border-left: 1px solid var(--line-strong); }
+  .scope dt { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .scope dd { margin: 0.6rem 0 0; color: var(--muted); }
+
+  @media (max-width: 960px) {
+    .record, .scope { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .card dl div { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  }
+  .redacted { top: 40px; right: calc(50% - 640px); width: 400px; height: 290px; fill: var(--line); }
+  .redacted .black { fill: var(--line-strong); }
+</style>

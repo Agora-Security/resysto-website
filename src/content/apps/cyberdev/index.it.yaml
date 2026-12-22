@@ -1,0 +1,38 @@
+name: CyberDev
+title: Sviluppo sicuro
+tag: In sviluppo
+order: 4
+tint: '#f2b94b'
+audience: Sviluppatori
+summary: 'Sviluppo sicuro: repository di codice con i loro SBOM, un’unica coda per i finding delle scansioni del codice
+  e policy di sicurezza che valgono come evidenza di conformità.'
+description: 'CyberDev è l’applicazione di resysto per la sicurezza dello sviluppo software: repository di codice
+  con i loro SBOM, triage dei finding delle scansioni del codice e policy di sicurezza che valgono come evidenza di
+  conformità.'
+lead: 'Lo sviluppo sicuro, governato più che eseguito. CyberDev si appoggia sui repository, sulle pipeline e sugli
+  scanner che un team di sviluppo usa già, e dà alla funzione sicurezza un unico posto per vedere cosa viene costruito,
+  cosa trovano i tool e se le regole concordate sono rispettate. È la base del lavoro sul Cyber Resilience Act previsto
+  dalla roadmap.'
+hero: ./hero.webp
+heroAlt: Repository di codice con hosting, servizio di business, esposizione e motori di scansione
+modules:
+- group: Sviluppo sicuro
+  name: Repository di codice
+  text: 'Il registro di ciò che l’organizzazione sviluppa: ogni repository, dove è ospitato, il servizio di business
+    a cui serve, se è esposto su internet, quali motori lo scansionano e il suo SBOM. I repository arrivano da GitHub
+    e dagli inventari degli scanner stessi.'
+  image: ./code-repositories.webp
+  alt: 'Lo SBOM di un repository: componenti, versioni, package URL e licenze'
+- group: Sviluppo sicuro
+  name: Finding del codice
+  text: 'Un’unica coda di ciò che segnalano l’analisi statica, la ricerca di segreti e la scansione dell’infrastructure
+    as code, importato da GitHub, SonarQube, Snyk, DefectDojo o da qualsiasi file SARIF. La decisione presa su ogni
+    finding sopravvive alla scansione successiva.'
+  image: ./code-findings.webp
+  alt: Finding del codice da analisi statica, ricerca di segreti e scansione IaC
+- group: Sviluppo sicuro
+  name: Policy di sicurezza
+  text: 'Le regole a cui è tenuto ogni repository, valutate per organizzazione a partire da ciò che CyberDev già
+    sa. Ogni esito viene scritto come controllo di postura, così vale come evidenza per i controlli su cui incide.'
+  image: ./security-policies.webp
+  alt: Policy di sicurezza con l’esito per ogni repository

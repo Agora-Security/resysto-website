@@ -1,0 +1,78 @@
+name: Servizi di piattaforma
+title: Ciò su cui poggia ogni applicazione
+order: 5
+tint: '#7aa5ff'
+summary: '34 connettori e collector on-premise, il motore AI, API e MCP per gli agenti AI, librerie normative, l’hub
+  per i fornitori di servizi e la vostra lingua.'
+description: 'I servizi alla base di ogni applicazione resysto: 34 connettori e collector on-premise, un motore AI
+  che cita le sue evidenze, accesso API e MCP per gli agenti AI, oltre 80 librerie normative e un hub per i fornitori
+  di servizi.'
+lead: 'Le integrazioni che portano dentro dati reali, un’AI che propone e cita mentre una persona decide, un accesso
+  aperto per script e agenti AI, e le librerie e l’hub che permettono a un fornitore di servire molte organizzazioni
+  allo stesso modo.'
+hero: ./hero.webp
+heroAlt: Connessioni a DefectDojo, GitHub, Snyk, Palo Alto Networks e altri tool, con il loro ultimo import
+modules:
+- group: Integrazioni
+  name: Connettori
+  text: '34 connettori verso i tool che le organizzazioni usano già, dalla protezione degli endpoint e dagli scanner
+    di vulnerabilità alle identità, all’ITSM e al codice, più l’immutabilità dei backup su object storage S3. Ogni
+    connessione appartiene a una sola organizzazione, legge la sua fonte pagina per pagina fino in fondo e mostra
+    l’avanzamento in tempo reale. Le connessioni girano a calendario, così i dati dietro i KPI di sicurezza arrivano
+    senza che nessuno debba esportarli da ogni console.'
+- group: Integrazioni
+  name: Collector on-premise
+  text: 'Una piccola sonda installata nella rete del cliente per le fonti che rispondono solo lì, come Active Directory
+    o un’appliance interna. Esegue gli stessi connettori e invia ciò che legge su una connessione solo in uscita:
+    nulla viene aperto verso la rete del cliente e non serve alcuna VPN.'
+- group: Integrazioni
+  name: Fonti documentali
+  text: 'I documenti su SharePoint, OneDrive, Google Drive, Dropbox, S3 e WebDAV vengono indicizzati e consultati
+    dove si trovano, senza copiarli in resysto. Quando un documento cambia alla fonte, le valutazioni che lo citano vengono
+    segnalate per una nuova verifica.'
+- group: Intelligenza artificiale
+  name: Motore AI
+  text: 'L’AI compila gli assessment, estrae schede da documenti e fogli di calcolo, propone gap e remediation senza
+    duplicarli e motiva ogni livello di maturità, citando ogni volta documento e pagina. Gira su modelli aperti sui
+    nostri server in Italia, e si limita a proporre: una persona conferma o corregge.'
+  image: ./ai-engine.webp
+  alt: 'Note AI su un requisito: cosa dicono i dati di piattaforma e i documenti'
+- group: Intelligenza artificiale
+  name: Knowledge graph
+  text: 'Tutto ciò che la piattaforma traccia, non solo i documenti, è collegato in un grafo di com’è fatta davvero
+    l’organizzazione. Le risposte tengono conto delle relazioni tra asset, servizi, persone, fornitori e controlli,
+    non solo delle parole.'
+  image: ./knowledge-graph.webp
+  alt: Un grafo delle relazioni tra fornitori, servizi e asset
+- group: Intelligenza artificiale
+  name: Qualità dell’AI
+  text: 'Quante volte le persone hanno confermato o corretto le proposte dell’AI negli ultimi dodici mesi, per le
+    valutazioni degli assessment e per le schede estratte dai documenti. La proposta originale dell’AI resta accanto
+    alla decisione umana.'
+  image: ./ai-quality.webp
+  alt: Quante volte le persone hanno confermato o corretto le valutazioni dell’AI, mese per mese
+- group: Apertura
+  name: API e MCP per gli agenti AI
+  text: 'Ogni account può creare token API con cui script e agenti AI lavorano in resysto con i suoi stessi permessi.
+    Gli assistenti che supportano MCP, come Claude, Codex o Cursor, si collegano con un token e usano direttamente
+    le funzioni della piattaforma, con risultati paginati, limiti di utilizzo e un log di ogni chiamata. Registri
+    e assessment si esportano anche in CSV e fogli di calcolo, per le dashboard KPI e gli strumenti di BI già in
+    uso.'
+- group: Contenuti
+  name: Librerie normative
+  text: 'Oltre 80 librerie pronte per la valutazione: la NIS 2 degli stati membri che l’hanno recepita, ISO 27001,
+    22301 e 42001, NIST CSF 2.0, CIS Controls, IEC 62443, DORA, GDPR, AI Act, Cyber Resilience Act, Data Act e schemi
+    nazionali come l’ENS spagnolo e le misure minime AgID italiane. Ognuna è mappata su un catalogo comune di requisiti
+    e controlli, così un’evidenza raccolta una volta vale per ogni framework.'
+  image: ./regulatory-libraries.webp
+  alt: 'Una libreria normativa: i suoi requisiti mappati sul catalogo comune'
+- group: Contenuti
+  name: Hub per i fornitori di servizi
+  text: 'La console per fornitori di servizi e gruppi: ogni cliente separato dagli altri, modelli di documenti, librerie
+    e scale di valutazione condivisi, il marketplace dei servizi e account che si possono limitare ad alcune organizzazioni.
+    I dati di ogni cliente restano separati da quelli di tutti gli altri.'
+- group: Contenuti
+  name: La vostra lingua
+  text: 'Interfaccia, manuale, email e contenuti delle librerie seguono la lingua di chi legge, e aggiungere una lingua
+    è solo questione di traduzione. I documenti vengono letti nella lingua in cui sono scritti, l’AI redige un assessment
+    nella lingua che scegliete, e date, orari e importi seguono le convenzioni e il fuso orario di chi legge.'

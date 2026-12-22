@@ -1,0 +1,81 @@
+name: CyberGov
+title: "La gouvernance sur des preuves réelles"
+order: 1
+tint: '#00d3bb'
+audience: "Fonction sécurité"
+summary: "Gouvernance, risques et conformité : actifs et identités, documents, posture de cybersécurité au regard de plus de 80 référentiels, écarts et feuille de route, gestion des risques, continuité, tiers et protection des données."
+description: "CyberGov est l’application de gouvernance, de gestion des risques et de conformité de resysto : actifs, identités, documents, posture de cybersécurité, écarts et feuille de route, gestion des risques, tiers et protection des données, en un seul endroit."
+lead: "Gouvernance, risques et conformité sur des données réelles. CyberGov recense ce que l’organisation possède, qui peut y accéder, les documents qui l’encadrent et les référentiels auxquels elle doit répondre, puis mesure la posture exigence par exigence et transforme chaque manque en travail planifié. Elle s’appelait vCISO jusqu’en octobre 2026."
+hero: ./hero.webp
+heroAlt: "Évaluations CIS Controls v8.1 de deux organisations, avec leur avancement et leur maturité"
+modules:
+- group: "Gouvernance"
+  name: "Personnes et formation"
+  text: "L’organigramme avec les personnes, les équipes et les rôles organisationnels comme le RSSI et le DPO, la matrice RACI et les compétences. Le registre des formations suit les cours, les participations et les dates de renouvellement, avec des présences importables depuis KnowBe4."
+  image: ./people-and-training.webp
+  alt: "Les personnes avec leurs équipes, leurs fonctions et leurs rôles organisationnels"
+- group: "Gouvernance"
+  name: "Documents"
+  text: "Politiques, procédures et preuves dans une archive unique, téléversées ou lues sur place depuis SharePoint, OneDrive, Google Drive, Dropbox, S3 et WebDAV. L’IA lit chaque document et propose les personnes, actifs, fournisseurs et services qu’il mentionne, chacun avec la phrase dont il provient, à accepter, à fusionner avec un enregistrement existant ou à écarter. L’approbation est liée à la révision sur laquelle elle a été donnée : un fichier modifié indique qu’il doit être approuvé à nouveau."
+  image: ./documents.webp
+  alt: "Le dossier du SMSI : politiques et procédures avec leur état d’approbation"
+- group: "Gouvernance"
+  name: "Calendrier de conformité"
+  text: "Toutes les échéances de l’organisation sur un même axe temporel : revues périodiques, dates cibles de remédiation, renouvellements de formation et expirations de registres, avec les retards en tête. Chaque responsable dispose d’une page regroupant les écarts et les remédiations qui lui sont attribués."
+  image: ./compliance-calendar.webp
+  alt: "Un mois du calendrier de conformité avec revues, échéances et retards"
+- group: "Actifs et identités"
+  name: "Actifs"
+  text: "L’inventaire des données, des postes et serveurs, des logiciels, des services métier et des systèmes qui les portent, alimenté par les connecteurs et par les documents plutôt que saisi à la main ; ce qu’un connecteur découvre attend qu’une personne l’approuve. Chaque poste affiche son état de protection et son historique de maintenance, chaque actif sa criticité et sa source, et un graphe de relations montre ce qui dépend de quoi."
+  image: ./assets.webp
+  alt: "L’inventaire des postes avec système d’exploitation, protection et source"
+- group: "Actifs et identités"
+  name: "Identités et accès distants"
+  text: "Comptes, chemins d’accès distant et recertifications des accès, importés depuis Microsoft 365, Google Workspace et Active Directory. Le risque lié aux identités compare l’authentification dont chaque identité a besoin avec celle dont elle dispose réellement ; chaque chemin d’accès distant est classé selon le risque qu’il porte, sans notation manuelle."
+  image: ./identities-and-remote-access.webp
+  alt: "Risque lié aux identités : l’authentification dont chaque identité a besoin à côté de celle dont elle dispose"
+- group: "Actifs et identités"
+  name: "Outils de sécurité"
+  text: "L’inventaire des outils de sécurité en place (SIEM, EDR, pare-feu et autres), reliés aux logiciels qui les mettent en œuvre et aux connecteurs qui les lisent."
+  image: ./security-tools.webp
+  alt: "Les outils de sécurité en place, avec catégorie, éditeur et version"
+- group: "Posture et conformité"
+  name: "Posture de cybersécurité"
+  text: "La posture mesurée exigence par exigence au regard des référentiels applicables : NIS 2 dans chaque État membre qui l’a transposée, ISO 27001, NIST CSF 2.0, CIS Controls, DORA, le RGPD, l’AI Act et le Cyber Resilience Act, entre autres. En un clic, l’IA renseigne toute l’évaluation à partir des documents et des données de la plateforme, si bien que l’analyste relit au lieu de remplir : pour chaque exigence, elle écrit ce que montrent les outils, ce que disent les documents, page citée, et pourquoi le niveau n’est ni plus haut ni plus bas d’un cran. Chaque réponse est marquée IA, Humain ou Dérivée, et une nouvelle analyse n’écrase jamais la réponse d’une personne : elle signale celles que les preuves ne soutiennent plus. Une échelle de maturité unique, CMMI 0-5 sauf si vous en choisissez une autre, garde les sociétés d’un groupe comparables. Une réponse se reporte aussi sur les exigences équivalentes des autres référentiels : une évaluation NIS 2 ouverte à côté d’une évaluation ISO 27001 démarre avec les exigences correspondantes déjà renseignées. Vous pouvez aussi comparer une évaluation avec une évaluation externe."
+  image: ./cybersecurity-posture.webp
+  alt: "Une exigence de l’évaluation ouverte à côté de la liste, avec l’analyse de l’IA et la maturité"
+- group: "Posture et conformité"
+  name: "Écarts et feuille de route de remédiation"
+  text: "Les écarts naissent de l’évaluation : un clic en ouvre un sur chaque exigence notée sous le seuil de maturité. Il y a un seul écart par lacune, partagé entre référentiels, et resysto propose de fusionner ceux qui consignent deux fois la même lacune. La gravité suit le verdict et monte d’un niveau quand l’exigence touche un actif ou un service métier critique, par exemple un service que l’analyse d’impact sur l’activité a jugé élevé. Une même remédiation peut clore des écarts relevant de plusieurs référentiels ; les remédiations sont regroupées en projets par domaine de sécurité, chacun sous forme de tableau du backlog jusqu’à « terminé », avec des responsables qui peuvent être des personnes, un fournisseur, un cabinet de conseil ou le prestataire de services. Un écart se clôt de lui-même quand sa dernière remédiation est terminée, et un graphe de dépendances montre l’enchaînement de travaux qui détermine la date de fin du plan."
+  image: ./gaps-and-remediation-roadmap.webp
+  alt: "La feuille de route de remédiation : projets par thème avec leur avancement"
+- group: "Posture et conformité"
+  name: "Conformité"
+  text: "L’espace de travail réglementaire pour NIS 2 telle que l’applique l’ACN italienne, alimenté par les registres plutôt que par un tableur à part : fournisseurs pertinents tirés du registre des tiers, avec les critères TIC et de non-substituabilité et les codes CPV prêts pour la déclaration annuelle ; services métier rattachés aux catégories de l’ACN, ou importés depuis Excel ; caractère significatif des systèmes et des services ; et exports réglementaires. Des espaces de travail pour d’autres régimes nationaux peuvent être demandés et priorisés à la demande."
+  image: ./compliance.webp
+  alt: "Fournisseurs pertinents NIS 2 avec leurs critères et leur pays"
+- group: "Risques et résilience"
+  name: "Gestion des risques"
+  text: "Un seul parcours de l’impact au traitement : tables de référence d’impact, une analyse d’impact sur l’activité qui déduit les objectifs de reprise de la courbe d’impact, le registre des menaces et un registre continu des risques cyber. Les scénarios de risque sont délimités sur l’inventaire et reliés aux vulnérabilités, aux identités et aux accès distants, et tout constat de vulnérabilité ouvert peut être promu en scénario."
+  image: ./risk-management.webp
+  alt: "Scénarios de risque avec risque inhérent, actuel et résiduel, et leur traitement"
+- group: "Risques et résilience"
+  name: "Continuité et assurance"
+  text: "Ce qui a réellement été testé : restaurations de sauvegardes, basculements, exercices et exercices sur table, avec les temps de reprise mesurés au regard des objectifs. Les programmes d’assurance consignent qui a vérifié les mesures et ce qu’il est advenu des constats, et le registre des exceptions conserve chaque dérogation avec ses mesures compensatoires et son échéance."
+  image: ./continuity-and-assurance.webp
+  alt: "Tests de restauration et exercices avec les temps de reprise mesurés"
+- group: "Tiers"
+  name: "Risques tiers"
+  text: "Un seul registre des fournisseurs et des clients, celui-là même que lit l’espace de travail NIS 2. Chaque fourniture est notée sur cinq critères et le risque global est le plus mauvais d’entre eux : une mauvaise réponse ne se dilue pas dans une moyenne. Un graphe suit la chaîne d’un fournisseur aux actifs qu’il fournit, aux services qui en dépendent et aux clients de ces services : vous voyez ce qu’un fournisseur touche réellement, pas seulement le type de fourniture. Des campagnes de vérification périodiques consignent chaque résultat et le prochain contrôle, et les clauses de sécurité qu’un contrat devrait contenir suivent le risque du fournisseur, avec la liste de celles qui manquent pour la prochaine négociation."
+  image: ./third-party-risk.webp
+  alt: "Fournisseurs avec leur risque, leurs services et leur état de vérification"
+- group: "Protection des données"
+  name: "Protection des données"
+  text: "Le registre des activités de traitement et l’analyse d’impact sur les droits, menée sur les activités qu’un examen préalable signale : nécessité, proportionnalité, justifications et parties consultées, consignées comme une autorité de contrôle les lirait."
+  image: ./privacy.webp
+  alt: "Le registre des activités de traitement avec le rôle et le résultat de l’examen préalable"
+- group: "Tiers"
+  name: "Marketplace"
+  text: "Le catalogue des outils et des services managés que propose votre prestataire, avec des demandes de devis envoyées directement depuis la plateforme."
+  image: ./marketplace.webp
+  alt: "Le catalogue des outils et des services proposés par le prestataire"

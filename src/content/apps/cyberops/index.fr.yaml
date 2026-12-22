@@ -1,0 +1,59 @@
+name: CyberOps
+title: "Du premier signalement à l’autorité"
+order: 2
+tint: '#2f6dff'
+audience: "Équipe des opérations"
+summary: "Opérations de sécurité : vulnérabilités, bulletins de sécurité, configurations de référence, contrôles de posture, flux réseau et gestion des incidents, du premier signalement à la notification NIS 2."
+description: "CyberOps est l’application d’opérations de sécurité de resysto : vulnérabilités, bulletins de sécurité, configurations de référence, contrôles de posture, flux réseau et cycle complet de gestion des incidents, notifications NIS 2 comprises."
+lead: "Les opérations de sécurité au quotidien, alimentées par les outils déjà en place. CyberOps tient les faiblesses, les bulletins, les configurations et les flux réseau que les connecteurs remontent, et mène les incidents du premier signalement jusqu’à la notification à l’autorité et aux retours d’expérience. Elle intègre l’ancienne application Incident Management."
+hero: ./hero.webp
+heroAlt: "Le suivi des incidents : incidents par gravité et par statut, avec leur caractère important au sens de NIS 2"
+modules:
+- group: "Opérations de sécurité"
+  name: "Vulnérabilités"
+  text: "Un registre unique pour chaque faiblesse connue : constats remontés par les scanners et les outils de protection des postes, constats issus des tests de sécurité, constats saisis à la main, la même CVE signalée par deux sources restant une seule ligne. Chaque constat porte un niveau d’impact métier à côté de sa gravité et un statut (ouvert, ignoré, risque accepté ou corrigé) : la liste consigne des décisions plutôt que la sortie brute des scanners. Les cibles sont choisies dans l’inventaire, et un constat ouvert peut être promu en une étape en scénario de risque dans CyberGov."
+  image: ./vulnerabilities.webp
+  alt: "Constats de vulnérabilité avec gravité, cible et source"
+- group: "Opérations de sécurité"
+  name: "Bulletins de sécurité"
+  text: "Les flux des CSIRT, des CERT et des éditeurs que vous suivez, chaque bulletin étant rapproché de l’inventaire logiciel et du registre des vulnérabilités. La décision motivée prise sur chaque bulletin est conservée : c’est la preuve que les canaux sont surveillés."
+  image: ./security-advisories.webp
+  alt: "Un bulletin d’un CSIRT rapproché des entrées PostgreSQL de l’inventaire logiciel"
+- group: "Opérations de sécurité"
+  name: "Configurations de référence"
+  text: "La référence durcie à laquelle chaque type de système doit se conformer, un benchmark CIS ou la vôtre, et les postes qui s’en écartent ou n’ont jamais été évalués. Une configuration de référence peut aussi se mesurer aux correctifs de sécurité manquants, avec un seuil en jours."
+  image: ./configuration-baselines.webp
+  alt: "Configurations de référence avec le benchmark, le seuil et les postes concernés"
+- group: "Opérations de sécurité"
+  name: "Contrôles de posture"
+  text: "Le dernier verdict de chaque contrôle que vos outils de sécurité exécutent sur eux-mêmes (Microsoft Secure Score, Defender for Cloud, benchmarks CIS de Wazuh, contrôles Active Directory depuis un collecteur), relié aux mesures de sécurité qu’il concerne. Un contrôle en échec est un constat, un contrôle réussi est une preuve : la posture montre si une mesure fonctionne en pratique, et pas seulement si une politique l’exige."
+  image: ./posture-checks.webp
+  alt: "Verdicts des contrôles de posture issus d’Active Directory et de Wazuh, avec statut et gravité"
+- group: "Opérations de sécurité"
+  name: "Flux réseau"
+  text: "L’inventaire des échanges entre systèmes, avec le protocole et le port utilisés, leur approbation, une matrice des flux et un graphe. Les flux peuvent être importés depuis Wazuh."
+  image: ./network-flows.webp
+  alt: "Flux réseau entre systèmes, avec protocole, port et approbation"
+- group: "Opérations de sécurité"
+  name: "Alertes"
+  text: "Les alertes de sécurité levées par les sources connectées, comme les connexions suspectes, les mots de passe divulgués, le phishing et les appareils compromis, en attente qu’une personne décide de leur nature."
+- group: "Gestion des incidents"
+  name: "Suivi des incidents"
+  text: "Des incidents ouverts, classés et suivis jusqu’à leur clôture, avec chronologie, actifs touchés et preuves forensiques. Le test d’importance NIS 2 arrive prérempli avec une décision motivée et les délais qui en découlent, cas par cas pour chaque régime (IS-1 à IS-4 pour NIS 2 en Italie), et l’incident est classé selon les taxonomies qu’utilisent les autorités, dont celles de l’ACN et de l’ENISA. Un bref point pour le conseil apparaît dans CyberBoard."
+  image: ./incident-tracker.webp
+  alt: "Vue d’ensemble d’un incident : participants, objectifs, impacts et chronologie des notifications"
+- group: "Gestion des incidents"
+  name: "Playbooks"
+  text: "Des procédures opérationnelles standard rédigées une fois et réutilisées pour chaque incident du même type, pour que chaque incident soit traité selon les mêmes étapes."
+  image: ./playbooks.webp
+  alt: "Playbooks pour la perte d’appareils, les rançongiciels et le phishing"
+- group: "Gestion des incidents"
+  name: "Notifications aux autorités"
+  text: "L’état de chaque notification obligatoire sur l’ensemble des incidents, avec les autorités des pays où opèrent vos organisations déjà proposées sur chaque incident."
+  image: ./notifications-to-the-authorities.webp
+  alt: "Notifications réglementaires de l’ensemble des incidents, avec autorité, échéance et statut"
+- group: "Gestion des incidents"
+  name: "Exercices et retours d’expérience"
+  text: "Des exercices sur table qui répètent la gestion d’un incident sur un scénario, avec débriefing et rapport, et les enseignements des incidents réels et des exercices suivis en un seul endroit jusqu’à ce qu’ils soient mis en œuvre."
+  image: ./exercises-and-lessons-learned.webp
+  alt: "Un exercice sur table sur un scénario de rançongiciel, avec participants et injects"

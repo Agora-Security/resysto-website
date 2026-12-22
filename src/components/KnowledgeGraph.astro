@@ -2,11 +2,11 @@
 // The knowledge graph on /features/platform-services/: an example organization laid out by a force
 // simulation at build time. Questions light up the relations they follow, one step at a time; hovering
 // a node lights its neighbours. The script only toggles classes: everything moves in CSS.
-import { ui } from '../i18n';
+import { ui, splitPath } from '../i18n';
 
 interface Props { name: string; text: string }
 const { name, text } = Astro.props;
-const g = ui.en.app.platform.graph;
+const g = ui[splitPath(Astro.url.pathname).lang].app.platform.graph;
 
 type Type = keyof typeof g.types;
 type Id = keyof typeof g.nodes;

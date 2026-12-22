@@ -1,0 +1,20 @@
+---
+// /privacy/, /cookie/ and /subprocessors/ in each language, from src/content/legal.
+import { getCollection, render } from 'astro:content';
+import Legal from '../../layouts/Legal.astro';
+import { defaultLang } from '../../i18n';
+
+export async function getStaticPaths() {
+  return (await getCollection('legal')).map((entry) => {
+    const [lang, legal] = entry.id.split('/');
+    return { params: { lang: lang === defaultLang ? undefined : lang, legal }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Legal title={entry.data.title} description={entry.data.description}>
+  <Content />
+</Legal>

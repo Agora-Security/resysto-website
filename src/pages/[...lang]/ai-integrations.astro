@@ -1,0 +1,389 @@
+---
+import Base from '../../layouts/Base.astro';
+import Final from '../../components/Final.astro';
+import Logo from '../../components/Logo.astro';
+import { ui, langOf, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const a = t.ai;
+const d = a.desktop;
+
+// The clients' marks (simple-icons), white where the brand colour is black.
+const icons = import.meta.glob<any>('../../assets/agents/*.svg', { eager: true, import: 'default' });
+const icon = (id: string) => icons[`../../assets/agents/${id}.svg`];
+const Claude = icon('claude');
+const Mcp = icon('modelcontextprotocol');
+
+// A remote MCP server with a Bearer token, in each client's own words. The handbook documents
+// Claude Code's; ChatGPT and claude.ai connectors take OAuth only, so they are not here.
+const url = 'https://resysto.example.com/mcp';
+const json = (o: object) => JSON.stringify(o, null, 2);
+const clients = [
+  { id: 'claude', name: 'Claude Code', color: '#d97757', file: 'Terminal',
+    code: `claude mcp add --transport http resysto ${url} \\\n  --header "Authorization: Bearer <token>"` },
+  { id: 'claude', name: 'Claude Desktop', color: '#d97757', file: 'claude_desktop_config.json',
+    code: json({ mcpServers: { resysto: { command: 'npx', args: ['mcp-remote', url, '--header', 'Authorization:${RESYSTO_AUTH}'], env: { RESYSTO_AUTH: 'Bearer <token>' } } } }) },
+  { id: 'openai', name: 'Codex', file: '~/.codex/config.toml',
+    code: `[mcp_servers.resysto]\nurl = "${url}"\nbearer_token_env_var = "RESYSTO_TOKEN"` },
+  { id: 'cursor', name: 'Cursor', file: '~/.cursor/mcp.json',
+    code: json({ mcpServers: { resysto: { url, headers: { Authorization: 'Bearer <token>' } } } }) },
+  { id: 'githubcopilot', name: 'GitHub Copilot', file: '.vscode/mcp.json',
+    code: json({
+      inputs: [{ type: 'promptString', id: 'resysto-token', description: 'resysto API token', password: true }],
+      servers: { resysto: { type: 'http', url, headers: { Authorization: 'Bearer ${input:resysto-token}' } } },
+    }) },
+  { id: 'googlegemini', name: 'Gemini CLI', color: '#8e75b2', file: '~/.gemini/settings.json',
+    code: json({ mcpServers: { resysto: { httpUrl: url, headers: { Authorization: 'Bearer <token>' } } } }) },
+  { id: 'windsurf', name: 'Windsurf', file: '~/.codeium/windsurf/mcp_config.json',
+    code: json({ mcpServers: { resysto: { serverUrl: url, headers: { Authorization: 'Bearer <token>' } } } }) },
+];
+// Claude has a section of its own below, so the graph shows the others.
+const nodes = [...clients.filter((c) => c.id !== 'claude'), { id: 'modelcontextprotocol', name: a.graph.any, color: undefined }];
+
+// The graph is drawn in a 1200×560 box; the HTML nodes sit at the same coordinates in percent, so the
+// wires meet them at any width. Agents on the left, MCP in the middle, what they do in resysto on the right.
+const W = 1200, H = 560;
+const AX = 230, SX = 800, BOX = { top: 40, bottom: 470 };
+const M = { x: 600, y: 280 };
+const ay = (i: number) => 80 + i * 80;
+const ty = (j: number) => 140 + j * 70;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const agentWire = (i: number) => `M${AX} ${ay(i)} C${AX + 170} ${ay(i)} ${M.x - 180} ${M.y} ${M.x} ${M.y}`;
+const taskWire = (j: number) => `M${M.x} ${M.y} C${M.x + 110} ${M.y} ${SX - 110} ${ty(j)} ${SX} ${ty(j)}`;
+// The hero's background: the JSON-RPC an MCP client and server exchange, a request and its answer at a time.
+const rpc = [
+  '{"jsonrpc":"2.0","id":1,"method":"tools/list"}',
+  '{"jsonrpc":"2.0","id":1,"result":{"tools":[…]}}',
+  ...[2, 3, 4, 5].flatMap((id) => [
+    `{"jsonrpc":"2.0","id":${id},"method":"tools/call","params":{…}}`,
+    `{"jsonrpc":"2.0","id":${id},"result":{"content":[…]}}`,
+  ]),
+];
+---
+
+<Base lang={lang} title={a.meta.title} description={a.meta.description}>
+  <section class="hero">
+    <div class="bg rpc" aria-hidden="true">{rpc.map((l, i) => <span class:list={{ answer: i % 2 }}>{l}</span>)}</div>
+    <div class="wrap">
+      <p class="kicker"><Mcp width={18} height={18} fill="currentColor" aria-hidden="true" />{a.kicker}</p>
+      <h1>{a.title}</h1>
+      <p class="lead">{a.lead}</p>
+      <div class="ctas">
+        <a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a>
+        <a class="btn ghost" href={a.secondaryHref}>{a.secondary}</a>
+      </div>
+
+      <div class="graph" role="figure" aria-label={a.graph.label} style={`--ratio: ${W} / ${H}`}>
+        <svg class="wires" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+          {nodes.map((_, i) => <path d={agentWire(i)} />)}
+          {a.graph.tasks.map((_, j) => <path d={taskWire(j)} />)}
+          {nodes.map((_, i) => (
+            <circle class="dot" r="3.5">
+              <animateMotion dur="2.4s" begin={`${-i * 0.6}s`} repeatCount="indefinite" path={agentWire(i)} />
+            </circle>
+          ))}
+          {a.graph.tasks.map((_, j) => (
+            <circle class="dot" r="3.5">
+              <animateMotion dur="1.6s" begin={`${-j * 0.7}s`} repeatCount="indefinite" path={taskWire(j)} />
+            </circle>
+          ))}
+        </svg>
+
+        <ul class="agents">
+          {nodes.map((n, i) => {
+            const Icon = icon(n.id);
+            return (
+              <li style={`--y: ${pct(ay(i), H)}; --w: ${pct(AX, W)}`}>
+                <Icon width={18} height={18} fill={n.color ?? 'currentColor'} aria-hidden="true" />
+                <span>{n.name}</span>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="mcp">
+          <Mcp width={34} height={34} fill="currentColor" aria-hidden="true" />
+          <strong>MCP</strong>
+        </div>
+
+        <div class="server" style={`--l: ${pct(SX, W)}; --t: ${pct(BOX.top, H)}; --b: ${pct(H - BOX.bottom, H)}`}>
+          <p class="head"><Logo size={22} /><strong>resysto</strong><span>{a.graph.server}</span></p>
+          <ul>
+            {a.graph.tasks.map((x, j) => (
+              <li style={`--y: ${pct(ty(j) - BOX.top, BOX.bottom - BOX.top)}`}>
+                <span>{x.text}</span><span class="app">{x.app}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap claude">
+      <header class="head">
+        <h2>{d.title}</h2>
+        <p class="lead">{d.lead}</p>
+      </header>
+
+      <!-- An illustration in the spirit of Claude Desktop, not a copy of it: the chat, and the connector on. -->
+      <div class="desk" role="figure" aria-label={d.label}>
+        <p class="bar" aria-hidden="true"><span class="lights"><i /><i /><i /></span><Claude width={16} height={16} fill="#d97757" />Claude</p>
+        <div class="chat" aria-hidden="true">
+          <p class="me">{d.question}</p>
+          <div class="bot">
+            <p class="used"><Logo size={16} />{d.used}</p>
+            <p>{d.answer}</p>
+            <ul>{d.gaps.map((g) => <li>{g}</li>)}</ul>
+            <p>{d.offer}</p>
+          </div>
+          <p class="me">{d.reply}</p>
+          <div class="ask">
+            <p><Logo size={16} />{d.ask}</p>
+            <p class="btns"><span>{d.deny}</span><span class="yes">{d.allow}</span></p>
+          </div>
+        </div>
+        <div class="compose" aria-hidden="true">
+          <div class="pop">
+            <p class="label">{d.connectors}</p>
+            <p class="conn"><Logo size={18} /><strong>resysto</strong><span>{d.connected}</span><i class="toggle" /></p>
+          </div>
+          <p class="input">{d.input}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="head">
+        <h2>{a.rules.title}</h2>
+        <p class="lead">{a.rules.lead}</p>
+      </header>
+
+      <div class="lanes">
+        {a.rules.lanes.map((l) => (
+          <div class="lane"><h3>{l.name}</h3><p class="muted">{l.text}</p></div>
+        ))}
+      </div>
+      <p class="note muted">{a.rules.lanesNote}</p>
+
+      <ul class="items">
+        {a.rules.items.map((x) => (
+          <li><h3>{x.name}</h3><p class="muted">{x.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="setup">
+    <div class="wrap">
+      <header class="head">
+        <h2>{a.setup.title}</h2>
+        <p class="lead">{a.setup.lead}</p>
+      </header>
+
+      <div class="setup">
+        <ol class="steps">
+          {a.setup.steps.map((s) => (
+            <li><h3>{s.name}</h3><p class="muted">{s.text}</p></li>
+          ))}
+        </ol>
+
+        <div class="tabs" role="radiogroup" aria-label={a.setup.clients}>
+          {clients.map((c, i) => {
+            const Icon = icon(c.id);
+            return (
+              <div class="tab">
+                <input type="radio" name="client" id={`client-${i}`} checked={i === 0} />
+                <label for={`client-${i}`}>
+                  <Icon width={16} height={16} fill={c.color ?? 'currentColor'} aria-hidden="true" />{c.name}
+                </label>
+                <div class="panel">
+                  <p class="label">{c.file}</p>
+                  <pre><code>{c.code}</code></pre>
+                </div>
+              </div>
+            );
+          })}
+          <p class="any muted">{a.setup.any}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Final lang={lang} />
+</Base>
+
+<style>
+  .hero { padding-bottom: clamp(64px, 9vw, 112px); }
+  .hero .kicker { margin-bottom: 1.25rem; }
+  .hero h1 { max-width: 15ch; }
+  .hero .lead { margin-top: 1.5rem; }
+
+  /* The graph. Every node is placed in percent of the same box the SVG draws in. */
+  .graph { position: relative; aspect-ratio: var(--ratio); margin-top: clamp(56px, 8vw, 88px); }
+  .graph ul { margin: 0; padding: 0; list-style: none; }
+  .wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wires path { fill: none; stroke: color-mix(in srgb, var(--link) 40%, var(--line-strong)); stroke-width: 1.25; stroke-dasharray: 3 5; }
+  .dot { fill: var(--link); }
+  .agents li {
+    position: absolute;
+    top: var(--y);
+    left: 0;
+    width: var(--w);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--bg-raised);
+    font-size: 0.925rem;
+    font-weight: 500;
+    transform: translateY(-50%);
+  }
+  .agents li:last-child { border-style: dashed; color: var(--muted); }
+  .agents svg { flex: none; }
+  .mcp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.4rem;
+    width: 128px;
+    height: 128px;
+    border: 1px solid color-mix(in srgb, var(--link) 55%, var(--line));
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--link) 10%, var(--bg));
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--link) 6%, transparent), 0 30px 70px -30px color-mix(in srgb, var(--link) 70%, transparent);
+    transform: translate(-50%, -50%);
+  }
+  .mcp strong { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .server {
+    position: absolute;
+    left: var(--l);
+    right: 0;
+    top: var(--t);
+    bottom: var(--b);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-lg);
+    background:
+      linear-gradient(color-mix(in srgb, var(--brand) 6%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, color-mix(in srgb, var(--brand) 6%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--bg-raised);
+  }
+  .server .head { position: absolute; top: 18px; left: 20px; right: 20px; display: flex; align-items: center; gap: 0.55rem; }
+  .server .head strong { font-size: 1.1rem; }
+  .server .head span, .app { margin-left: auto; font: 500 0.68rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .server li { position: absolute; top: var(--y); left: 16px; right: 16px; display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0.8rem; border-radius: var(--radius); background: var(--surface); font-size: 0.925rem; line-height: 1.3; transform: translateY(-50%); }
+  .app { flex: none; }
+
+  @media (max-width: 960px) {
+    .graph { display: grid; gap: 40px; aspect-ratio: auto; }
+    .wires { display: none; }
+    .agents { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+    .agents li, .server, .server li, .server .head { position: static; width: auto; transform: none; }
+    .mcp { position: relative; top: auto; left: auto; justify-self: center; transform: none; }
+    .mcp::before, .mcp::after { content: ""; position: absolute; left: 50%; height: 40px; border-left: 1px dashed var(--line-strong); }
+    .mcp::before { bottom: 100%; }
+    .mcp::after { top: 100%; }
+    .server { display: grid; gap: 10px; padding: 18px; }
+  }
+
+  .head { display: grid; gap: 1.25rem; max-width: 760px; }
+
+  /* Claude Desktop: the text beside a window, in Claude's warm greys rather than the site's slate. */
+  .claude { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .desk {
+    --w-bg: #262624;
+    --w-raised: #30302e;
+    --w-line: #3d3d3a;
+    --w-ink: #ecebe6;
+    --w-muted: #a6a39b;
+    position: relative;
+    border: 1px solid var(--w-line);
+    border-radius: 12px;
+    background: var(--w-bg);
+    color: var(--w-ink);
+    box-shadow: 0 40px 90px -40px #000;
+    font-size: 0.925rem;
+  }
+  .bar { display: flex; align-items: center; gap: 0.5rem; padding: 12px 16px; border-bottom: 1px solid var(--w-line); font-weight: 500; color: var(--w-muted); }
+  .lights { display: flex; gap: 6px; margin-right: 0.75rem; }
+  .lights i { width: 10px; height: 10px; border-radius: 50%; background: var(--w-line); }
+  .chat { display: grid; gap: 18px; padding: 24px 28px 8px; }
+  .me { justify-self: end; max-width: 80%; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--w-raised); }
+  .bot { display: grid; gap: 0.6rem; line-height: 1.55; }
+  .bot ul { margin: 0; padding-left: 1.2em; }
+  .bot li::marker { color: var(--w-muted); }
+  .used { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; padding: 0.35rem 0.7rem; border: 1px solid var(--w-line); border-radius: 8px; font-size: 0.85rem; color: var(--w-muted); }
+  .used::after { content: "›"; margin-left: 0.25rem; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-raised); }
+  .ask p:first-child { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btns { display: flex; gap: 8px; }
+  .btns span { padding: 0.35rem 0.85rem; border: 1px solid var(--w-line); border-radius: 8px; font-size: 0.85rem; }
+  .btns .yes { border-color: var(--w-ink); background: var(--w-ink); color: var(--w-bg); }
+  .compose { display: grid; gap: 10px; padding: 16px 28px 24px; }
+  .input { padding: 0.85rem 1rem; border: 1px solid var(--w-line); border-radius: 12px; color: var(--w-muted); }
+  .pop { justify-self: end; display: grid; gap: 10px; min-width: 260px; padding: 14px 16px; border: 1px solid var(--w-line); border-radius: 10px; background: var(--w-raised); box-shadow: 0 20px 50px -20px #000; }
+  .pop .label { color: var(--w-muted); }
+  .conn { display: flex; align-items: center; gap: 0.55rem; }
+  .conn span { margin-left: auto; font-size: 0.8rem; color: var(--w-muted); }
+  .toggle { position: relative; width: 30px; height: 18px; border-radius: 99px; background: var(--brand); }
+  .toggle::after { content: ""; position: absolute; top: 3px; right: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  @media (max-width: 960px) {
+    .claude { grid-template-columns: minmax(0, 1fr); }
+    .chat { padding: 20px 18px 8px; }
+    .compose { padding: 12px 18px 18px; }
+    .pop { justify-self: stretch; min-width: 0; }
+  }
+
+  /* The rules: reading, changing and deleting apart, then what holds whatever the agent does. */
+  .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(40px, 5vw, 56px); }
+  .lane { display: grid; align-content: start; gap: 0.6rem; padding: 24px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .lane h3 { font-size: 1.15rem; }
+  .note { margin-top: 1rem; font-size: 0.925rem; max-width: 70ch; }
+  .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; margin: clamp(48px, 6vw, 72px) 0 0; padding: 0; list-style: none; }
+  .items li { display: grid; gap: 0.6rem; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); }
+  .items h3 { font-size: 1.1rem; }
+  .items .muted { font-size: 0.95rem; }
+  @media (max-width: 900px) {
+    .lanes, .items { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Setup: the steps beside one snippet per client. */
+  .setup { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(32px, 5vw, 64px); margin-top: clamp(40px, 5vw, 56px); align-items: start; }
+  .steps { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li { position: relative; display: grid; gap: 0.4rem; padding-left: 48px; counter-increment: step; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--brand); border-radius: 50%; font: 500 0.875rem/1 var(--font-mono); color: var(--link); }
+  .steps h3 { font-size: 1.1rem; }
+  .steps .muted { font-size: 0.95rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .tab { display: contents; }
+  .tab input { position: absolute; opacity: 0; pointer-events: none; }
+  .tab label { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius); font-size: 0.9rem; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+  .tab label:hover { border-color: var(--faint); }
+  .tab input:checked + label { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, var(--bg-raised)); }
+  .tab input:focus-visible + label { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .panel { display: none; order: 1; flex-basis: 100%; min-width: 0; margin-top: 10px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-raised); }
+  .tab input:checked ~ .panel { display: block; }
+  .panel .label { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .panel pre { margin: 0; padding: 18px; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; }
+  .any { order: 2; margin-top: 14px; font-size: 0.9rem; }
+  @media (max-width: 900px) {
+    .setup { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot { display: none; }
+  }
+  .rpc { top: 40px; left: calc(50% + 60px); display: grid; gap: 10px; font: 500 12px/1.4 var(--font-mono); color: var(--faint); white-space: nowrap; opacity: 0.45; mask-image: linear-gradient(#000 40%, transparent); }
+  .rpc .answer { padding-left: 2ch; }
+</style>

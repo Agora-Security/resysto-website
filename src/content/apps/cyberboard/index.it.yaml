@@ -1,0 +1,43 @@
+name: CyberBoard
+title: Cosa deve sapere il CdA
+order: 3
+tint: '#a78bfa'
+audience: Il CdA
+summary: 'Per il vertice aziendale e il CdA: lo stato della sicurezza a colpo d’occhio, la formazione degli organi
+  di amministrazione, gli aggiornamenti sugli incidenti in corso e un report periodico pronto da consegnare.'
+description: 'CyberBoard è l’applicazione di resysto per il vertice aziendale e il CdA: lo stato della sicurezza
+  a colpo d’occhio, la formazione degli organi di amministrazione, gli incidenti in corso e il report periodico.'
+lead: 'Per chi risponde della cybersicurezza senza gestirla ogni giorno. CyberBoard non ha dati propri: legge ciò
+  che il team di sicurezza tiene in CyberGov e CyberOps, e ciò che vi fa un consigliere viene registrato dove il team
+  già lo vede.'
+hero: ./hero.webp
+heroAlt: 'La dashboard del CdA: gap aperti, incidenti in corso e azioni correttive scadute'
+modules:
+- group: Lo stato della sicurezza
+  name: Dashboard
+  text: 'Gap aperti e incidenti per gravità, azioni correttive scadute, a che punto sono la roadmap di remediation
+    e i piani di adeguamento e quanti ne hanno approvati gli organi di amministrazione, la postura per framework,
+    i rischi principali rispetto alla soglia di accettazione e le scadenze aperte. Su una pagina e in parole semplici,
+    per le organizzazioni che scegliete, calcolato sui registri così come sono e non copiato nelle slide del trimestre
+    scorso.'
+  image: ./dashboard.webp
+  alt: I rischi principali e le scadenze aperte sulla dashboard del CdA
+- group: Lo stato della sicurezza
+  name: Report periodico
+  text: 'Un PDF da consegnare così com’è agli organi di amministrazione: lo stato della sicurezza, l’esito delle
+    valutazioni di efficacia e ciò che è accaduto nel periodo. Ogni report generato viene registrato con chi l’ha
+    generato e per quale periodo, come evidenza che il CdA è stato informato.'
+  image: ./periodic-report.webp
+  alt: Report agli organi di amministrazione con periodo, autore e lingua
+- group: Responsabilità
+  name: Incidenti in corso
+  text: 'Gli incidenti in corso come il CdA ha bisogno di vederli, con l’aggiornamento scritto per loro dal team che
+    gestisce l’incidente. Un consigliere prende visione dell’aggiornamento e il team lo vede sull’incidente.'
+  image: ./ongoing-incidents.webp
+  alt: Gli incidenti in corso come li vede il CdA, con gli aggiornamenti di cui prendere visione
+- group: Responsabilità
+  name: Formazione del CdA
+  text: 'La formazione dovuta dagli organi di amministrazione ai sensi della NIS 2 e di norme analoghe: i consiglieri
+    seguono i corsi e ne registrano il completamento, che finisce nel registro della formazione come prova.'
+  image: ./board-training.webp
+  alt: 'Formazione del CdA: i corsi dovuti dagli organi di amministrazione e il loro completamento'

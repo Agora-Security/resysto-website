@@ -1,0 +1,80 @@
+name: Servicios de plataforma
+title: La base de todas las aplicaciones
+order: 5
+tint: '#7aa5ff'
+summary: 34 conectores y colectores locales, el motor de IA, API y MCP para agentes de IA, bibliotecas normativas,
+  el hub para proveedores de servicios y su propio idioma.
+description: 'Los servicios en los que se apoya cada aplicación de resysto: 34 conectores y colectores locales, un
+  motor de IA que cita sus evidencias, acceso por API y MCP para agentes de IA, más de 80 bibliotecas normativas y
+  un hub para proveedores de servicios.'
+lead: Las integraciones que traen datos reales, una IA que propone y cita mientras una persona decide, acceso abierto
+  para scripts y agentes de IA, y las bibliotecas y el hub que permiten a un proveedor atender a muchas organizaciones
+  de la misma manera.
+hero: ./hero.webp
+heroAlt: Conexiones con DefectDojo, GitHub, Snyk, Palo Alto Networks y otras herramientas, con su última importación
+modules:
+- group: Integraciones
+  name: Conectores
+  text: '34 conectores a las herramientas que las organizaciones ya utilizan, desde la protección de endpoints y los
+    escáneres de vulnerabilidades hasta la identidad, el ITSM y el código, además de la inmutabilidad de las copias
+    de seguridad en almacenamiento de objetos S3. Cada conexión pertenece a una organización, lee su fuente página
+    a página hasta el final y muestra su progreso en directo. Las conexiones se ejecutan según un calendario, así que
+    las cifras de los KPI de seguridad llegan sin que nadie tenga que exportarlas de cada consola.'
+- group: Integraciones
+  name: Colectores locales
+  text: 'Una pequeña sonda instalada dentro de la red del cliente para las fuentes que solo responden allí, como Active
+    Directory o un appliance interno. Ejecuta los mismos conectores y envía lo que lee por una conexión únicamente
+    saliente: no se abre nada hacia la red del cliente y no hace falta VPN.'
+- group: Integraciones
+  name: Fuentes documentales
+  text: 'Los documentos de SharePoint, OneDrive, Google Drive, Dropbox, S3 y WebDAV se indexan y se consultan donde
+    están, sin copiarlos en resysto. Cuando un documento cambia en origen, los hallazgos que lo citan se señalan para
+    una nueva revisión.'
+- group: Inteligencia artificial
+  name: Motor de IA
+  text: 'La IA cumplimenta evaluaciones, extrae registros de documentos y hojas de cálculo, propone brechas y remediaciones
+    sin duplicarlas y explica cada nivel de madurez, citando siempre documento y página. Funciona con modelos abiertos
+    en nuestros propios servidores en Italia, y solo propone: una persona confirma o corrige.'
+  image: ./ai-engine.webp
+  alt: 'Notas de IA sobre un requisito: lo que dicen los datos de la plataforma y los documentos'
+- group: Inteligencia artificial
+  name: Grafo de conocimiento
+  text: 'Todo lo que sigue la plataforma, no solo los documentos, se enlaza en un grafo de cómo está hecha realmente
+    la organización. Las respuestas tienen en cuenta las relaciones entre activos, servicios, personas, proveedores
+    y controles, y no solo las palabras.'
+  image: ./knowledge-graph.webp
+  alt: Un grafo de las relaciones entre proveedores, servicios y activos
+- group: Inteligencia artificial
+  name: Calidad de la IA
+  text: 'Con qué frecuencia las personas confirmaron o corrigieron lo que propuso la IA en los últimos doce meses,
+    para los veredictos de las evaluaciones y para los registros extraídos de documentos. La propuesta original de
+    la IA se conserva junto a la decisión humana.'
+  image: ./ai-quality.webp
+  alt: Con qué frecuencia las personas confirmaron o corrigieron los veredictos de la IA, mes a mes
+- group: Apertura
+  name: API y MCP para agentes de IA
+  text: 'Cada cuenta puede crear tokens de API que permiten a scripts y agentes de IA trabajar en resysto con sus
+    propios permisos. Los asistentes compatibles con MCP, como Claude, Codex o Cursor, se conectan con un token y
+    usan directamente las funciones de la plataforma, con resultados paginados, límites de uso y un registro de cada
+    llamada. Los registros y las evaluaciones también se exportan a CSV y hojas de cálculo, para los cuadros de mando
+    de KPI y las herramientas de BI que ya están en uso.'
+- group: Contenido
+  name: Bibliotecas normativas
+  text: 'Más de 80 bibliotecas listas para evaluar: NIS 2 para los Estados miembros que la han transpuesto, ISO 27001,
+    22301 y 42001, NIST CSF 2.0, CIS Controls, IEC 62443, DORA, el RGPD, el Reglamento de IA, el Cyber Resilience
+    Act, el Data Act y esquemas nacionales como el ENS español y las medidas mínimas de AgID italianas. Cada una está
+    mapeada a un catálogo común de requisitos y controles, de modo que una evidencia recopilada una vez sirve para
+    todos los marcos.'
+  image: ./regulatory-libraries.webp
+  alt: 'Una biblioteca normativa: sus requisitos mapeados al catálogo común'
+- group: Contenido
+  name: Hub para proveedores de servicios
+  text: 'La consola para proveedores de servicios y grupos: cada cliente por separado, plantillas de documentos, bibliotecas
+    y escalas de puntuación compartidas, el marketplace de servicios y cuentas que pueden limitarse a algunas organizaciones.
+    Los datos de cada cliente se mantienen separados de los de todos los demás.'
+- group: Contenido
+  name: Su idioma
+  text: 'La interfaz, el manual, los correos y el contenido de las bibliotecas siguen el idioma de cada lector, y añadir
+    un idioma es cuestión de traducir. Los documentos se leen en el idioma en que están escritos, la IA redacta una
+    evaluación en el idioma que usted elija, y las fechas, horas e importes siguen las convenciones y la zona horaria
+    del lector.'

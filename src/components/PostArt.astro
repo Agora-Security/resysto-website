@@ -1,7 +1,7 @@
 ---
 // A post's own picture: rings around a point, a few arcs and dots lit in one application colour, all
 // drawn from the post's id, so the same post gets the same picture on its card and atop its page.
-import { getCollection } from 'astro:content';
+import { getApps } from '../lib/apps';
 import { noise } from '../lib/noise';
 
 interface Props { id: string; class?: string }
@@ -9,7 +9,7 @@ const { id, class: className } = Astro.props;
 
 const seed = [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 100003, 7);
 const n = (k: number) => noise(seed + k);
-const tints = (await getCollection('apps')).map((a) => a.data.tint);
+const tints = (await getApps('en')).map((a) => a.data.tint);
 const tint = tints[Math.floor(n(1) * tints.length)];
 const [cx, cy] = [Math.round(90 + n(2) * 140), Math.round(55 + n(3) * 70)];
 const rings = Array.from({ length: 10 }, (_, i) => ({

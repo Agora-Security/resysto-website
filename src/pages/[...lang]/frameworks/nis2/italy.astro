@@ -1,0 +1,143 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Final from '../../../../components/Final.astro';
+import Evidence from '../../../../components/Evidence.astro';
+import Overlap from '../../../../components/Overlap.astro';
+import { ui, langOf, langPaths } from '../../../../i18n';
+import { byCountry, libraryName } from '../../../../lib/libraries';
+import europe from '../../../../assets/europe.json';
+
+export const getStaticPaths = langPaths;
+
+const lang = langOf(Astro.params.lang);
+const t = ui[lang];
+const p = t.frameworks.nis2it;
+// The hero's background: Italy in dots, from the homepage's map of Europe; the viewBox is the box around it.
+const italy = europe.countries.IT;
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description}>
+  <section class="hero">
+    <svg class="bg italy" viewBox="222 390 147 168" aria-hidden="true">
+      <pattern id="italy-dots" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="0.6" /></pattern>
+      <path d={italy} />
+    </svg>
+    <div class="wrap intro">
+      <div>
+        <p class="kicker">{p.kicker}</p>
+        <h1>{p.title}</h1>
+        <p class="lead">{p.lead}</p>
+        <div class="ctas">
+          <a class="btn" href={t.nav.cta.href}>{t.nav.cta.name}</a>
+          <a class="btn ghost" href={p.secondaryHref}>{p.secondary}</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts">
+        {p.facts.map((f) => <div><dt>{f.value}</dt><dd>{f.label}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- The windows the decree sets on the ACN portal, beside the Italian texts resysto assesses against. -->
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2>{p.year.title}</h2>
+        <p class="lead">{p.year.lead}</p>
+        <ol class="year">
+          {p.year.items.map((y) => <li><span class="when">{y.when}</span><span>{y.what}</span><span class="ref">{y.ref}</span></li>)}
+        </ol>
+      </div>
+      <div>
+        <h3 class="sub">{p.year.texts}</h3>
+        <dl class="texts">
+          {(byCountry.get('IT') ?? []).map((l) => <div><dt>{libraryName(l, lang)}</dt><dd>{t.frameworks.requirements(l.n)}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{p.workbench.title}</h2>
+      <ul class="cells">
+        {p.workbench.items.map((w) => <li><h3>{w.name}</h3><p class="muted">{w.text}</p></li>)}
+      </ul>
+      <a class="arrow next" href={p.workbench.href}>{p.workbench.link}</a>
+    </div>
+  </section>
+
+  <Evidence title={p.map.title} lead={p.map.lead} rows={p.map.rows} />
+
+  <Overlap id="acn" from="iso27001" />
+
+  <section class="section">
+    <div class="wrap pair">
+      <div>
+        <h2>{p.incidents.title}</h2>
+        <p class="muted">{p.incidents.text}</p>
+        <ol class="clock">
+          {p.incidents.steps.map((s) => <li><span class="at">{s.at}</span><span>{s.what}</span></li>)}
+        </ol>
+        <a class="arrow" href={p.incidents.href}>{p.incidents.link}</a>
+      </div>
+      <div>
+        <h2>{p.board.title}</h2>
+        <p class="muted">{p.board.text}</p>
+        <a class="arrow" href={p.board.href}>{p.board.link}</a>
+      </div>
+    </div>
+  </section>
+
+  <Final lang={lang} />
+</Base>
+
+<style>
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .hero { padding-bottom: clamp(64px, 9vw, 120px); }
+  .intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 80px); align-items: center; }
+  .hero h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 4.2vw, 3.5rem); }
+  .hero .lead { margin-top: 1.5rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(56px, 8vw, 88px) 0 0; }
+  .facts div { padding: 0.25rem 1.5rem; border-left: 1px solid var(--line-strong); }
+  .facts dt { font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .facts dd { margin: 0.6rem 0 0; color: var(--muted); max-width: 32ch; }
+
+  .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .split h2 + .lead { margin-top: 1.25rem; }
+  .sub { font-size: 0.95rem; font-weight: 500; color: var(--faint); }
+
+  /* The ACN year and the incident clock: ruled lists, the time in mono. */
+  .year, .clock { display: grid; width: 100%; margin-top: 2rem; border-top: 1px solid var(--line-strong); }
+  .year li { display: grid; grid-template-columns: 9rem 1fr auto; gap: 1rem; align-items: baseline; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .when, .at { font: 500 0.9rem/1.5 var(--font-mono); color: var(--link); }
+  .ref { font: 500 0.8rem/1.5 var(--font-mono); color: var(--faint); white-space: nowrap; }
+  .clock { margin-block: 0.5rem; }
+  .clock li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+
+  .texts { display: grid; margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
+  .texts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .texts dd { margin: 0; font: 500 0.8rem/1.6 var(--font-mono); color: var(--muted); white-space: nowrap; }
+
+  .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cells li { display: grid; gap: 0.6rem; align-content: start; padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cells h3 { font-size: 1.1rem; }
+  .cells p { font-size: 0.975rem; }
+  .next { display: inline-block; margin-top: 1.25rem; }
+
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px clamp(40px, 7vw, 112px); align-items: start; }
+  .pair > div { display: grid; gap: 1.1rem; justify-items: start; }
+
+  @media (max-width: 900px) {
+    .intro, .facts, .split, .cells, .pair { grid-template-columns: minmax(0, 1fr); }
+    .facts { gap: 28px; }
+  }
+  @media (max-width: 560px) {
+    .year li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  }
+  .italy { top: 48px; left: calc(50% + 300px); width: 543px; height: 620px; transform: translateX(-50%); fill: var(--faint); opacity: 0.45; }
+  .italy path { fill: url(#italy-dots); }
+</style>

@@ -1,10 +1,11 @@
 ---
 import Logo from './Logo.astro';
-import { languages, type ui } from '../i18n';
+import { languages, localize, splitPath, type Dictionary } from '../i18n';
 
-interface Props { t: (typeof ui)['en'] }
+interface Props { t: Dictionary }
 const { t } = Astro.props;
 const { footer: f } = t;
+const { path } = splitPath(Astro.url.pathname);
 // Every footer link must also be reachable from the header, except in the columns marked `footerOnly`
 // (company and legal): a link added here alone fails the build.
 const inNav = new Set([t.nav.cta.href, ...t.nav.items.flatMap((g) => ('items' in g ? g.items.map((i) => i.href) : [g.href]))]);
@@ -29,7 +30,7 @@ if (missing.length) throw new Error(`Footer links missing from the header: ${mis
     <div class="base">
       <p>{f.legal}</p>
       <ul aria-label={f.languages}>
-        {languages.map((l) => <li><a href={l.href} hreflang={l.code} lang={l.code}>{l.name}</a></li>)}
+        {languages.map((l) => <li><a href={localize(path, l.code)} hreflang={l.code} lang={l.code}>{l.name}</a></li>)}
       </ul>
     </div>
   </div>

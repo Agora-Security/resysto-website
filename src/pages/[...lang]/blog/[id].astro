@@ -1,0 +1,206 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Logo from '../../../components/Logo.astro';
+import PostCard from '../../../components/PostCard.astro';
+import PostArt from '../../../components/PostArt.astro';
+import { ui, localize, langs, defaultLang, type Lang } from '../../../i18n';
+import { getPosts, slugOf } from '../../../lib/posts';
+import { authors, formatDate, minutesToRead, type AuthorId } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const pages = await Promise.all(
+    langs.map(async (lang) => {
+      const posts = await getPosts(lang);
+      return posts.map((post) => ({
+        params: { lang: lang === defaultLang ? undefined : lang, id: slugOf(post) },
+        props: { lang, post, others: posts.filter((p) => p.id !== post.id).slice(0, 3) },
+      }));
+    }),
+  );
+  return pages.flat();
+}
+
+interface Props { lang: Lang; post: CollectionEntry<'blog'>; others: CollectionEntry<'blog'>[] }
+const { lang, post, others } = Astro.props;
+const t = ui[lang];
+const { title, description, date, tags, cover, coverAlt } = post.data;
+const author = post.data.author ? authors[post.data.author as AuthorId] : undefined;
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+
+// Social preview as JPEG: some networks still skip WebP.
+const preview = cover && (await getImage({ src: cover, width: 1200, format: 'jpg' }));
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  image: preview ? new URL(preview.src, Astro.site).href : undefined,
+  author: author ? { '@type': 'Person', name: author.name, url: author.linkedin } : { '@type': 'Organization', name: 'resysto' },
+  publisher: { '@type': 'Organization', name: 'Agorà Security S.r.l.', url: Astro.site?.href },
+};
+---
+
+<Base lang={lang} type="article" title={`${title} · resysto`} description={description} image={preview?.src}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={date.toISOString()} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+  </Fragment>
+
+  <div class="progress" aria-hidden="true"></div>
+  <article>
+    <div class="head">
+      <PostArt id={slugOf(post)} class="bg" />
+      <header class="wrap top">
+        <a class="back" href={localize('/blog/', lang)}>← {t.blog.back}</a>
+        {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <div class="byline">
+          {author ? <Image class="avatar" src={author.avatar} alt="" width={44} height={44} /> : <span class="avatar"><Logo size={26} /></span>}
+          <div>
+            <p class="name">{author?.name ?? t.blog.team}</p>
+            <p class="meta">
+              {author && <>{author.role} · </>}
+              <time datetime={date.toISOString()}>{formatDate(date, lang)}</time> · {t.blog.minutes(minutesToRead(post.body))}
+            </p>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    {cover && (
+      <figure class="wrap cover">
+        <div class="shot">
+          <Image src={cover} alt={coverAlt} widths={[800, 1184, 1600]} sizes="(min-width: 1240px) 1136px, 100vw" loading="eager" fetchpriority="high" />
+        </div>
+      </figure>
+    )}
+
+    <div class="wrap body">
+      <div class="prose"><Content /></div>
+      <aside>
+        {toc.length > 1 && (
+          <nav aria-labelledby="toc">
+            <p id="toc" class="aside-title">{t.blog.toc}</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="cta">
+          <p class="cta-title">{t.home.final.title}</p>
+          <p>{t.home.final.text}</p>
+          <a class="btn sm" href={t.nav.cta.href}>{t.nav.cta.name}</a>
+        </div>
+      </aside>
+    </div>
+
+    {author && (
+      <footer class="wrap">
+        <div class="author">
+          <Image src={author.avatar} alt="" width={72} height={72} />
+          <div>
+            <p class="aside-title">{t.blog.writtenBy}</p>
+            <p class="name">{author.name}</p>
+            <p class="meta">{author.role}</p>
+            <a href={author.linkedin} rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </footer>
+    )}
+  </article>
+
+  {others.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="more">{t.blog.more}</h2>
+        <div class="grid">{others.map((p) => <PostCard post={p} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  /* The post's picture (its card's, when it has no cover) fills the right of the header. */
+  .head { position: relative; isolation: isolate; overflow: clip; }
+  .head :global(.bg) { position: absolute; z-index: -1; top: 0; right: calc(50% - 720px); width: 560px; height: 100%; opacity: 0.7; mask-image: linear-gradient(to right, transparent, #000 55%); pointer-events: none; }
+  @media (max-width: 760px) { .head :global(.bg) { display: none; } }
+
+  /* How far through the post: a line under the top edge that fills as the page scrolls. */
+  .progress { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .progress { display: block; position: fixed; z-index: 30; inset: 0 0 auto; height: 2px; background: var(--brand); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
+    }
+  }
+  @keyframes read { from { transform: scaleX(0); } }
+
+  .top { display: grid; gap: 1.25rem; justify-items: start; max-width: 920px; padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px); }
+  .back { font-size: 0.925rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .tags li { padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font: 500 0.8rem/1.4 var(--font-mono); color: var(--muted); }
+  h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); line-height: 1.08; }
+  .byline { display: flex; align-items: center; gap: 14px; margin-top: 0.5rem; }
+  .avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); color: var(--ink); object-fit: cover; }
+  .name { font-weight: 600; }
+  .meta { font-size: 0.875rem; color: var(--faint); }
+
+  .cover { margin-block: 0 clamp(48px, 6vw, 72px); }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: clamp(48px, 7vw, 96px);
+    align-items: start;
+    max-width: 1080px;
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+  .prose { max-width: 70ch; }
+  aside { position: sticky; top: 96px; display: grid; gap: 32px; }
+  .aside-title { margin-bottom: 0.75rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+  aside ol { display: grid; gap: 0.6rem; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line-strong); list-style: none; font-size: 0.9rem; }
+  aside ol a { color: var(--muted); }
+  aside ol a:hover, aside ol a[aria-current] { color: var(--ink); }
+  aside ol a[aria-current] { font-weight: 600; }
+  .cta { display: grid; gap: 0.75rem; justify-items: start; padding: 20px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--bg-raised); font-size: 0.9rem; color: var(--muted); }
+  .cta-title { font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+
+  footer { max-width: 1080px; padding-bottom: clamp(64px, 9vw, 112px); }
+  .author { display: flex; gap: 20px; align-items: center; max-width: 70ch; padding-top: 32px; border-top: 1px solid var(--line); }
+  .author img { flex: none; width: 72px; height: 72px; border-radius: 50%; }
+  .author .aside-title { margin-bottom: 0.35rem; }
+  .author a { display: inline-block; margin-top: 0.35rem; font-size: 0.9rem; }
+
+  .more { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; }
+
+  @media (max-width: 960px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    aside { position: static; }
+    aside nav { display: none; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  // Scrollspy: mark the TOC link of the last section whose heading has scrolled under the header.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('aside ol a')];
+  const headings = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    // A heading counts as current once it is within 20px of where a TOC click puts it (html's scroll-padding-top).
+    const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 20;
+    const current = headings.findLastIndex((h) => h.getBoundingClientRect().top <= line);
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  if (links.length) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+</script>

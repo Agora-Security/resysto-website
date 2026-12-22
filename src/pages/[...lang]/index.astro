@@ -1,0 +1,7 @@
+---
+import Home from '../../components/Home.astro';
+import { langOf, langPaths } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+---
+<Home lang={langOf(Astro.params.lang)} />

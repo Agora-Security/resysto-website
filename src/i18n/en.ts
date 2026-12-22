@@ -3,6 +3,8 @@
 export default {
   skip: 'Skip to content',
   meta: {
+    /** og:locale */
+    locale: 'en_GB',
     title: 'resysto · Cyber resilience built on evidence',
     description:
       'resysto reads the security tools you already run, keeps NIS 2, ISO 27001 and NIST CSF posture current, and takes incidents from first report to notification. One platform for security, operations and the board.',
@@ -247,6 +249,7 @@ export default {
     title: 'Blog',
     lead: 'Product updates, how-tos and notes on European cyber regulation from the team that builds resysto.',
     feed: 'Subscribe to the feed',
+    feedTitle: 'resysto blog',
     back: 'All posts',
     team: 'The resysto team',
     minutes: (n: number) => `${n} min read`,
@@ -351,7 +354,7 @@ export default {
       ways: {
         title: 'How a product connects',
         items: [
-          { name: 'Connector', text: 'resysto reads your API on a schedule, page by page to the end, with the credentials of each organization.' },
+          { name: 'Connector', text: 'resysto reads your API on a schedule, page by page to the end, with the credentials of each organization: OAuth 2.0 client credentials, an API key or a token, whichever your product offers.' },
           { name: 'Collector', text: 'The same connector runs on a probe inside the customer’s network when your product answers only there.' },
           { name: 'SARIF', text: 'Code analysis tools that write SARIF are imported into CyberDev without a connector of their own.' },
           { name: 'API and MCP', text: 'Your product, or an AI agent, works in resysto with a token and the permissions of its account.' },
@@ -967,6 +970,8 @@ export default {
     lead: 'resysto is built in phases. Four are done, the fifth is under way, and the sixth is a set of ideas we will test with customers before we commit to them.',
     chart: { label: 'The six phases of the roadmap, quarter by quarter', today: 'Today' },
     status: { done: 'Shipped', now: 'In progress', later: 'Under consideration' },
+    /** The letter before a quarter's number on the chart. */
+    quarter: 'Q',
     phase: (n: number) => `Phase ${n}`,
     focus: 'Technical focus',
     shipped: {
@@ -1439,6 +1444,22 @@ export default {
         'That means automation where the work repeats, clear workflows where people decide, and evidence behind every answer.',
       ],
     },
+    // The name and the mark, read part by part.
+    mark: {
+      title: 'The name and the mark.',
+      lead: 'Every part of resysto means something: the name and the mark tell the same story.',
+      name: [
+        { part: 'res', text: 'From resilient: security that bends without breaking.' },
+        { part: 'y', text: 'For cyber: the digital domain we defend.' },
+        { part: 'sto', text: 'From estote parati, the Scout motto “be prepared”: readiness by design.' },
+      ],
+      symbol: [
+        { name: 'The hexagon', text: 'Protection and structure: a security cell, auditable by design.' },
+        { name: 'The curved y', text: 'Cyber: the letter at the heart of resysto.' },
+        { name: 'Arms reaching up', text: 'Readiness and resilience: be prepared, recover and reach higher.' },
+        { name: 'Straight and curved', text: 'The rigour of the hexagon meets the human, organic stroke of the y.' },
+      ],
+    },
     approach: {
       title: 'How we work',
       items: [
@@ -1498,7 +1519,7 @@ export default {
           name: 'MSSP hub',
           for: 'For managed service providers, MSSPs and consultancies serving several clients.',
           items: [
-            ['Tenants', 'A separate tenant for each client, with its own data and accounts'],
+            ['Tenants', 'A separate tenant for each client, with its own data and accounts, created from the hub'],
             ['Catalog', 'Shared document templates, regulatory libraries and assessment scales'],
             ['Marketplace', 'The services you offer to clients, and the quotation requests that come back'],
             ['Accounts', 'Each account limited to the organizations you choose'],

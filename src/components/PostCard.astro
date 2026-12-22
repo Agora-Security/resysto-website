@@ -4,7 +4,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import PostArt from './PostArt.astro';
-import { ui, type Lang } from '../i18n';
+import { ui, localize, type Lang } from '../i18n';
+import { slugOf } from '../lib/posts';
 import { authors, formatDate, minutesToRead, type AuthorId } from '../lib/blog';
 
 interface Props { post: CollectionEntry<'blog'>; lang: Lang; featured?: boolean }
@@ -15,12 +16,12 @@ const by = author ? authors[author as AuthorId].name : t.team;
 const Heading = featured ? 'h2' : 'h3';
 ---
 
-<a class:list={['card', { featured }]} href={`/blog/${post.id}/`}>
+<a class:list={['card', { featured }]} href={localize(`/blog/${slugOf(post)}/`, lang)}>
   <div class:list={['cover', { blank: !cover }]}>
     {cover ? (
       <Image src={cover} alt={coverAlt} widths={featured ? [720, 1440] : [480, 960]} sizes={featured ? '(min-width: 900px) 640px, 100vw' : '(min-width: 900px) 380px, 100vw'} />
     ) : (
-      <PostArt id={post.id} />
+      <PostArt id={slugOf(post)} />
     )}
   </div>
   <div class="text">
